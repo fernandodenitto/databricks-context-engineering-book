@@ -1,0 +1,74 @@
+"""Call a model, wait when the platform says "too fast", and count tokens."""
+
+import random
+import time
+
+import requests
+
+from .config import GATEWAY_PATH, SECONDS_BETWEEN_CALLS
+
+
+class ModelUnavailable(Exception):
+    """The model still refuses after every retry. Stop, and resume later."""
+
+
+def text_of(content):
+    """The answer as a string. Reasoning models return a list of blocks: keep the text blocks."""
+    if isinstance(content, list):
+        return "".join(b.get("text", "") for b in content if b.get("type") == "text")
+    return content or ""
+
+
+class Model:
+    """One model behind Unity Gateway.
+
+    model = Model("system.ai.gpt-oss-120b")
+    model.ask([{"role": "user", "content": "Hello"}])["text"]
+    """
+
+    _last_call = 0.0                                       # shared by all models: one workspace
+
+    def __init__(self, name, client=None, retries=6, post=requests.post, sleep=time.sleep):
+        if client is None:
+            from databricks.sdk import WorkspaceClient
+            client = WorkspaceClient()
+        self.name, self.client, self.retries = name, client, retries
+        self._post, self._sleep = post, sleep
+
+    def ask(self, messages, max_tokens=2000, temperature=0.7, **options):
+        """Send the messages. Returns text, prompt_tokens, completion_tokens, seconds, attempts."""
+        body = {"model": self.name, "messages": messages, "max_tokens": max_tokens,
+                "temperature": temperature, **options}
+        for attempt in range(1, self.retries + 1):
+            self._sleep(max(0.0, SECONDS_BETWEEN_CALLS - (time.time() - Model._last_call)))
+            start = Model._last_call = time.time()
+            status, detail, wait = self._send(body)
+            if status == 200:
+                usage = detail["usage"]
+                return {"text": text_of(detail["choices"][0]["message"].get("content")),
+                        "prompt_tokens": usage["prompt_tokens"],
+                        "completion_tokens": usage["completion_tokens"],
+                        "seconds": round(time.time() - start, 2), "attempts": attempt}
+            if status != 429 and status < 500:             # our mistake: a retry cannot help
+                raise ValueError(f"{self.name} answered {status}: {detail}")
+            if attempt < self.retries:
+                self._sleep(wait or min(60, 2 ** attempt) + random.random())
+        raise ModelUnavailable(f"{self.name} after {self.retries} attempts: {status} {detail}")
+
+    def _send(self, body):
+        """One HTTP call: (status, parsed answer or error text, seconds the server asks to wait)."""
+        url = f"{self.client.config.host}{GATEWAY_PATH}/chat/completions"
+        try:
+            reply = self._post(url, headers=self.client.config.authenticate(), json=body, timeout=180)
+        except requests.RequestException as error:
+            return 503, type(error).__name__, None
+        if reply.status_code == 200:
+            return 200, reply.json(), None
+        wait = reply.headers.get("Retry-After", "")
+        return reply.status_code, reply.text[:400], float(wait) if wait.isdigit() else None
+
+    def count_tokens(self, text):
+        """How many tokens this model sees in `text`: ask with and without it, take the difference."""
+        def size(content):
+            return self.ask([{"role": "user", "content": content}], max_tokens=16)["prompt_tokens"]
+        return size("Hi\n" + text) - size("Hi\n")
