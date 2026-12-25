@@ -35,7 +35,7 @@ class Model:
         self.name, self.client, self.retries = name, client, retries
         self._post, self._sleep = post, sleep
 
-    def ask(self, messages, max_tokens=2000, temperature=0.7, **options):
+    def ask(self, messages, max_tokens=4000, temperature=0.7, **options):
         """Send the messages. Returns text, prompt_tokens, completion_tokens, seconds, attempts."""
         body = {"model": self.name, "messages": messages, "max_tokens": max_tokens,
                 "temperature": temperature, **options}
