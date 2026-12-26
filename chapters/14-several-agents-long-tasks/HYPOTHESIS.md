@@ -141,3 +141,21 @@ are unchanged.
   30 jobs. The cap stays at 1,500,000.
 - **Power** was computed again with other code: an exact sign-flip test and 8,000 simulated runs per value. No value of the
   table differs by more than 4 points, and none of the conclusions changes.
+
+## Correction after the full run, 26 December 2026
+
+**The fault.** Our reader knew only lines with a number, `1 = S29`. In 16 of the 180 second stages of the full run the agent wrote
+its six answers in the right order, one per line, without the numbers. All of them were scored as wrong, and all 80 points are
+right. The pilot had three such replies. It was found by checking every wrong answer against the records.
+
+**The repair.** A reply without any numbered line and with exactly six lines is now read in order. This rule was made after the
+answers were seen. The table shows how many replies had no numbers. Records, truths, prompts, arms and tests are unchanged.
+`results/first-scoring/` holds the old tables.
+
+**What follows for the rule of the pilot.** With the repaired reader `task_only` has 100% on the dependent jobs of the pilot. Rule 2
+then says: no room for a gain, new pilot at level `harder`. So **the full run at level `standard` should not have started.** It is
+reported as what it is, a run on jobs that the bare agent can redo by itself.
+
+**What we do now, written before any call at level `harder`.** We make the pilot that rule 2 asks for: 6 jobs, 54 legs, nine suppliers
+per order, about 170,000 tokens. About 417,000 of the 1.5 million tokens are left. After this pilot they pay for fewer than 20 jobs,
+so by rule 3 there is no second full run, whatever the pilot shows. The pilot is reported as a description.

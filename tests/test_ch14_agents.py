@@ -252,6 +252,14 @@ def test_the_budget_stops_before_a_leg(fake, capsys):
 
 
 # ------------------------------------------------------------------------------- the analysis
+def test_a_reply_without_numbers_is_read_in_order():
+    """16 of the 180 second stages of the first full run looked like this, and all of them were right."""
+    bare = "S29\n80\n2026-07-21\n16073.60\n\nPueblo\nS22\n"
+    assert analysis.answers_of(bare) == {1: "S29", 2: "80", 3: "2026-07-21", 4: "16073.60", 5: "Pueblo", 6: "S22"}
+    assert analysis.answers_of("1 = S29\n2 = 80") == {1: "S29", 2: "80"}
+    assert analysis.answers_of("S29\n80") == {} == analysis.answers_of(None)      # which two is not certain
+
+
 def test_the_tables(fake):
     jobs = JOBS[:4]
     fake.wrong_supplier = True

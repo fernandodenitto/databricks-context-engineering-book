@@ -17,12 +17,21 @@ MARGIN = 0.20                                   # one point of the five of a job
 FEWEST_JOBS = 20                                # with fewer, the full run could not answer its questions
 
 
+def answers_of(text):
+    """{question number: answer}. A reply with exactly one line per question and no number in front is read in order.
+
+    The instruction asks for `1 = ...`. The first scoring counted a reply without the numbers as six wrong answers."""
+    found = text_experiment.read_answers(text or "")
+    lines = [line.strip(" *`") for line in (text or "").splitlines() if line.strip()]
+    return found or (dict(enumerate(lines, 1)) if len(lines) == len(restock_jobs.QUESTIONS) else {})
+
+
 def points(branches, jobs):
     """One row per question of stage 2. The questions of a job share its task_id."""
     by_id, rows = {j["task_id"]: j for j in jobs}, []
     for b in branches:
         truth = by_id[b["task_id"]]["orders"][b["kind"]]["truth"]
-        answers = text_experiment.read_answers(b["second"]["answer"] or "")
+        answers = answers_of(b["second"]["answer"])
         for number, name in enumerate(restock_jobs.QUESTIONS, 1):
             if name in POINTS:
                 rows.append({"arm": f"{b['kind']} {b['arm']}", "task_id": b["task_id"], "point": name,
@@ -52,7 +61,7 @@ def tokens_per_job(branches):
 def contradicts(branch):
     """Stage 2 of a dependent job worked with another supplier than stage 1 chose."""
     chosen = restock_jobs.first_supplier(branch["first"]["answer"])
-    used = text_experiment.read_answers(branch["second"]["answer"] or "").get(1)
+    used = answers_of(branch["second"]["answer"]).get(1)
     return bool(chosen and used and chosen not in used)
 
 
@@ -65,6 +74,7 @@ def per_arm(branches, jobs):
             "arm": arm, "jobs": len(runs), "right": round(100 * mean(r["is_correct"] for r in mine), 1),
             "all_five": sum(all(r["is_correct"] for r in mine if r["task_id"] == b["task_id"]) for b in runs),
             "contradicts": sum(map(contradicts, runs)) if arm.startswith("dependent") else None,
+            "no_numbers": sum(not text_experiment.read_answers(b["second"]["answer"] or "") for b in runs),
             "unfinished": sum(b["second"]["stopped"] != "answered" for b in runs),
             "cut_notes": sum(b["note"]["stopped"] == "length" or not b["note"]["answer"] for b in runs if b["note"]),
             "note_words": round(mean(len(b["note"]["answer"].split()) for b in runs)) if runs[0]["note"] else None,
