@@ -1,7 +1,9 @@
 """Experiment 4: every request has one right tool, the arms differ only as they should, runs resume."""
 
 import json
+import re
 import sys
+import types
 
 import local_shop  # noqa: F401  (puts the folders on the path)
 import pytest
@@ -17,13 +19,12 @@ import tool_catalog as catalog  # noqa: E402
 import tool_requests  # noqa: E402
 from ctxlab import skills, tool_experiment, tool_overlap  # noqa: E402
 from ctxlab.agent import Agent, ScriptedModel, ToolError  # noqa: E402
-from ctxlab.models import ModelUnavailable  # noqa: E402
+from ctxlab.models import Model, ModelUnavailable  # noqa: E402
 
 NOTEBOOK = CHAPTER / "11-tools-mcp-and-skills.py"
 ALL = [*catalog.TARGETS, *catalog.OTHER_NAMES]
 REQUESTS = tool_requests.all_requests()
-FOUND = {look: ["order_status", "order_items", "payslip", "fuel_log", "tax_form"]
-         for look in (("distinct", "clear"), ("similar", "overlapping"))}
+FOUND = {("distinct", "clear"): ["order_status", "order_items", "payslip", "fuel_log", "tax_form"]}
 
 
 def returns(key):
@@ -44,10 +45,22 @@ def test_every_request_has_exactly_one_right_tool():
         assert r["argument"].lower() in r["text"].lower()
 
 
-def test_five_requests_per_tool_and_no_overlap_of_the_stages():
-    assert {k: sum(r["key"] == k for r in REQUESTS) for k in catalog.TARGETS} == dict.fromkeys(catalog.TARGETS, 5)
-    assert len({r["text"] for r in REQUESTS}) == 100
-    assert (len(tool_requests.for_stage("pilot")), len(tool_requests.for_stage("full"))) == (20, 80)
+def test_no_request_uses_the_word_of_a_siblings_hint():
+    """In the overlapping texts, "Has it been shipped?" would fit a sibling that promises "shipping"."""
+    hint = {k: re.search(r"such as (?:its |the )?([a-z ]+),", row[4])[1] for k, row in catalog.TARGETS.items()}
+    for r in REQUESTS:
+        for sibling in set(catalog.FAMILIES[r["family"]]) - {r["key"]}:
+            stem = max(hint[sibling].split(), key=len)[:5]
+            assert not re.search(rf"\b{stem}", r["text"].lower()), (r["question_id"], sibling)
+
+
+def test_seven_requests_per_tool_and_no_overlap_of_the_stages():
+    assert {k: sum(r["key"] == k for r in REQUESTS) for k in catalog.TARGETS} == dict.fromkeys(catalog.TARGETS, 7)
+    assert len({r["text"] for r in REQUESTS}) == 140
+    pilot, full = tool_requests.for_stage("pilot"), tool_requests.for_stage("full")
+    assert (len(pilot), len(full)) == (20, 120)
+    for start in range(0, 120, 20):                         # an early end leaves the same number per tool
+        assert {r["key"] for r in full[start:start + 20]} == set(catalog.TARGETS)
 
 
 def test_overlapping_texts_keep_one_hint_and_the_length():
@@ -65,8 +78,7 @@ def test_the_arms():
         task = tool_arms.make_task(request, FOUND)
         names = {a: [t["function"]["name"] for t in x["tools"]] for a, x in task["arms"].items()}
         assert {a: len(n) for a, n in names.items()} == {
-            "clear_5": 5, "clear_20": 20, "clear_60": 60, "clear_30": 30, "overlap_5": 5, "overlap_20": 20,
-            "names_20": 20, "texts_20": 20, "few_clear": 5, "few_overlap": 5}
+            "clear_5": 5, "clear_20": 20, "clear_60": 60, "clear_30": 30, "overlap_20": 20, "few_clear": 5}
         for arm, x in task["arms"].items():
             if not arm.startswith("few"):
                 assert {x["right"], *x["siblings"]} <= set(names[arm]) and len(x["siblings"]) == 3
@@ -161,7 +173,7 @@ def test_searching_pays_only_for_long_lists():
 class FakeModel:
     """Knows the right tool. With similar names it always takes the first tool of the list."""
 
-    calls, limit, most_tools = 0, None, 60
+    calls, limit, most_tools, dropped = 0, None, 60, False
 
     def __init__(self, name):
         self.name = name
@@ -183,12 +195,12 @@ class FakeModel:
         names = [t["function"]["name"] for t in tools]
         name = request["key"] if request["key"] in names else names[0]
         return {**reply(name, arguments=json.dumps({"x": request["argument"]})), "text": "", "seconds": 1.0,
-                "prompt_tokens": len(json.dumps(tools)) // 4, "completion_tokens": 50, "attempts": 1}
+                "prompt_tokens": len(json.dumps(tools[:20] if FakeModel.dropped else tools)) // 4, "completion_tokens": 50, "attempts": 1}
 
 
 @pytest.fixture
 def fake():
-    FakeModel.calls, FakeModel.limit, FakeModel.most_tools = 0, None, 60
+    FakeModel.calls, FakeModel.limit, FakeModel.most_tools, FakeModel.dropped = 0, None, 60, False
     return FakeSpark()
 
 
@@ -212,7 +224,7 @@ def test_the_notebook_stops_at_the_daily_limit_and_resumes(fake, monkeypatch):
 
 def test_the_full_run_has_the_three_tests(fake, monkeypatch):
     out = run(fake, monkeypatch, stage="full", max_calls="2000")
-    assert out["answers"] == 720 and out["largest"] == "clear_60"
+    assert out["answers"] == 600 and out["largest"] == "clear_60"
     tested = {(p["A"], p["B"]): p for p in out["pairs"] if "p_holm" in p}
     assert set(tested) == {("clear_20", "overlap_20"), ("length", "overlap"), ("clear_60", "few_clear")}
     assert tested["length", "overlap"]["clusters"] == 20
@@ -224,6 +236,29 @@ def test_sixty_tools_refused(fake, monkeypatch):
     out = run(fake, monkeypatch)
     assert out["largest"] == "clear_30" and out["answers"] == 100
     assert "clear_30" in {line["arm"] for line in out["arms"]}
+
+
+def test_sixty_tools_accepted_but_dropped(fake, monkeypatch):
+    FakeModel.dropped, FakeModel.limit = True, 60
+    first = run(fake, monkeypatch)
+    assert first["largest"] == "clear_60" and first["answers"] < 100
+    FakeModel.limit = None
+    out = run(fake, monkeypatch)                             # the arm changes, half-way through the pilot
+    assert out["largest"] == "clear_30" and out["advice"]
+    assert run(fake, monkeypatch)["new_calls"] == 0
+
+
+def test_the_real_message_of_the_daily_limit_stops_and_keeps_the_answers(fake):
+    """Free Edition answers 400, which is no refusal of the request."""
+    good = {"choices": [{"message": {"content": "", "tool_calls": reply("order_status")["tool_calls"]},
+                         "finish_reason": "tool_calls"}], "usage": {"prompt_tokens": 9, "completion_tokens": 9}}
+    replies = [types.SimpleNamespace(status_code=200, headers={}, json=lambda: good)] * 3 + [
+        types.SimpleNamespace(status_code=400, headers={}, text="you have hit your free daily limit")]
+    client = types.SimpleNamespace(config=types.SimpleNamespace(host="", authenticate=dict))
+    model = Model("m", client, post=lambda *_, **__: replies.pop(0), sleep=lambda _: None)
+    tasks = [tool_arms.make_task(r) for r in REQUESTS[:10]]
+    assert tool_experiment.run(fake, "lakeshore_context.main.t", "x", tasks, model, ["clear_5"]) == 3
+    assert fake.sql("SELECT COUNT(*) FROM lakeshore_context.main.t").collect()[0][0] == 3 and not replies
 
 
 def test_an_empty_table_is_no_error(fake, monkeypatch):

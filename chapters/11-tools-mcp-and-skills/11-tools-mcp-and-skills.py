@@ -4,14 +4,14 @@
 # MAGIC
 # MAGIC A model gets one request and a list of tools. We look only at the first tool it asks for. The lists differ
 # MAGIC in length (5, 20, 60), in names and texts (clear or overlapping), and in how they were made (all tools, or
-# MAGIC the five that a search found).
+# MAGIC the five that a search found). Five arms, three tests.
 # MAGIC
 # MAGIC The hypotheses are in `HYPOTHESIS.md`, written before the first run. No tool runs, and the notebook needs no
 # MAGIC data from `setup/00-setup`, only the schema `lab` that it creates.
 # MAGIC
 # MAGIC - Every answer is saved. If the run stops, run the notebook again: it continues.
 # MAGIC - The defaults run the pilot: 20 requests, 5 arms, 100 calls, about 200,000 tokens.
-# MAGIC - The full run: `stage` = `full`, 80 other requests, 9 arms, 720 calls, about 1.2 million tokens. Expect
+# MAGIC - The full run: `stage` = `full`, 120 other requests, 5 arms, 600 calls, about 1.2 million tokens. Expect
 # MAGIC   several days on Free Edition.
 # MAGIC - To look at the analysis without calling a model, set `max_calls` to 0.
 
@@ -50,15 +50,14 @@ requests = tool_requests.for_stage(STAGE)
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## The same tool, four times
+# MAGIC ## The same tool, twice
 # MAGIC
-# MAGIC Two names and two texts. The parameter never changes.
+# MAGIC Name and text change together. The parameter never changes.
 
 # COMMAND ----------
 
-for names in ("distinct", "similar"):
-    for texts in ("clear", "overlapping"):
-        print(json.dumps(catalog.spec("order_delivery", names, texts)["function"], indent=1), "\n")
+for look in (("distinct", "clear"), ("similar", "overlapping")):
+    print(json.dumps(catalog.spec("order_delivery", *look)["function"], indent=1), "\n")
 
 # COMMAND ----------
 
@@ -69,22 +68,20 @@ for names in ("distinct", "similar"):
 
 # COMMAND ----------
 
-LOOKS = [("distinct", "clear"), ("similar", "overlapping")]
+CLEAR = ("distinct", "clear")
 texts_to_embed = [r["text"] for r in requests] + [
-    tool_arms.searchable(k, *look) for look in LOOKS for k in [*catalog.TARGETS, *catalog.OTHER_NAMES]]
+    tool_arms.searchable(k, *CLEAR) for k in [*catalog.TARGETS, *catalog.OTHER_NAMES]]
 embedder = Model(config.EMBEDDING_SERVICE)
 missing = chunk_experiment.embed_missing(spark, VECTORS, embedder, texts_to_embed, max_calls=MAX_CALLS)
 found = {}
 if missing:
-    print(missing, "texts have no vector yet: the two search arms wait.")
+    print(missing, "texts have no vector yet: the search arm waits.")
 else:
     vectors = chunk_experiment.load_vectors(spark, VECTORS, embedder.name)
     for r in requests:
-        found[r["question_id"]] = {look: tool_arms.search(vectors, chunk_experiment.hash_of, r, *look)
-                                   for look in LOOKS}
-    for look in LOOKS:
-        hits = sum(r["key"] in found[r["question_id"]][look] for r in requests)
-        print(f"{' names, '.join(look)} texts: the right tool is among the five for {hits} of {len(requests)}")
+        found[r["question_id"]] = {CLEAR: tool_arms.search(vectors, chunk_experiment.hash_of, r, *CLEAR)}
+    hits = sum(r["key"] in found[r["question_id"]][CLEAR] for r in requests)
+    print(f"The right tool is among the five for {hits} of {len(requests)} requests")
 
 tasks = [tool_arms.make_task(r, found.get(r["question_id"])) for r in requests]
 
@@ -94,13 +91,21 @@ tasks = [tool_arms.make_task(r, found.get(r["question_id"])) for r in requests]
 # MAGIC ## Does the platform take sixty tools?
 # MAGIC
 # MAGIC The documentation allows 32 functions per request. One call tells. If it is refused, the arm `clear_30`
-# MAGIC replaces `clear_60`, as written in `HYPOTHESIS.md`. A later run reads the answer from the saved rows.
+# MAGIC replaces `clear_60`, as written in `HYPOTHESIS.md`. The same happens if the saved calls show that sixty tools
+# MAGIC cost hardly more tokens than twenty: then the platform drops some. A later run reads this from the saved rows.
 
 # COMMAND ----------
 
-used = {r[0] for r in spark.sql(
-    f"SELECT DISTINCT arm FROM {TABLE} WHERE startswith(experiment, 'ch11-')").collect()}
+def tools_are_dropped(prompt, large):
+    """Whether the longest list costs less than 1.2 times the tokens of twenty tools."""
+    return large in prompt and "clear_20" in prompt and prompt[large] < 1.2 * prompt["clear_20"]
+
+
+used = {r[0]: r[1] for r in spark.sql(
+    f"SELECT arm, AVG(prompt_tokens) FROM {TABLE} WHERE startswith(experiment, 'ch11-') GROUP BY arm").collect()}
 LARGE = next((arm for arm in ("clear_60", "clear_30") if arm in used), None)
+if tools_are_dropped(used, "clear_60"):
+    LARGE = "clear_30"
 if LARGE is None and MAX_CALLS > 0:
     try:
         model.ask(tasks[0]["messages"], max_tokens=16, tools=tasks[0]["arms"]["clear_60"]["tools"])
@@ -117,22 +122,17 @@ print("largest list:", LARGE)
 # MAGIC %md
 # MAGIC ## Run
 # MAGIC
-# MAGIC The arms that test the hypotheses go first. If the token budget ends early, it cuts the describing arms.
+# MAGIC All five arms of a request run one after the other, and one request of every tool before the second of any. If
+# MAGIC the token budget ends early, the last requests are missing, in every arm.
 
 # COMMAND ----------
 
-def with_large(arms):
-    return [LARGE if a == "clear_60" else a for a in arms]
-
-
-new, FIRST = 0, with_large(tool_arms.PILOT_ARMS)
-LATER = [a for a in with_large(tool_arms.ARMS) if a not in FIRST] if STAGE == "full" else []
+new, ARMS = 0, [LARGE if arm == "clear_60" else arm for arm in tool_arms.ARMS]
 if LARGE:
-    for arms in (FIRST, LATER):
-        ready = [a for a in arms if all(a in t["arms"] for t in tasks)]
-        new += tool_experiment.run(
-            spark, TABLE, EXPERIMENT, tasks, model, ready, max_calls=MAX_CALLS - new, max_tokens=MAX_TOKENS,
-            token_budget=ch11_design.TOKEN_BUDGET, budget_prefix="ch11-")
+    ready = [a for a in ARMS if all(a in t["arms"] for t in tasks)]
+    new = tool_experiment.run(
+        spark, TABLE, EXPERIMENT, tasks, model, ready, max_calls=MAX_CALLS, max_tokens=MAX_TOKENS,
+        token_budget=ch11_design.TOKEN_BUDGET, budget_prefix="ch11-")
 print(new, "new calls,", f"{tool_experiment.tokens_spent(spark, TABLE, 'ch11-'):,} tokens spent so far")
 
 # COMMAND ----------
@@ -153,8 +153,9 @@ if rows:
     display(pd.DataFrame(arms_table))
     display(pd.DataFrame(families_table))
 prompt = {line["arm"]: line["prompt_tokens"] for line in arms_table}
-if LARGE in prompt and "clear_20" in prompt and prompt[LARGE] < 1.2 * prompt["clear_20"]:
-    print("The longest list costs hardly more than twenty tools: the platform may drop tools. Do not use this arm.")
+DROPPED = tools_are_dropped(prompt, LARGE)
+if DROPPED:
+    print(f"{LARGE} costs hardly more than twenty tools: the platform may drop tools. Do not use this arm.")
 
 # COMMAND ----------
 
@@ -168,8 +169,7 @@ if LARGE in prompt and "clear_20" in prompt and prompt[LARGE] < 1.2 * prompt["cl
 # COMMAND ----------
 
 PRIMARY = [("clear_20", "overlap_20"), ("length", "overlap"), (LARGE, "few_clear")]
-OTHERS = [("clear_5", LARGE), ("clear_5", "overlap_5"), ("clear_20", "names_20"), ("clear_20", "texts_20"),
-          ("overlap_20", "few_overlap")]
+OTHERS = [("clear_5", LARGE), ("clear_20", LARGE)]
 two_losses = tool_experiment.losses(rows, {"length": ("clear_5", LARGE), "overlap": ("clear_20", "overlap_20")})
 pairs = (text_experiment.compare(rows, PRIMARY + OTHERS)
          + text_experiment.compare(two_losses, PRIMARY, score="loss"))
@@ -199,12 +199,14 @@ if wrong:
 
 # COMMAND ----------
 
-right, advice = {line["arm"]: line["right"] for line in arms_table}, None
-complete = all(line["requests"] == len(requests) for line in arms_table) and set(FIRST) <= set(right)
-if STAGE == "pilot" and complete:
-    if right["clear_5"] < 80:
+right = {line["arm"]: line["right"] for line in arms_table if line["requests"] == len(requests)}
+advice = None
+if STAGE == "pilot" and set(ARMS) <= set(right):
+    if DROPPED and LARGE == "clear_60":
+        advice = "The platform drops tools. Run the pilot again: clear_30 takes the place of clear_60."
+    elif right["clear_5"] < 80:
         advice = "clear_5 is below 80%: our clear texts or requests are not clear. Rewrite them once, new pilot."
-    elif min(right.values()) == 100:
+    elif min(right[arm] for arm in ARMS) == 100:
         advice = "No error in any arm: no full run. Report the pilot with its interval."
     else:
         advice = "Run stage 'full'."
