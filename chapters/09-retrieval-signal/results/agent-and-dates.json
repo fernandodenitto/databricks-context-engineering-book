@@ -161,5 +161,16 @@
    0.38,
    0.3
   ]
+ },
+ "second execution": {
+  "from": "the last section of 09-ai-search.py, both searches on chunks_dated_index",
+  "all versions": {
+   "30 days": 2,
+   "14 days": 8
+  },
+  "in force": {
+   "30 days": 10,
+   "14 days": 0
+  }
  }
 }
