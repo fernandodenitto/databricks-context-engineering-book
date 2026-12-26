@@ -119,3 +119,13 @@ questions through the conversation API, say so, and report no assessment.
 The step stopped at our check of the stored configuration, before a question was asked. The platform had stored all
 four metric views, but in the list of tables and not under `metric_views`. The check now compares the names over
 both lists. The configuration that we send, the questions and the comparisons are unchanged.
+
+## Correction of 26 December 2026, after the results were known
+
+Our scorer had a fault. It refused every query that ended with a semicolon, because the check for "one statement" saw
+two. 67 of the 336 queries did, and all 67 were counted as wrong. We found it by reading the 22 answers that Genie's judge
+called good and we called wrong: all 22 end with a semicolon. The scorers of the other chapters remove it.
+
+The notebook now removes it too, and judges the saved answers again (`judge_again`). Genie was asked nothing new. A
+verdict "right" is never taken back, and a query that cannot run keeps its verdict. The questions, truths, comparisons
+and tests are the ones written above. `results/first-scoring/` holds the verdicts before the correction.

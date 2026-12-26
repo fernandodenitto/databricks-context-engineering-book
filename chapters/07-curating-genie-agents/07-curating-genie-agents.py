@@ -43,6 +43,7 @@ dbutils.widgets.text("experiment", "ch07-steps")
 dbutils.widgets.text("questions", "42")
 dbutils.widgets.text("max_runs", "2")
 dbutils.widgets.text("warehouse_id", "")
+dbutils.widgets.text("judge_again", "")          # name of an earlier experiment: judge its answers, ask nothing
 EXPERIMENT = dbutils.widgets.get("experiment")
 N, MAX_RUNS = int(dbutils.widgets.get("questions")), int(dbutils.widgets.get("max_runs"))
 
@@ -110,9 +111,9 @@ spark.sql(f"CREATE TABLE IF NOT EXISTS {RESULTS} ({COLUMNS})")
 spark.sql(f"CREATE TABLE IF NOT EXISTS {STARTED} ({RUN_COLUMNS})")
 
 
-def saved(table):
-    """The rows of this experiment as dictionaries."""
-    rows = spark.sql(f"SELECT * FROM {table} WHERE experiment = '{EXPERIMENT}'").collect()
+def saved(table, name=EXPERIMENT):
+    """The rows of an experiment as dictionaries."""
+    rows = spark.sql(f"SELECT * FROM {table} WHERE experiment = '{name}'").collect()
     return [r if isinstance(r, dict) else r.asDict() for r in rows]
 
 
@@ -121,11 +122,23 @@ def judge(question, sql, genie_rows, schema):
     if not sql:
         return False
     try:
-        rows = run_read_only(spark, sql, schema)
+        rows = run_read_only(spark, sql.strip().rstrip("; \n"), schema)      # Genie may end with a semicolon
     except Exception:              # it may hold parameters: take the rows that Genie got, if any
         rows = genie_rows or []
     rows = [tuple(curation.plain(cell) for cell in row) for row in rows]
     return is_correct(question["truth"], rows, question["decimals"], question["is_ordered"])
+
+
+def judge_again(name):
+    """Copy the answers of an earlier experiment to this one with new verdicts. Its own rows stay as they are.
+
+    The rows that Genie got are not saved. A query that does not run without them keeps its verdict."""
+    by_question, rows = {q["question_id"]: q for q in questions}, []
+    for r in saved(RESULTS, name):
+        schema = documented if r["step"] not in ("names", "data") else bare
+        right = r["is_right"] or judge(by_question[r["question_id"]], r["sql"], None, schema)
+        rows.append(tuple({**r, "experiment": EXPERIMENT, "is_right": right}[c.split()[0]] for c in COLUMNS.split(", ")))
+    spark.createDataFrame(rows, COLUMNS).write.mode("append").saveAsTable(RESULTS)
 
 
 def start_step(step):
@@ -175,6 +188,8 @@ def run_step(step):
     print(f"{step:<12} {len(rows)} answers, run {run_id}")
 
 
+if dbutils.widgets.get("judge_again") and not saved(RESULTS):
+    judge_again(dbutils.widgets.get("judge_again"))
 done = {r["step"] for r in saved(RESULTS)}
 for step in [s for s in spaces if s not in done][:MAX_RUNS]:
     run_step(step)

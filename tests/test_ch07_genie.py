@@ -252,7 +252,8 @@ class GenieSpark(LocalSpark):
 
     def sql(self, text):
         if found := re.match(r"SELECT \* FROM \S+\.genie_(answers|runs)", text):
-            return Rows(self.saved if found[1] == "answers" else self.runs)
+            name = re.search(r"experiment = '(.*?)'", text)[1]
+            return Rows([r for r in (self.saved if found[1] == "answers" else self.runs) if r["experiment"] == name])
         return super().sql(text)
 
     def createDataFrame(self, rows, columns):                                      # noqa: N802
@@ -298,6 +299,28 @@ def test_the_notebook_runs_two_steps_and_continues(workspace):
     assert len(workspace.genie.runs) == 8
     run_notebook(spark, path=NOTEBOOK)
     assert len(workspace.genie.runs) == 8                         # nothing left to ask
+
+
+def test_a_semicolon_at_the_end_is_no_mistake(workspace, monkeypatch):
+    """The first run scored all 67 queries that ended with a semicolon as wrong."""
+    monkeypatch.setattr(genie_client, "rows_of", lambda answer: None)            # so only the query can save them
+    workspace.genie.wrap, spark = lambda sql: sql + ";\n", GenieSpark()
+    out = json.loads(run_notebook(spark, path=NOTEBOOK, max_runs=1)["exit"])
+    assert all(r["sql"].endswith(";\n") for r in spark.saved)
+    assert out["steps"][0]["right"] == 10
+
+
+def test_judging_again_copies_the_answers_and_asks_nothing(workspace):
+    spark = GenieSpark()
+    run_notebook(spark, path=NOTEBOOK, max_runs=1)
+    before, asked = [r["is_right"] for r in spark.saved], len(workspace.genie.runs)
+    for row in spark.saved:
+        row["is_right"] = False
+    for _ in range(2):                                            # the second time there is nothing to do
+        run_notebook(spark, path=NOTEBOOK, max_runs=0, experiment="again", judge_again="ch07-steps")
+    assert len(spark.saved) == 84 and len(workspace.genie.runs) == asked
+    assert [r["is_right"] for r in spark.saved[:42]] == [False] * 42
+    assert [r["is_right"] for r in spark.saved[42:]] == before
 
 
 def test_zero_runs_ask_nothing(workspace):
