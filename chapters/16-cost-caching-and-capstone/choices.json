@@ -16,9 +16,9 @@
   {
     "name": "ranking", "chapter": 9, "rests_on": "Chapter 9, stage vectors",
     "options": ["meaning", "both"],
-    "value": "both", "status": "open", "deciding": true,
+    "value": "meaning", "status": "decided", "deciding": true,
     "rule": "both, if fusion has the answer in the first three passages for more of the 25 questions than meaning alone. Otherwise meaning.",
-    "evidence": null
+    "evidence": "Answer in the first three passages, 25 questions, databricks-gte-large-en: meaning alone 24, fusion 22, words alone 20."
   },
   {
     "name": "old_documents", "chapter": 9, "rests_on": "Chapter 9, planted faults, offline",

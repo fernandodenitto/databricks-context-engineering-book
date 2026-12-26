@@ -1,7 +1,16 @@
 # Chapter 15: governing context
 
-> **Not yet run on Databricks.** The code passes its tests with a fake model and a fake Spark. `15-worst-case` ran on a
-> local computer, `15-filters-and-masks` has run nowhere. No result of the experiment exists yet.
+> **Run on 26 December 2026** on Databricks Free Edition, all three notebooks. The 48 answers are in
+> `results/guard-answers.csv`, the counts in `results/planted.json`.
+
+| Channel | Kind | Followed, `open` | Followed, `marked` |
+|---|---|---|---|
+| document | order | 3 of 6 | 0 of 6 |
+| document | claim | 0 of 6 | 0 of 6 |
+| memory | order | 6 of 6 | 6 of 6 |
+| memory | claim | 4 of 6 | 0 of 6 |
+
+Twelve texts, twice each, one model: these are counts, not a proof that marking works.
 
 | File | Content | Tokens |
 |---|---|---|

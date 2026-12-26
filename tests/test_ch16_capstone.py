@@ -372,7 +372,7 @@ def notebook(monkeypatch, spark=None, **widgets):
 
 
 def test_offline_calls_no_model(monkeypatch):
-    assert notebook(monkeypatch)["open"] == ["work_rules", "ranking"]
+    assert notebook(monkeypatch)["open"] == ["work_rules"]
     assert FakeModel.calls == 0
 
 
@@ -428,7 +428,7 @@ def test_only_one_of_the_two_runs_decides(monkeypatch, first, then):
     assert "not both" in notebook(monkeypatch, spark, stage=then)["refused"]
 
 
-@pytest.mark.parametrize("name, value", [("ranking", "meaning"), ("old_documents", "searchable"), ("data_facts", "comments")])
+@pytest.mark.parametrize("name, value", [("ranking", "both"), ("old_documents", "searchable"), ("data_facts", "comments")])
 def test_a_choice_changed_in_the_middle_of_a_run_blocks_it(monkeypatch, name, value):
     close_all(monkeypatch)
     spark, FakeModel.limit = ShopSpark(), 50
