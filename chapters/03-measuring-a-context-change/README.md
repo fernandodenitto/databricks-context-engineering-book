@@ -30,4 +30,5 @@ repository. The runs go to a temporary folder. Part 7 is skipped.
 | 1 to 6 | none | 0 |
 | 7, only with the widget `ask_judge` set to `yes` | 80 verdicts of a judge | not measured; about 80,000 if a verdict takes 1,000 |
 
-The 1,000 tokens per verdict are an assumption. Part 7 has not been run on a workspace yet.
+The 1,000 tokens per verdict are an assumption. Part 7 ran on 26 December 2026: with one conditional rule the judge passed 10 of 30
+good answers, with a rule per answer 25 of 30. It failed all 10 bad answers both ways.

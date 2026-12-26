@@ -24,7 +24,7 @@ python chapters/01-what-the-model-sees/support_request.py
 | `call_models = yes`: one answer | 1 | about 1,500 to 3,000 |
 
 These figures come from characters divided by four plus a margin for what the models add to each request. The
-notebook had not yet run on a workspace when they were written.
+notebook had not yet run on a workspace when they were written. It ran on 26 December 2026.
 
 `measure()` sends each element once, alone, and the whole request once: about twice the tokens of the request,
 plus the fixed part that comes with every call.

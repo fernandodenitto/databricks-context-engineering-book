@@ -1,0 +1,160 @@
+{
+ "counts": [
+  {
+   "assistant": "as delivered",
+   "fine": 9,
+   "not indexed": 7,
+   "not found": 4,
+   "found, not sent": 1,
+   "sent, not used": 2,
+   "wrong version": 2,
+   "should have abstained": 12,
+   "refused wrongly": 0
+  },
+  {
+   "assistant": "+ guides indexed",
+   "fine": 12,
+   "not indexed": 0,
+   "not found": 4,
+   "found, not sent": 3,
+   "sent, not used": 4,
+   "wrong version": 2,
+   "should have abstained": 12,
+   "refused wrongly": 0
+  },
+  {
+   "assistant": "+ only valid texts",
+   "fine": 13,
+   "not indexed": 0,
+   "not found": 5,
+   "found, not sent": 3,
+   "sent, not used": 4,
+   "wrong version": 0,
+   "should have abstained": 12,
+   "refused wrongly": 0
+  },
+  {
+   "assistant": "+ glossary",
+   "fine": 14,
+   "not indexed": 0,
+   "not found": 3,
+   "found, not sent": 4,
+   "sent, not used": 4,
+   "wrong version": 0,
+   "should have abstained": 12,
+   "refused wrongly": 0
+  },
+  {
+   "assistant": "+ 400 words in prompt",
+   "fine": 15,
+   "not indexed": 0,
+   "not found": 3,
+   "found, not sent": 0,
+   "sent, not used": 7,
+   "wrong version": 0,
+   "should have abstained": 12,
+   "refused wrongly": 0
+  },
+  {
+   "assistant": "+ refuse on missing words",
+   "fine": 18,
+   "not indexed": 0,
+   "not found": 3,
+   "found, not sent": 0,
+   "sent, not used": 1,
+   "wrong version": 0,
+   "should have abstained": 3,
+   "refused wrongly": 12
+  }
+ ],
+ "report": {
+  "words": {
+   "recall": {
+    "same": {
+     "1": 12,
+     "3": 13,
+     "5": 13,
+     "10": 13
+    },
+    "other": {
+     "1": 3,
+     "3": 7,
+     "5": 8,
+     "10": 9
+    }
+   },
+   "scores with an answer": [
+    3.298,
+    17.018
+   ],
+   "scores without": [
+    2.697,
+    12.861
+   ],
+   "best threshold": [
+    3.298,
+    29
+   ]
+  },
+  "vectors": {
+   "recall": {
+    "same": {
+     "1": 12,
+     "3": 13,
+     "5": 13,
+     "10": 13
+    },
+    "other": {
+     "1": 11,
+     "3": 11,
+     "5": 11,
+     "10": 12
+    }
+   },
+   "scores with an answer": [
+    0.5305,
+    0.8864
+   ],
+   "scores without": [
+    0.5343,
+    0.8356
+   ],
+   "best threshold": [
+    0.631,
+    27
+   ]
+  },
+  "both": {
+   "recall": {
+    "same": {
+     "1": 13,
+     "3": 13,
+     "5": 13,
+     "10": 13
+    },
+    "other": {
+     "1": 7,
+     "3": 9,
+     "5": 11,
+     "10": 12
+    }
+   },
+   "scores with an answer": [
+    0.03101,
+    0.03279
+   ],
+   "scores without": [
+    0.03048,
+    0.03279
+   ],
+   "best threshold": [
+    0.03101,
+    26
+   ]
+  },
+  "judge": {
+   "sentence not there / MISSING": 15,
+   "sentence there / ENOUGH": 22
+  }
+ }
+}
