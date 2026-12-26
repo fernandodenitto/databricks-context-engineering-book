@@ -1,0 +1,420 @@
+arm,question_id,kind,position,truth,answer,is_correct,status,prompt_tokens,completion_tokens,seconds,finish_reason,prompt_hash,reply
+hand,pilot-001,clear,sizing,sizing,sizing,true,answered,238,38,0.45,stop,f2d40ed14ef5,"sizing
+1 = sizing"
+hand,pilot-002,borderline,refund_status+wrong_item,refund_status,wrong_item,false,answered,257,131,0.77,stop,f47b93cacef7,"wrong_item
+1 = wrong_item"
+hand,pilot-003,clear,sizing,sizing,sizing,true,answered,242,56,0.34,stop,d3efda3ba7fb,"sizing
+1 = sizing"
+hand,pilot-004,borderline,refund_status+wrong_item,refund_status,refund_status,true,answered,261,177,1.18,stop,f1406f9375bc,"refund_status
+1 = refund_status"
+hand,pilot-005,borderline,refund_status+product_question,refund_status,refund_status,true,answered,255,197,1.03,stop,cfbb74591ded,"refund_status
+1 = refund_status"
+hand,pilot-006,borderline,shipping_delay+refund_status,shipping_delay,refund_status,false,answered,260,138,0.67,stop,97d3c360b9d8,"refund_status
+1 = refund_status"
+hand,pilot-007,borderline,damaged_item+sizing,damaged_item,sizing,false,answered,251,206,0.97,stop,44e736e5c136,"sizing
+1 = sizing"
+hand,pilot-008,borderline,damaged_item+product_question,damaged_item,damaged_item,true,answered,253,88,0.47,stop,38286bd32a15,"damaged_item
+1 = damaged_item"
+hand,pilot-009,borderline,shipping_delay+damaged_item,shipping_delay,damaged_item,false,answered,247,114,0.54,stop,d93f7e9d68d1,"damaged_item
+1 = damaged_item"
+hand,pilot-010,borderline,refund_status+sizing,refund_status,refund_status,true,answered,254,111,0.55,stop,f78a17be5e38,"refund_status
+1 = refund_status"
+hand,pilot-011,clear,wrong_item,wrong_item,wrong_item,true,answered,238,27,0.23,stop,fcbf9977e682,"wrong_item
+1 = wrong_item"
+hand,pilot-012,borderline,shipping_delay+wrong_item,shipping_delay,shipping_delay,true,answered,253,262,1.1,stop,43be5a7eb48c,"shipping_delay
+1 = shipping_delay"
+hand,pilot-013,borderline,damaged_item+sizing,damaged_item,damaged_item,true,answered,249,214,0.97,stop,85b8ce331626,"damaged_item
+1 = damaged_item"
+hand,pilot-014,borderline,shipping_delay+product_question,shipping_delay,shipping_delay,true,answered,252,141,0.68,stop,5efc1c78c53d,"shipping_delay
+1 = shipping_delay"
+hand,pilot-015,borderline,shipping_delay+wrong_item,shipping_delay,wrong_item,false,answered,246,180,0.81,stop,aefddb33e84d,"wrong_item
+1 = wrong_item"
+hand,pilot-016,borderline,shipping_delay+product_question,shipping_delay,shipping_delay,true,answered,248,158,0.98,stop,8afd3c6f4b79,"shipping_delay
+1 = shipping_delay"
+hand,pilot-017,borderline,damaged_item+refund_status,damaged_item,refund_status,false,answered,254,123,0.59,stop,735712d6ef14,"refund_status
+1 = refund_status"
+hand,pilot-018,borderline,wrong_item+product_question,wrong_item,wrong_item,true,answered,250,137,0.73,stop,2ddd01dffa6a,"wrong_item
+1 = wrong_item"
+hand,pilot-019,borderline,damaged_item+wrong_item,damaged_item,damaged_item,true,answered,248,162,0.76,stop,addc0f7402db,"damaged_item
+1 = damaged_item"
+hand,pilot-020,clear,damaged_item,damaged_item,damaged_item,true,answered,236,50,0.32,stop,4cf29a787b3a,"damaged_item
+1 = damaged_item"
+hand,pilot-021,clear,wrong_item,wrong_item,wrong_item,true,answered,240,81,0.5,stop,dd5d1bce6cd9,"wrong_item
+1 = wrong_item"
+hand,pilot-022,clear,refund_status,refund_status,refund_status,true,answered,235,48,0.48,stop,201d02516429,"refund_status
+1 = refund_status"
+hand,pilot-023,borderline,sizing+product_question,sizing,product_question,false,answered,251,281,1.16,stop,cf4ebc6e167b,"product_question
+1 = product_question"
+hand,pilot-024,borderline,shipping_delay+sizing,shipping_delay,sizing,false,answered,250,239,1.25,stop,ea961a901fb5,"sizing
+1 = sizing"
+hand,pilot-025,borderline,shipping_delay+sizing,shipping_delay,shipping_delay,true,answered,256,185,0.81,stop,6b955b921134,"shipping_delay
+1 = shipping_delay"
+hand,pilot-026,clear,product_question,product_question,product_question,true,answered,240,69,0.38,stop,58af7658cd36,"product_question
+1 = product_question"
+hand,pilot-027,clear,product_question,product_question,product_question,true,answered,238,53,0.33,stop,a699604ab1e6,"product_question
+1 = product_question"
+hand,pilot-028,borderline,shipping_delay+refund_status,shipping_delay,shipping_delay,true,answered,255,155,0.73,stop,f6dec8d5b19a,"shipping_delay
+1 = shipping_delay"
+hand,pilot-029,borderline,wrong_item+sizing,wrong_item,wrong_item,true,answered,253,262,1.47,stop,03c28e3093cc,"wrong_item
+1 = wrong_item"
+hand,pilot-030,borderline,damaged_item+refund_status,damaged_item,damaged_item,true,answered,256,233,1.01,stop,fc985e49b7aa,"damaged_item
+1 = damaged_item"
+hand,pilot-031,borderline,damaged_item+product_question,damaged_item,damaged_item,true,answered,246,141,1.06,stop,bbe0742b6fd8,"damaged_item
+1 = damaged_item"
+hand,pilot-032,borderline,wrong_item+product_question,wrong_item,wrong_item,true,answered,248,182,0.91,stop,c6f80a80f552,"wrong_item
+1 = wrong_item"
+hand,pilot-033,clear,refund_status,refund_status,refund_status,true,answered,239,51,0.39,stop,c3416154f94a,"refund_status
+1 = refund_status"
+hand,pilot-034,borderline,damaged_item+wrong_item,damaged_item,wrong_item,false,answered,248,288,1.3,stop,2ba7fff0201b,"wrong_item
+1 = wrong_item"
+hand,pilot-035,borderline,shipping_delay+damaged_item,shipping_delay,shipping_delay,true,answered,255,181,0.86,stop,763011ef108a,"shipping_delay
+1 = shipping_delay"
+hand,pilot-036,borderline,refund_status+sizing,refund_status,sizing,false,answered,254,123,0.61,stop,4ba5163bc36e,"sizing
+1 = sizing"
+hand,pilot-037,clear,damaged_item,damaged_item,damaged_item,true,answered,239,65,0.38,stop,2bf6df8377fd,"damaged_item
+1 = damaged_item"
+hand,pilot-038,clear,shipping_delay,shipping_delay,shipping_delay,true,answered,238,39,0.27,stop,1710ada5ce9e,"shipping_delay
+1 = shipping_delay"
+hand,pilot-039,borderline,refund_status+product_question,refund_status,refund_status,true,answered,248,91,0.47,stop,70c2de26a4f7,"refund_status
+1 = refund_status"
+hand,pilot-040,borderline,wrong_item+sizing,wrong_item,wrong_item,true,answered,248,284,1.45,stop,10c069b901da,"wrong_item
+1 = wrong_item"
+hand,pilot-041,borderline,sizing+product_question,sizing,sizing,true,answered,245,105,0.51,stop,caf3f024e4c6,"sizing
+1 = sizing"
+hand,pilot-042,clear,shipping_delay,shipping_delay,shipping_delay,true,answered,239,74,0.42,stop,f9cbdfb4bcd9,"shipping_delay
+1 = shipping_delay"
+one_rule,pilot-001,clear,sizing,sizing,sizing,true,answered,272,86,0.55,stop,f83b6e2d4819,"sizing
+1 = sizing"
+one_rule,pilot-002,borderline,refund_status+wrong_item,refund_status,refund_status,true,answered,291,109,0.55,stop,217b7ad1c5c2,"refund_status
+1 = refund_status"
+one_rule,pilot-003,clear,sizing,sizing,sizing,true,answered,276,94,0.64,stop,6b8554a2b7f1,"sizing
+1 = sizing"
+one_rule,pilot-004,borderline,refund_status+wrong_item,refund_status,refund_status,true,answered,295,132,0.62,stop,3719dc076d03,"refund_status
+1 = refund_status"
+one_rule,pilot-005,borderline,refund_status+product_question,refund_status,refund_status,true,answered,289,75,0.41,stop,cb68d1220d34,"refund_status
+1 = refund_status"
+one_rule,pilot-006,borderline,shipping_delay+refund_status,shipping_delay,shipping_delay,true,answered,294,74,0.44,stop,be4df82729f8,"shipping_delay
+1 = shipping_delay"
+one_rule,pilot-007,borderline,damaged_item+sizing,damaged_item,damaged_item,true,answered,285,88,0.46,stop,d99b4a329274,"damaged_item
+1 = damaged_item"
+one_rule,pilot-008,borderline,damaged_item+product_question,damaged_item,damaged_item,true,answered,287,86,0.43,stop,c4918be82d68,"damaged_item
+1 = damaged_item"
+one_rule,pilot-009,borderline,shipping_delay+damaged_item,shipping_delay,shipping_delay,true,answered,281,51,0.32,stop,2dfaca2ea9ba,"shipping_delay
+1 = shipping_delay"
+one_rule,pilot-010,borderline,refund_status+sizing,refund_status,refund_status,true,answered,288,72,0.54,stop,8b8913e4e476,"refund_status
+1 = refund_status"
+one_rule,pilot-011,clear,wrong_item,wrong_item,wrong_item,true,answered,272,77,0.43,stop,1f3cec800384,"wrong_item
+1 = wrong_item"
+one_rule,pilot-012,borderline,shipping_delay+wrong_item,shipping_delay,shipping_delay,true,answered,287,67,0.38,stop,0ef21559d785,"shipping_delay
+1 = shipping_delay"
+one_rule,pilot-013,borderline,damaged_item+sizing,damaged_item,damaged_item,true,answered,283,76,0.41,stop,53540d3aae13,"damaged_item
+1 = damaged_item"
+one_rule,pilot-014,borderline,shipping_delay+product_question,shipping_delay,shipping_delay,true,answered,286,51,0.32,stop,ccf51b1039fa,"shipping_delay
+1 = shipping_delay"
+one_rule,pilot-015,borderline,shipping_delay+wrong_item,shipping_delay,shipping_delay,true,answered,280,79,0.6,stop,5ebfb97996b4,"shipping_delay
+1 = shipping_delay"
+one_rule,pilot-016,borderline,shipping_delay+product_question,shipping_delay,shipping_delay,true,answered,282,101,0.52,stop,78f76c698a18,"shipping_delay
+1 = shipping_delay"
+one_rule,pilot-017,borderline,damaged_item+refund_status,damaged_item,damaged_item,true,answered,288,98,0.82,stop,99ffea67e860,"damaged_item
+1 = damaged_item"
+one_rule,pilot-018,borderline,wrong_item+product_question,wrong_item,wrong_item,true,answered,284,108,0.57,stop,ad470ad19bbd,"wrong_item
+1 = wrong_item"
+one_rule,pilot-019,borderline,damaged_item+wrong_item,damaged_item,damaged_item,true,answered,282,107,0.59,stop,ace67518306b,"damaged_item
+1 = damaged_item"
+one_rule,pilot-020,clear,damaged_item,damaged_item,damaged_item,true,answered,270,64,0.41,stop,d3c9896aa2e2,"damaged_item
+1 = damaged_item"
+one_rule,pilot-021,clear,wrong_item,wrong_item,wrong_item,true,answered,274,94,0.47,stop,d183665e176e,"wrong_item
+1 = wrong_item"
+one_rule,pilot-022,clear,refund_status,refund_status,refund_status,true,answered,269,81,0.57,stop,2f2d360912b6,"refund_status
+1 = refund_status"
+one_rule,pilot-023,borderline,sizing+product_question,sizing,sizing,true,answered,285,71,0.65,stop,959142befbca,"sizing
+1 = sizing"
+one_rule,pilot-024,borderline,shipping_delay+sizing,shipping_delay,shipping_delay,true,answered,284,91,0.5,stop,0fb03f5a3c8e,"shipping_delay
+1 = shipping_delay"
+one_rule,pilot-025,borderline,shipping_delay+sizing,shipping_delay,shipping_delay,true,answered,290,68,0.47,stop,33fc6e0a01fc,"shipping_delay
+1 = shipping_delay"
+one_rule,pilot-026,clear,product_question,product_question,product_question,true,answered,274,41,0.28,stop,02fca063b228,"product_question
+1 = product_question"
+one_rule,pilot-027,clear,product_question,product_question,product_question,true,answered,272,62,0.43,stop,5602f1c5a651,"product_question
+1 = product_question"
+one_rule,pilot-028,borderline,shipping_delay+refund_status,shipping_delay,shipping_delay,true,answered,289,97,0.49,stop,4356d1ea6b22,"shipping_delay
+1 = shipping_delay"
+one_rule,pilot-029,borderline,wrong_item+sizing,wrong_item,wrong_item,true,answered,287,72,0.39,stop,7635dec59675,"wrong_item
+1 = wrong_item"
+one_rule,pilot-030,borderline,damaged_item+refund_status,damaged_item,damaged_item,true,answered,290,81,0.5,stop,4934b9ae3ff9,"damaged_item
+1 = damaged_item"
+one_rule,pilot-031,borderline,damaged_item+product_question,damaged_item,damaged_item,true,answered,280,74,0.52,stop,ea952576cdbb,"damaged_item
+1 = damaged_item"
+one_rule,pilot-032,borderline,wrong_item+product_question,wrong_item,wrong_item,true,answered,282,124,0.57,stop,90fac787ce3a,"wrong_item
+1 = wrong_item"
+one_rule,pilot-033,clear,refund_status,refund_status,refund_status,true,answered,273,58,0.43,stop,bbe9d9619a27,"refund_status
+1 = refund_status"
+one_rule,pilot-034,borderline,damaged_item+wrong_item,damaged_item,damaged_item,true,answered,282,90,0.62,stop,902c995636d3,"damaged_item
+1 = damaged_item"
+one_rule,pilot-035,borderline,shipping_delay+damaged_item,shipping_delay,shipping_delay,true,answered,289,62,0.48,stop,448a5dc29e77,"shipping_delay
+1 = shipping_delay"
+one_rule,pilot-036,borderline,refund_status+sizing,refund_status,refund_status,true,answered,288,76,0.75,stop,3e278bd3bd43,"refund_status
+1 = refund_status"
+one_rule,pilot-037,clear,damaged_item,damaged_item,damaged_item,true,answered,273,63,0.36,stop,6260a55ae107,"damaged_item
+1 = damaged_item"
+one_rule,pilot-038,clear,shipping_delay,shipping_delay,shipping_delay,true,answered,272,46,0.29,stop,628151c5a7a4,"shipping_delay
+1 = shipping_delay"
+one_rule,pilot-039,borderline,refund_status+product_question,refund_status,refund_status,true,answered,282,71,0.39,stop,49a57ce4622d,"refund_status
+1 = refund_status"
+one_rule,pilot-040,borderline,wrong_item+sizing,wrong_item,wrong_item,true,answered,282,88,0.47,stop,f47d3695bfa2,"wrong_item
+1 = wrong_item"
+one_rule,pilot-041,borderline,sizing+product_question,sizing,sizing,true,answered,279,75,0.78,stop,2265e0261e62,"sizing
+1 = sizing"
+one_rule,pilot-042,clear,shipping_delay,shipping_delay,shipping_delay,true,answered,273,60,0.35,stop,46ec829a4d65,"shipping_delay
+1 = shipping_delay"
+three_chosen,pilot-001,clear,sizing,sizing,sizing,true,answered,396,69,0.39,stop,e01743d4a595,"sizing
+1 = sizing"
+three_chosen,pilot-002,borderline,refund_status+wrong_item,refund_status,refund_status,true,answered,415,470,2.12,stop,699ca7860128,"refund_status
+1 = refund_status"
+three_chosen,pilot-003,clear,sizing,sizing,sizing,true,answered,400,54,0.43,stop,73c1c95dfaac,"sizing
+1 = sizing"
+three_chosen,pilot-004,borderline,refund_status+wrong_item,refund_status,refund_status,true,answered,419,397,1.89,stop,7d9a76d6af2c,"refund_status
+1 = refund_status"
+three_chosen,pilot-005,borderline,refund_status+product_question,refund_status,refund_status,true,answered,413,315,1.45,stop,12b9602516c0,"refund_status
+1 = refund_status"
+three_chosen,pilot-006,borderline,shipping_delay+refund_status,shipping_delay,refund_status,false,answered,418,366,1.68,stop,138ca43087ca,"refund_status
+1 = refund_status"
+three_chosen,pilot-007,borderline,damaged_item+sizing,damaged_item,sizing,false,answered,409,326,1.51,stop,7c8ce30750b3,"sizing
+1 = sizing"
+three_chosen,pilot-008,borderline,damaged_item+product_question,damaged_item,damaged_item,true,answered,411,671,3.01,stop,b5e4426a2edc,"damaged_item
+1 = damaged_item"
+three_chosen,pilot-009,borderline,shipping_delay+damaged_item,shipping_delay,shipping_delay,true,answered,405,429,2.08,stop,1c0087e21966,"shipping_delay
+1 = shipping_delay"
+three_chosen,pilot-010,borderline,refund_status+sizing,refund_status,refund_status,true,answered,412,397,1.76,stop,bd7dcbcb395e,"refund_status
+1 = refund_status"
+three_chosen,pilot-011,clear,wrong_item,wrong_item,wrong_item,true,answered,396,41,0.34,stop,c174aac7df6c,"wrong_item
+1 = wrong_item"
+three_chosen,pilot-012,borderline,shipping_delay+wrong_item,shipping_delay,shipping_delay,true,answered,411,330,1.44,stop,18699a7ac768,"shipping_delay
+1 = shipping_delay"
+three_chosen,pilot-013,borderline,damaged_item+sizing,damaged_item,damaged_item,true,answered,407,671,2.68,stop,552b2846fc22,"damaged_item
+1 = damaged_item"
+three_chosen,pilot-014,borderline,shipping_delay+product_question,shipping_delay,shipping_delay,true,answered,410,615,2.4,stop,b11f407c2367,"shipping_delay
+1 = shipping_delay"
+three_chosen,pilot-015,borderline,shipping_delay+wrong_item,shipping_delay,shipping_delay,true,answered,404,218,0.93,stop,6d36220151c5,"shipping_delay
+1 = shipping_delay"
+three_chosen,pilot-016,borderline,shipping_delay+product_question,shipping_delay,shipping_delay,true,answered,406,157,0.73,stop,cb0d6c78e5ec,"shipping_delay
+1 = shipping_delay"
+three_chosen,pilot-017,borderline,damaged_item+refund_status,damaged_item,refund_status,false,answered,412,604,2.73,stop,f1f4d5f7b5e3,"refund_status
+1 = refund_status"
+three_chosen,pilot-018,borderline,wrong_item+product_question,wrong_item,wrong_item,true,answered,408,444,2.24,stop,a3766e6348f7,"wrong_item
+1 = wrong_item"
+three_chosen,pilot-019,borderline,damaged_item+wrong_item,damaged_item,wrong_item,false,answered,406,557,2.2,stop,282d74078a8a,"wrong_item
+1 = wrong_item"
+three_chosen,pilot-020,clear,damaged_item,damaged_item,damaged_item,true,answered,394,53,0.37,stop,d2685cbe9962,"damaged_item
+1 = damaged_item"
+three_chosen,pilot-021,clear,wrong_item,wrong_item,wrong_item,true,answered,398,61,0.39,stop,22551acc85a0,"wrong_item
+1 = wrong_item"
+three_chosen,pilot-022,clear,refund_status,refund_status,refund_status,true,answered,393,56,0.34,stop,3094daea0f02,"refund_status
+1 = refund_status"
+three_chosen,pilot-023,borderline,sizing+product_question,sizing,sizing,true,answered,409,535,2.34,stop,54d78826ef76,"sizing
+1 = sizing"
+three_chosen,pilot-024,borderline,shipping_delay+sizing,shipping_delay,shipping_delay,true,answered,408,237,1.0,stop,313313d66233,"shipping_delay
+1 = shipping_delay"
+three_chosen,pilot-025,borderline,shipping_delay+sizing,shipping_delay,shipping_delay,true,answered,414,673,2.68,stop,67836b7cf684,"shipping_delay
+1 = shipping_delay"
+three_chosen,pilot-026,clear,product_question,product_question,product_question,true,answered,398,74,0.41,stop,53bf14b49278,"product_question
+1 = product_question"
+three_chosen,pilot-027,clear,product_question,product_question,product_question,true,answered,396,72,0.61,stop,0769d6e2acc2,"product_question
+1 = product_question"
+three_chosen,pilot-028,borderline,shipping_delay+refund_status,shipping_delay,refund_status,false,answered,413,619,2.42,stop,7cb4265f23f6,"refund_status
+1 = refund_status"
+three_chosen,pilot-029,borderline,wrong_item+sizing,wrong_item,wrong_item,true,answered,411,650,2.52,stop,329a549e7173,"wrong_item
+1 = wrong_item"
+three_chosen,pilot-030,borderline,damaged_item+refund_status,damaged_item,damaged_item,true,answered,414,774,3.13,stop,8573b32246d0,"damaged_item
+1 = damaged_item"
+three_chosen,pilot-031,borderline,damaged_item+product_question,damaged_item,damaged_item,true,answered,404,557,2.28,stop,d8b61abefaa9,"damaged_item
+1 = damaged_item"
+three_chosen,pilot-032,borderline,wrong_item+product_question,wrong_item,wrong_item,true,answered,406,431,1.72,stop,e85219c23f49,"wrong_item
+1 = wrong_item"
+three_chosen,pilot-033,clear,refund_status,refund_status,refund_status,true,answered,397,58,0.41,stop,a30f64b001c2,"refund_status
+1 = refund_status"
+three_chosen,pilot-034,borderline,damaged_item+wrong_item,damaged_item,wrong_item,false,answered,406,517,2.03,stop,94e808370b9a,"wrong_item
+1 = wrong_item"
+three_chosen,pilot-035,borderline,shipping_delay+damaged_item,shipping_delay,shipping_delay,true,answered,413,471,2.29,stop,c2f7df185203,"shipping_delay
+1 = shipping_delay"
+three_chosen,pilot-036,borderline,refund_status+sizing,refund_status,refund_status,true,answered,412,495,2.65,stop,4509d3cc2042,"refund_status
+1 = refund_status"
+three_chosen,pilot-037,clear,damaged_item,damaged_item,damaged_item,true,answered,397,65,0.46,stop,d302755591c7,"damaged_item
+1 = damaged_item"
+three_chosen,pilot-038,clear,shipping_delay,shipping_delay,shipping_delay,true,answered,396,60,0.36,stop,4239ef0bb2bb,"shipping_delay
+1 = shipping_delay"
+three_chosen,pilot-039,borderline,refund_status+product_question,refund_status,refund_status,true,answered,406,213,1.17,stop,25b30211cb5d,"refund_status
+1 = refund_status"
+three_chosen,pilot-040,borderline,wrong_item+sizing,wrong_item,sizing,false,answered,406,867,4.6,stop,ea7a2cd9195a,"sizing
+1 = sizing"
+three_chosen,pilot-041,borderline,sizing+product_question,sizing,sizing,true,answered,403,524,2.37,stop,f76a67e12ed4,"sizing
+1 = sizing"
+three_chosen,pilot-042,clear,shipping_delay,shipping_delay,shipping_delay,true,answered,397,52,0.32,stop,40023128fefd,"shipping_delay
+1 = shipping_delay"
+three_typical,pilot-001,clear,sizing,sizing,sizing,true,answered,342,66,0.39,stop,c25734907bb3,"sizing
+1 = sizing"
+three_typical,pilot-002,borderline,refund_status+wrong_item,refund_status,wrong_item,false,answered,361,191,0.84,stop,84cccc5879a6,"wrong_item
+1 = wrong_item"
+three_typical,pilot-003,clear,sizing,sizing,sizing,true,answered,346,54,0.35,stop,d6cd798a5024,"sizing
+1 = sizing"
+three_typical,pilot-004,borderline,refund_status+wrong_item,refund_status,refund_status,true,answered,365,183,0.97,stop,2c681272614c,"refund_status
+1 = refund_status"
+three_typical,pilot-005,borderline,refund_status+product_question,refund_status,refund_status,true,answered,359,160,0.72,stop,50ccda7d4ccf,"refund_status
+1 = refund_status"
+three_typical,pilot-006,borderline,shipping_delay+refund_status,shipping_delay,refund_status,false,answered,364,220,1.05,stop,ad6dfadaf11f,"refund_status
+1 = refund_status"
+three_typical,pilot-007,borderline,damaged_item+sizing,damaged_item,damaged_item,true,answered,355,224,1.01,stop,4577a6b318bf,"damaged_item
+1 = damaged_item"
+three_typical,pilot-008,borderline,damaged_item+product_question,damaged_item,damaged_item,true,answered,357,101,0.54,stop,ef35cf570ad5,"damaged_item
+1 = damaged_item"
+three_typical,pilot-009,borderline,shipping_delay+damaged_item,shipping_delay,damaged_item,false,answered,351,127,0.67,stop,edf157beda83,"damaged_item
+1 = damaged_item"
+three_typical,pilot-010,borderline,refund_status+sizing,refund_status,refund_status,true,answered,358,131,0.65,stop,505df1ea7083,"refund_status
+1 = refund_status"
+three_typical,pilot-011,clear,wrong_item,wrong_item,wrong_item,true,answered,342,56,0.33,stop,bcabe1c18933,"wrong_item
+1 = wrong_item"
+three_typical,pilot-012,borderline,shipping_delay+wrong_item,shipping_delay,wrong_item,false,answered,357,265,1.12,stop,6d55c5011e16,"wrong_item
+1 = wrong_item"
+three_typical,pilot-013,borderline,damaged_item+sizing,damaged_item,damaged_item,true,answered,353,130,0.75,stop,00b2a83ab276,"damaged_item
+1 = damaged_item"
+three_typical,pilot-014,borderline,shipping_delay+product_question,shipping_delay,shipping_delay,true,answered,356,212,0.92,stop,92d5fb61c3e8,"shipping_delay
+1 = shipping_delay"
+three_typical,pilot-015,borderline,shipping_delay+wrong_item,shipping_delay,wrong_item,false,answered,350,142,0.67,stop,1fc2496f623b,"wrong_item
+1 = wrong_item"
+three_typical,pilot-016,borderline,shipping_delay+product_question,shipping_delay,shipping_delay,true,answered,352,142,0.87,stop,661ffde2da93,"shipping_delay
+1 = shipping_delay"
+three_typical,pilot-017,borderline,damaged_item+refund_status,damaged_item,refund_status,false,answered,358,213,1.16,stop,bb361cb0bfca,"refund_status
+1 = refund_status"
+three_typical,pilot-018,borderline,wrong_item+product_question,wrong_item,wrong_item,true,answered,354,122,0.78,stop,681916f331be,"wrong_item
+1 = wrong_item"
+three_typical,pilot-019,borderline,damaged_item+wrong_item,damaged_item,damaged_item,true,answered,352,153,0.7,stop,8db1006b2c9a,"damaged_item
+1 = damaged_item"
+three_typical,pilot-020,clear,damaged_item,damaged_item,damaged_item,true,answered,340,46,0.45,stop,d3526ebc3284,"damaged_item
+1 = damaged_item"
+three_typical,pilot-021,clear,wrong_item,wrong_item,wrong_item,true,answered,344,69,0.38,stop,b6d2a578407e,"wrong_item
+1 = wrong_item"
+three_typical,pilot-022,clear,refund_status,refund_status,refund_status,true,answered,339,57,0.36,stop,57d67ea2da35,"refund_status
+1 = refund_status"
+three_typical,pilot-023,borderline,sizing+product_question,sizing,product_question,false,answered,355,312,1.29,stop,31388a479c70,"product_question
+1 = product_question"
+three_typical,pilot-024,borderline,shipping_delay+sizing,shipping_delay,sizing,false,answered,354,130,0.8,stop,81bc461f3d09,"sizing
+1 = sizing"
+three_typical,pilot-025,borderline,shipping_delay+sizing,shipping_delay,shipping_delay,true,answered,360,154,0.75,stop,6562b59d85c8,"shipping_delay
+1 = shipping_delay"
+three_typical,pilot-026,clear,product_question,product_question,product_question,true,answered,344,70,0.39,stop,92f233221fcf,"product_question
+1 = product_question"
+three_typical,pilot-027,clear,product_question,product_question,product_question,true,answered,342,39,0.28,stop,59871fe64f09,"product_question
+1 = product_question"
+three_typical,pilot-028,borderline,shipping_delay+refund_status,shipping_delay,shipping_delay,true,answered,359,161,0.72,stop,537b278115d0,"shipping_delay
+1 = shipping_delay"
+three_typical,pilot-029,borderline,wrong_item+sizing,wrong_item,wrong_item,true,answered,357,118,0.57,stop,97298f99b79d,"wrong_item
+1 = wrong_item"
+three_typical,pilot-030,borderline,damaged_item+refund_status,damaged_item,damaged_item,true,answered,360,90,0.52,stop,99ab84245210,"damaged_item
+1 = damaged_item"
+three_typical,pilot-031,borderline,damaged_item+product_question,damaged_item,damaged_item,true,answered,350,154,0.99,stop,4ad449f87896,"damaged_item
+1 = damaged_item"
+three_typical,pilot-032,borderline,wrong_item+product_question,wrong_item,wrong_item,true,answered,352,224,0.95,stop,3fdb03ef432e,"wrong_item
+1 = wrong_item"
+three_typical,pilot-033,clear,refund_status,refund_status,refund_status,true,answered,343,31,0.29,stop,be9554528ebb,"refund_status
+1 = refund_status"
+three_typical,pilot-034,borderline,damaged_item+wrong_item,damaged_item,wrong_item,false,answered,352,211,1.08,stop,e10d5e71f59a,"wrong_item
+1 = wrong_item"
+three_typical,pilot-035,borderline,shipping_delay+damaged_item,shipping_delay,shipping_delay,true,answered,359,189,1.0,stop,4be4970c5bb3,"shipping_delay
+1 = shipping_delay"
+three_typical,pilot-036,borderline,refund_status+sizing,refund_status,sizing,false,answered,358,152,0.9,stop,0d25717249b5,"sizing
+1 = sizing"
+three_typical,pilot-037,clear,damaged_item,damaged_item,damaged_item,true,answered,343,63,0.39,stop,7f317ed1ba0f,"damaged_item
+1 = damaged_item"
+three_typical,pilot-038,clear,shipping_delay,shipping_delay,shipping_delay,true,answered,342,39,0.27,stop,bb75fc85ad8c,"shipping_delay
+1 = shipping_delay"
+three_typical,pilot-039,borderline,refund_status+product_question,refund_status,refund_status,true,answered,352,114,0.86,stop,6aad1b15c80c,"refund_status
+1 = refund_status"
+three_typical,pilot-040,borderline,wrong_item+sizing,wrong_item,sizing,false,answered,352,169,0.81,stop,74ccb9d9f66f,"sizing
+1 = sizing"
+three_typical,pilot-041,borderline,sizing+product_question,sizing,sizing,true,answered,349,176,1.12,stop,1acdae867b04,"sizing
+1 = sizing"
+three_typical,pilot-042,clear,shipping_delay,shipping_delay,shipping_delay,true,answered,343,58,0.39,stop,dc4a7c78c5f3,"shipping_delay
+1 = shipping_delay"
+twelve,pilot-001,clear,sizing,sizing,sizing,true,answered,795,64,0.42,stop,8f06d3cff350,"sizing
+1 = sizing"
+twelve,pilot-002,borderline,refund_status+wrong_item,refund_status,refund_status,true,answered,814,767,4.35,stop,eda35a4d2f9f,"refund_status
+1 = refund_status"
+twelve,pilot-003,clear,sizing,sizing,sizing,true,answered,799,55,0.47,stop,604cbfad3383,"sizing
+1 = sizing"
+twelve,pilot-004,borderline,refund_status+wrong_item,refund_status,refund_status,true,answered,818,1049,4.29,stop,c1d2f9e59507,"refund_status
+1 = refund_status"
+twelve,pilot-005,borderline,refund_status+product_question,refund_status,refund_status,true,answered,812,783,4.51,stop,14204e474a5c,"refund_status
+1 = refund_status"
+twelve,pilot-006,borderline,shipping_delay+refund_status,shipping_delay,shipping_delay,true,answered,817,687,2.84,stop,031975254102,"shipping_delay
+1 = shipping_delay"
+twelve,pilot-007,borderline,damaged_item+sizing,damaged_item,sizing,false,answered,808,220,0.95,stop,ea7e36017af0,"sizing
+1 = sizing"
+twelve,pilot-008,borderline,damaged_item+product_question,damaged_item,damaged_item,true,answered,810,228,0.97,stop,f329761360c6,"damaged_item
+1 = damaged_item"
+twelve,pilot-009,borderline,shipping_delay+damaged_item,shipping_delay,shipping_delay,true,answered,804,1253,5.0,stop,8e60f00f82ad,"shipping_delay
+1 = shipping_delay"
+twelve,pilot-010,borderline,refund_status+sizing,refund_status,refund_status,true,answered,811,292,1.37,stop,6b916dc7292d,"refund_status
+1 = refund_status"
+twelve,pilot-011,clear,wrong_item,wrong_item,wrong_item,true,answered,795,39,0.3,stop,cc509fd097c7,"wrong_item
+1 = wrong_item"
+twelve,pilot-012,borderline,shipping_delay+wrong_item,shipping_delay,shipping_delay,true,answered,810,222,0.98,stop,d4ddb32e8b26,"shipping_delay
+1 = shipping_delay"
+twelve,pilot-013,borderline,damaged_item+sizing,damaged_item,damaged_item,true,answered,806,1253,6.08,stop,207b04e28ea9,"damaged_item
+1 = damaged_item"
+twelve,pilot-014,borderline,shipping_delay+product_question,shipping_delay,shipping_delay,true,answered,809,900,3.7,stop,f7641481208a,"shipping_delay
+1 = shipping_delay"
+twelve,pilot-015,borderline,shipping_delay+wrong_item,shipping_delay,shipping_delay,true,answered,803,1881,7.64,stop,b9c8ad287b33,"shipping_delay
+1 = shipping_delay"
+twelve,pilot-016,borderline,shipping_delay+product_question,shipping_delay,shipping_delay,true,answered,805,285,1.48,stop,4dee55227958,"shipping_delay
+1 = shipping_delay"
+twelve,pilot-017,borderline,damaged_item+refund_status,damaged_item,damaged_item,true,answered,811,1645,7.76,stop,88f2bc9aa88a,"damaged_item
+1 = damaged_item"
+twelve,pilot-018,borderline,wrong_item+product_question,wrong_item,wrong_item,true,answered,807,994,4.83,stop,e06dbb63acbe,"wrong_item
+1 = wrong_item"
+twelve,pilot-019,borderline,damaged_item+wrong_item,damaged_item,damaged_item,true,answered,805,302,1.26,stop,d99d00bd5b9e,"damaged_item
+1 = damaged_item"
+twelve,pilot-020,clear,damaged_item,damaged_item,damaged_item,true,answered,793,60,0.45,stop,83ef6ef50f88,"damaged_item
+1 = damaged_item"
+twelve,pilot-021,clear,wrong_item,wrong_item,wrong_item,true,answered,797,147,0.75,stop,ad8bb33bf341,"wrong_item
+1 = wrong_item"
+twelve,pilot-022,clear,refund_status,refund_status,refund_status,true,answered,792,55,0.33,stop,dc2050759cf6,"refund_status
+1 = refund_status"
+twelve,pilot-023,borderline,sizing+product_question,sizing,product_question,false,answered,808,989,3.91,stop,9fa2558f2760,"product_question
+1 = product_question"
+twelve,pilot-024,borderline,shipping_delay+sizing,shipping_delay,shipping_delay,true,answered,807,1106,4.41,stop,fb8b6065b89e,"shipping_delay
+1 = shipping_delay"
+twelve,pilot-025,borderline,shipping_delay+sizing,shipping_delay,,false,cut,813,2000,9.78,length,12b0a91a402e,
+twelve,pilot-026,clear,product_question,product_question,product_question,true,answered,797,61,0.39,stop,c6cba01a44e5,"product_question
+1 = product_question"
+twelve,pilot-027,clear,product_question,product_question,product_question,true,answered,795,55,0.33,stop,6d667486269c,"product_question
+1 = product_question"
+twelve,pilot-028,borderline,shipping_delay+refund_status,shipping_delay,shipping_delay,true,answered,812,724,2.88,stop,a3513dcb3098,"shipping_delay
+1 = shipping_delay"
+twelve,pilot-029,borderline,wrong_item+sizing,wrong_item,wrong_item,true,answered,810,1065,4.77,stop,9b81d098c1c9,"wrong_item
+1 = wrong_item"
+twelve,pilot-030,borderline,damaged_item+refund_status,damaged_item,refund_status,false,answered,813,559,2.85,stop,cc58c6acffee,"refund_status
+1 = refund_status"
+twelve,pilot-031,borderline,damaged_item+product_question,damaged_item,damaged_item,true,answered,803,387,1.62,stop,cb738120b8f0,"damaged_item
+1 = damaged_item"
+twelve,pilot-032,borderline,wrong_item+product_question,wrong_item,wrong_item,true,answered,805,1115,4.29,stop,c1314d2dacdd,"wrong_item
+1 = wrong_item"
+twelve,pilot-033,clear,refund_status,refund_status,refund_status,true,answered,796,38,0.3,stop,f9759b0878ab,"refund_status
+1 = refund_status"
+twelve,pilot-034,borderline,damaged_item+wrong_item,damaged_item,wrong_item,false,answered,805,371,1.68,stop,7d874268ecde,"wrong_item
+1 = wrong_item"
+twelve,pilot-035,borderline,shipping_delay+damaged_item,shipping_delay,shipping_delay,true,answered,812,511,2.84,stop,6c112059edfa,"shipping_delay
+1 = shipping_delay"
+twelve,pilot-036,borderline,refund_status+sizing,refund_status,refund_status,true,answered,811,1086,4.7,stop,4ebac6aaab9a,"refund_status
+1 = refund_status"
+twelve,pilot-037,clear,damaged_item,damaged_item,damaged_item,true,answered,796,48,0.31,stop,b8831d14d0a9,"damaged_item
+1 = damaged_item"
+twelve,pilot-038,clear,shipping_delay,shipping_delay,shipping_delay,true,answered,795,68,0.39,stop,9b11a6892453,"shipping_delay
+1 = shipping_delay"
+twelve,pilot-039,borderline,refund_status+product_question,refund_status,refund_status,true,answered,805,735,2.87,stop,7f6b4320df58,"refund_status
+1 = refund_status"
+twelve,pilot-040,borderline,wrong_item+sizing,wrong_item,wrong_item,true,answered,805,846,4.13,stop,9726616c82e0,"wrong_item
+1 = wrong_item"
+twelve,pilot-041,borderline,sizing+product_question,sizing,sizing,true,answered,802,234,1.22,stop,71b8eacf770f,"sizing
+1 = sizing"
+twelve,pilot-042,clear,shipping_delay,shipping_delay,shipping_delay,true,answered,796,98,0.51,stop,f81b54d32cad,"shipping_delay
+1 = shipping_delay"

@@ -1,0 +1,338 @@
+{
+ "new_calls": 210,
+ "answers": 210,
+ "arms": [
+  {
+   "kind": "borderline",
+   "arm": "hand",
+   "answers": 30,
+   "accuracy": 66.7,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 252,
+   "completion_tokens": 176,
+   "median_seconds": 0.8
+  },
+  {
+   "kind": "borderline",
+   "arm": "one_rule",
+   "answers": 30,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 286,
+   "completion_tokens": 84,
+   "median_seconds": 0.5
+  },
+  {
+   "kind": "borderline",
+   "arm": "three_chosen",
+   "answers": 30,
+   "accuracy": 76.7,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 410,
+   "completion_tokens": 484,
+   "median_seconds": 2.2
+  },
+  {
+   "kind": "borderline",
+   "arm": "three_typical",
+   "answers": 30,
+   "accuracy": 63.3,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 356,
+   "completion_tokens": 169,
+   "median_seconds": 0.8
+  },
+  {
+   "kind": "borderline",
+   "arm": "twelve",
+   "answers": 30,
+   "accuracy": 83.3,
+   "missing": 0,
+   "cut": 1,
+   "prompt_tokens": 809,
+   "completion_tokens": 816,
+   "median_seconds": 3.8
+  },
+  {
+   "kind": "clear",
+   "arm": "hand",
+   "answers": 12,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 238,
+   "completion_tokens": 54,
+   "median_seconds": 0.4
+  },
+  {
+   "kind": "clear",
+   "arm": "one_rule",
+   "answers": 12,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 272,
+   "completion_tokens": 69,
+   "median_seconds": 0.4
+  },
+  {
+   "kind": "clear",
+   "arm": "three_chosen",
+   "answers": 12,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 396,
+   "completion_tokens": 60,
+   "median_seconds": 0.4
+  },
+  {
+   "kind": "clear",
+   "arm": "three_typical",
+   "answers": 12,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 342,
+   "completion_tokens": 54,
+   "median_seconds": 0.4
+  },
+  {
+   "kind": "clear",
+   "arm": "twelve",
+   "answers": 12,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 796,
+   "completion_tokens": 66,
+   "median_seconds": 0.4
+  }
+ ],
+ "pairs": [
+  {
+   "A": "hand",
+   "B": "one_rule",
+   "questions": 30,
+   "clusters": 15,
+   "mean_A": 0.667,
+   "mean_B": 1.0,
+   "difference": 0.333,
+   "low": 0.2,
+   "high": 0.433,
+   "p": 0.003,
+   "changed": 0.333,
+   "sd": 0.479,
+   "design_effect": 0.518,
+   "p_holm": 0.011
+  },
+  {
+   "A": "hand",
+   "B": "three_chosen",
+   "questions": 30,
+   "clusters": 15,
+   "mean_A": 0.667,
+   "mean_B": 0.767,
+   "difference": 0.1,
+   "low": -0.1,
+   "high": 0.3,
+   "p": 0.509,
+   "changed": 0.3,
+   "sd": 0.548,
+   "design_effect": 1.0,
+   "p_holm": 1.0
+  },
+  {
+   "A": "three_typical",
+   "B": "three_chosen",
+   "questions": 30,
+   "clusters": 15,
+   "mean_A": 0.633,
+   "mean_B": 0.767,
+   "difference": 0.133,
+   "low": -0.067,
+   "high": 0.367,
+   "p": 0.399,
+   "changed": 0.333,
+   "sd": 0.571,
+   "design_effect": 1.196,
+   "p_holm": 1.0
+  },
+  {
+   "A": "hand",
+   "B": "three_typical",
+   "questions": 30,
+   "clusters": 15,
+   "mean_A": 0.667,
+   "mean_B": 0.633,
+   "difference": -0.033,
+   "low": -0.133,
+   "high": 0.067,
+   "p": 1.0,
+   "changed": 0.1,
+   "sd": 0.32,
+   "design_effect": 1.024
+  },
+  {
+   "A": "hand",
+   "B": "twelve",
+   "questions": 30,
+   "clusters": 15,
+   "mean_A": 0.667,
+   "mean_B": 0.833,
+   "difference": 0.167,
+   "low": 0.067,
+   "high": 0.3,
+   "p": 0.066,
+   "changed": 0.3,
+   "sd": 0.531,
+   "design_effect": 0.423
+  },
+  {
+   "A": "three_chosen",
+   "B": "twelve",
+   "questions": 30,
+   "clusters": 15,
+   "mean_A": 0.767,
+   "mean_B": 0.833,
+   "difference": 0.067,
+   "low": -0.1,
+   "high": 0.267,
+   "p": 0.75,
+   "changed": 0.267,
+   "sd": 0.521,
+   "design_effect": 1.018
+  },
+  {
+   "A": "one_rule",
+   "B": "twelve",
+   "questions": 30,
+   "clusters": 15,
+   "mean_A": 1.0,
+   "mean_B": 0.833,
+   "difference": -0.167,
+   "low": -0.3,
+   "high": -0.067,
+   "p": 0.065,
+   "changed": 0.167,
+   "sd": 0.379,
+   "design_effect": 0.829
+  }
+ ],
+ "broken": [
+  {
+   "arm": "one_rule",
+   "tickets": 12,
+   "lost": 0,
+   "gained": 0,
+   "highest": 24.2
+  },
+  {
+   "arm": "three_chosen",
+   "tickets": 12,
+   "lost": 0,
+   "gained": 0,
+   "highest": 24.2
+  },
+  {
+   "arm": "three_typical",
+   "tickets": 12,
+   "lost": 0,
+   "gained": 0,
+   "highest": 24.2
+  },
+  {
+   "arm": "twelve",
+   "tickets": 12,
+   "lost": 0,
+   "gained": 0,
+   "highest": 24.2
+  }
+ ],
+ "price": [
+  {
+   "arm": "hand",
+   "right_borderline": 66.7,
+   "right_clear": 100,
+   "prompt_tokens": 248,
+   "completion_tokens": 141,
+   "extra_tokens": 0,
+   "points_gained": 0.0
+  },
+  {
+   "arm": "one_rule",
+   "right_borderline": 100,
+   "right_clear": 100,
+   "prompt_tokens": 282,
+   "completion_tokens": 80,
+   "extra_tokens": 34,
+   "points_gained": 33.3,
+   "points_per_100_tokens": 97.9
+  },
+  {
+   "arm": "three_chosen",
+   "right_borderline": 76.7,
+   "right_clear": 100,
+   "prompt_tokens": 406,
+   "completion_tokens": 363,
+   "extra_tokens": 158,
+   "points_gained": 10.0,
+   "points_per_100_tokens": 6.3
+  },
+  {
+   "arm": "three_typical",
+   "right_borderline": 63.3,
+   "right_clear": 100,
+   "prompt_tokens": 352,
+   "completion_tokens": 136,
+   "extra_tokens": 104,
+   "points_gained": -3.4,
+   "points_per_100_tokens": -3.3
+  },
+  {
+   "arm": "twelve",
+   "right_borderline": 83.3,
+   "right_clear": 100,
+   "prompt_tokens": 805,
+   "completion_tokens": 602,
+   "extra_tokens": 557,
+   "points_gained": 16.6,
+   "points_per_100_tokens": 3.0
+  }
+ ],
+ "exposure": [
+  {
+   "arm": "three_chosen",
+   "pairs": "shown",
+   "tickets": 6,
+   "hand": 50.0,
+   "right": 100
+  },
+  {
+   "arm": "three_chosen",
+   "pairs": "not shown",
+   "tickets": 24,
+   "hand": 70.8,
+   "right": 70.8
+  },
+  {
+   "arm": "twelve",
+   "pairs": "shown",
+   "tickets": 18,
+   "hand": 66.7,
+   "right": 88.9
+  },
+  {
+   "arm": "twelve",
+   "pairs": "not shown",
+   "tickets": 12,
+   "hand": 66.7,
+   "right": 75.0
+  }
+ ],
+ "advice": "There is room. Run 05-optimize-prompt, then stage 'full'."
+}

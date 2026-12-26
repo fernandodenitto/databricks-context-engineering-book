@@ -1,0 +1,198 @@
+{
+ "new_calls": 252,
+ "answers": 252,
+ "arms": [
+  {
+   "kind": "borderline",
+   "arm": "whole",
+   "answers": 30,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 444,
+   "completion_tokens": 91,
+   "median_seconds": 0.5
+  },
+  {
+   "kind": "borderline",
+   "arm": "without answer",
+   "answers": 30,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 436,
+   "completion_tokens": 98,
+   "median_seconds": 0.6
+  },
+  {
+   "kind": "borderline",
+   "arm": "without examples",
+   "answers": 30,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 286,
+   "completion_tokens": 85,
+   "median_seconds": 0.5
+  },
+  {
+   "kind": "borderline",
+   "arm": "without labels",
+   "answers": 30,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 362,
+   "completion_tokens": 92,
+   "median_seconds": 0.5
+  },
+  {
+   "kind": "borderline",
+   "arm": "without rule",
+   "answers": 30,
+   "accuracy": 76.7,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 410,
+   "completion_tokens": 513,
+   "median_seconds": 2.4
+  },
+  {
+   "kind": "borderline",
+   "arm": "without task",
+   "answers": 30,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 412,
+   "completion_tokens": 95,
+   "median_seconds": 0.6
+  },
+  {
+   "kind": "clear",
+   "arm": "whole",
+   "answers": 12,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 430,
+   "completion_tokens": 67,
+   "median_seconds": 0.4
+  },
+  {
+   "kind": "clear",
+   "arm": "without answer",
+   "answers": 12,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 422,
+   "completion_tokens": 64,
+   "median_seconds": 0.5
+  },
+  {
+   "kind": "clear",
+   "arm": "without examples",
+   "answers": 12,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 272,
+   "completion_tokens": 73,
+   "median_seconds": 0.5
+  },
+  {
+   "kind": "clear",
+   "arm": "without labels",
+   "answers": 12,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 348,
+   "completion_tokens": 63,
+   "median_seconds": 0.4
+  },
+  {
+   "kind": "clear",
+   "arm": "without rule",
+   "answers": 12,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 396,
+   "completion_tokens": 54,
+   "median_seconds": 0.4
+  },
+  {
+   "kind": "clear",
+   "arm": "without task",
+   "answers": 12,
+   "accuracy": 100,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 398,
+   "completion_tokens": 68,
+   "median_seconds": 0.5
+  }
+ ],
+ "pairs": [],
+ "broken": [],
+ "price": [
+  {
+   "arm": "whole",
+   "right_borderline": 100,
+   "right_clear": 100,
+   "prompt_tokens": 440,
+   "completion_tokens": 84,
+   "extra_tokens": 0,
+   "points_gained": 0
+  },
+  {
+   "arm": "without answer",
+   "right_borderline": 100,
+   "right_clear": 100,
+   "prompt_tokens": 432,
+   "completion_tokens": 89,
+   "extra_tokens": -8,
+   "points_gained": 0
+  },
+  {
+   "arm": "without examples",
+   "right_borderline": 100,
+   "right_clear": 100,
+   "prompt_tokens": 282,
+   "completion_tokens": 82,
+   "extra_tokens": -158,
+   "points_gained": 0
+  },
+  {
+   "arm": "without labels",
+   "right_borderline": 100,
+   "right_clear": 100,
+   "prompt_tokens": 358,
+   "completion_tokens": 84,
+   "extra_tokens": -82,
+   "points_gained": 0
+  },
+  {
+   "arm": "without rule",
+   "right_borderline": 76.7,
+   "right_clear": 100,
+   "prompt_tokens": 406,
+   "completion_tokens": 381,
+   "extra_tokens": -34,
+   "points_gained": -23.3
+  },
+  {
+   "arm": "without task",
+   "right_borderline": 100,
+   "right_clear": 100,
+   "prompt_tokens": 408,
+   "completion_tokens": 87,
+   "extra_tokens": -32,
+   "points_gained": 0
+  }
+ ],
+ "exposure": [],
+ "advice": null
+}
