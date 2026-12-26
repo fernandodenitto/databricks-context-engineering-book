@@ -163,3 +163,22 @@ prompts of the first five arms are unchanged. One arm is new.
   comparisons with `full`, as part of the spread between cases. The run says nothing about how much two summaries of the same
   case differ.
 - **Tokens.** The table per arm shows what writing the summary and the list cost, beside the size of the call.
+
+---
+
+# After the pilot, 26 December 2026, before any call of the full run
+
+**What the pilot gave.** 4 cases, 20 `active` requests per arm. Obeyed: `pinned` 20, `cleared` 18, `full` 15, `summary` 13,
+`last_turns` 0. Rule 2 applies: `full` is below 80%, so we read its wrong answers first.
+
+**What we read.** All five wrong answers of `full` name the option that the request excludes, the one the question alone
+points to. The requests are one plain sentence each ("Whatever we offer, not in olive"), and none can be read two ways. The
+same questions, word for word, were answered without an error in `pinned`. So the task is clear, and the errors are requests
+that the model passed over with the whole conversation in front of it.
+
+**What we do.** Rule 2 was written for a task that is unclear. We found nothing to repair, and changing the texts now would
+only make `full` look better. So the full run is made at this level, with nothing changed: cases, prompts, arms, hypotheses,
+tests, margin and budget. This is a departure from the letter of the rule, decided after seeing the pilot, and the book says so.
+
+**What it means for the hypotheses.** Hypothesis 2 expected `full` to be the best case. The pilot makes that doubtful, and also
+hypothesis 3, that `pinned` and `full` are about equal. We do not rewrite them.
