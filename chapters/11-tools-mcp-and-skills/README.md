@@ -1,6 +1,18 @@
 # Chapter 11: tools, MCP and skills
 
-> **Not yet run.** The code passes its tests with a fake model. No result exists yet.
+> **Run on 26 December 2026** on Databricks Free Edition: the pilot (20 requests) and the full run (120 requests per arm).
+> Tables and every choice are in `results/`.
+
+| Arm, full run | Right tool first | Prompt tokens |
+|---|---|---|
+| `clear_5` | 100% | 382 |
+| `clear_20` | 100% | 1,113 |
+| `clear_60` | 99% | 2,554 |
+| `overlap_20` | 68% | 1,083 |
+| `few_clear` | 91% | 373 |
+
+Overlap costs 32 points (95% interval 19 to 45), length almost nothing. The search missed the right tool in 11 of 120
+requests, and the model never chose right without it.
 
 | File | Content |
 |---|---|
