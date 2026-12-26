@@ -1,0 +1,189 @@
+{
+ "new_calls": 252,
+ "answers": 216,
+ "arms": [
+  {
+   "arm": "current_10",
+   "answers": 36,
+   "right_percent": 83.3,
+   "right": 30,
+   "stale": 0,
+   "declined": 2,
+   "other": 4,
+   "missing": 0,
+   "prompt_tokens": 420,
+   "completion_tokens": 141
+  },
+  {
+   "arm": "none",
+   "answers": 36,
+   "right_percent": 16.7,
+   "right": 6,
+   "stale": 0,
+   "declined": 30,
+   "other": 0,
+   "missing": 0,
+   "prompt_tokens": 203,
+   "completion_tokens": 49
+  },
+  {
+   "arm": "semantic_10",
+   "answers": 36,
+   "right_percent": 80.6,
+   "right": 29,
+   "stale": 2,
+   "declined": 2,
+   "other": 3,
+   "missing": 0,
+   "prompt_tokens": 416,
+   "completion_tokens": 144
+  },
+  {
+   "arm": "semantic_3",
+   "answers": 36,
+   "right_percent": 61.1,
+   "right": 22,
+   "stale": 6,
+   "declined": 8,
+   "other": 0,
+   "missing": 0,
+   "prompt_tokens": 264,
+   "completion_tokens": 119
+  },
+  {
+   "arm": "semantic_30",
+   "answers": 36,
+   "right_percent": 80.6,
+   "right": 29,
+   "stale": 7,
+   "declined": 0,
+   "other": 0,
+   "missing": 0,
+   "prompt_tokens": 859,
+   "completion_tokens": 141
+  },
+  {
+   "arm": "structured",
+   "answers": 36,
+   "right_percent": 97.2,
+   "right": 35,
+   "stale": 0,
+   "declined": 1,
+   "other": 0,
+   "missing": 0,
+   "prompt_tokens": 281,
+   "completion_tokens": 84
+  }
+ ],
+ "reach": [
+  {
+   "kind": "preference",
+   "all_1": 83,
+   "all_3": 83,
+   "all_10": 100,
+   "all_30": 100
+  },
+  {
+   "kind": "updated",
+   "all_1": 25,
+   "old_1": 33,
+   "all_3": 50,
+   "old_3": 92,
+   "all_10": 100,
+   "old_10": 100,
+   "all_30": 100,
+   "old_30": 100
+  },
+  {
+   "kind": "event",
+   "all_1": 0,
+   "all_3": 67,
+   "all_10": 83,
+   "all_30": 100
+  },
+  {
+   "kind": "two_memories",
+   "all_1": 0,
+   "all_3": 17,
+   "all_10": 33,
+   "all_30": 100
+  }
+ ],
+ "topic_tokens": 417,
+ "enough": 31,
+ "pairs": [
+  {
+   "test": "1 too little",
+   "measure": "right",
+   "A": "semantic_3",
+   "B": "semantic_10",
+   "questions": 36,
+   "clusters": 21,
+   "mean_A": 0.611,
+   "mean_B": 0.806,
+   "difference": 0.194,
+   "low": 0.079,
+   "high": 0.333,
+   "p": 0.016,
+   "changed": 0.194,
+   "sd": 0.401,
+   "design_effect": 1.013,
+   "p_holm": 0.063
+  },
+  {
+   "test": "2 too much",
+   "measure": "right",
+   "A": "semantic_10",
+   "B": "semantic_30",
+   "questions": 31,
+   "clusters": 19,
+   "mean_A": 0.935,
+   "mean_B": 0.774,
+   "difference": -0.161,
+   "low": -0.314,
+   "high": -0.032,
+   "p": 0.127,
+   "changed": 0.161,
+   "sd": 0.374,
+   "design_effect": 1.293,
+   "p_holm": 0.381
+  },
+  {
+   "test": "3 stale",
+   "measure": "stale",
+   "A": "semantic_10",
+   "B": "current_10",
+   "questions": 12,
+   "clusters": 10,
+   "mean_A": 0.167,
+   "mean_B": 0.0,
+   "difference": -0.167,
+   "low": -0.364,
+   "high": 0.0,
+   "p": 0.5,
+   "changed": 0.167,
+   "sd": 0.389,
+   "design_effect": 0.883,
+   "p_holm": 0.982
+  },
+  {
+   "test": "4 lookup",
+   "measure": "right",
+   "A": "current_10",
+   "B": "structured",
+   "questions": 36,
+   "clusters": 21,
+   "mean_A": 0.833,
+   "mean_B": 0.972,
+   "difference": 0.139,
+   "low": -0.051,
+   "high": 0.362,
+   "p": 0.491,
+   "changed": 0.194,
+   "sd": 0.424,
+   "design_effect": 2.504,
+   "p_holm": 0.982
+  }
+ ],
+ "advice": "Run stage 'full' at this level."
+}
