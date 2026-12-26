@@ -8,7 +8,7 @@
 | `15-worst-case.py` | guards in code against a scripted model that obeys every planted text | 0 |
 | `15-filters-and-masks.py` | a row filter and a column mask between the agent's SQL tool and a table | 0 |
 | `HYPOTHESIS.md` | what we expect of the experiment and what it cannot show, written before the first run | |
-| `15-governing-context.py` | Experiment 9: planted texts in search results and memories, with and without marking | about 53,000 |
+| `15-governing-context.py` | Experiment of Chapter 15: planted texts in search results and memories, with and without marking | about 53,000 |
 | `planted_cases.py` | the twelve cases | |
 | `guard_arms.py` | the arms, the scoring, the token estimate | |
 

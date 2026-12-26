@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Experiment 4: what makes a model choose the wrong tool?
+# MAGIC # Experiment of Chapter 11: what makes a model choose the wrong tool?
 # MAGIC
 # MAGIC A model gets one request and a list of tools. We look only at the first tool it asks for. The lists differ
 # MAGIC in length (5, 20, 60), in names and texts (clear or overlapping), and in how they were made (all tools, or

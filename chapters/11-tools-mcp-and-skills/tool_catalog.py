@@ -1,4 +1,4 @@
-"""Sixty tools for Experiment 4: twenty that a request can need, forty that no request needs.
+"""Sixty tools for the experiment of Chapter 11: twenty that a request can need, forty that no request needs.
 
 Only the choice of a tool is scored, so a tool here is a name, a description and one parameter. No
 function stands behind it.

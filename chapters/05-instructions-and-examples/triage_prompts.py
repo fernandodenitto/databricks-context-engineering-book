@@ -1,4 +1,4 @@
-"""The prompts of Experiment 8. Every arm starts with the same instructions and adds one thing.
+"""The prompts of the experiment of Chapter 5. Every arm starts with the same instructions and adds one thing.
 
     hand            the instructions as we would have written them on the first day
     one_rule        plus one sentence: which topic wins when a ticket has two

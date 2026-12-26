@@ -1,4 +1,4 @@
-"""From saved replies to the tables of Experiment 6."""
+"""From saved replies to the tables of the experiment of Chapter 13."""
 
 from statistics import mean
 

@@ -5,7 +5,7 @@
 | File | Content |
 |---|---|
 | `HYPOTHESIS.md` | what we expect and how we will judge it, written before the first run |
-| `13-compaction.py` | Experiment 6: the same case in six contexts |
+| `13-compaction.py` | Experiment of Chapter 13: the same case in six contexts |
 | `support_cases.py` | makes the conversations, the questions and their truth; scores an answer |
 | `compaction_arms.py` | the six contexts; the pilot uses five |
 | `ch13_analysis.py` | the result tables and the rule of the pilot |

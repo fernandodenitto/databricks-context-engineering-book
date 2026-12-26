@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Experiment 2: where should the business facts live?
+# MAGIC # Experiment of Chapter 6: where should the business facts live?
 # MAGIC
 # MAGIC A model writes SQL over tables with short names and codes. We give it the same business facts in
 # MAGIC three places, and compare with no facts and with useless text of the same length.

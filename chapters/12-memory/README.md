@@ -8,7 +8,7 @@
 |---|---|
 | `12-memory-store.py` | a memory for the agent on one Delta table: remember, replace, recall, forget. No model by default |
 | `HYPOTHESIS.md` | what we expect of the experiment and how we will judge it, written before the first run |
-| `12-memory.py` | Experiment 5: six ways to choose memories, same questions. Delta tables only |
+| `12-memory.py` | Experiment of Chapter 12: six ways to choose memories, same questions. Delta tables only |
 | `memory_arms.py` | the arms, the scoring, the token estimate and the power |
 | `search_without_a_model.py` | what a search by words brings, on your computer, in seconds |
 | `12-memory-on-lakebase.py` | optional: memories and conversation state in Lakebase Postgres, with your own project |

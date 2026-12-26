@@ -1,4 +1,4 @@
-"""The cost and the reach of Experiment 7, computed before any call.
+"""The cost and the reach of the experiment of Chapter 14, computed before any call.
 
     python chapters/14-several-agents-long-tasks/ch14_design.py
 

@@ -1,4 +1,4 @@
-# Experiment 7: written before the first run
+# Experiment of Chapter 14: written before the first run
 
 Written on 26 December 2026, before any model had seen a job of this experiment.
 Changed once since then, also before the first run: the last section says what, and it wins over the text above it.

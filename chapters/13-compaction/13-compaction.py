@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Experiment 6: what does a shorter conversation forget?
+# MAGIC # Experiment of Chapter 13: what does a shorter conversation forget?
 # MAGIC
 # MAGIC Ten turns of a support case, about 8,400 tokens. Early on the user says what must not happen. At the end the
 # MAGIC assistant takes nine decisions and recalls four values. Between the two, the conversation is shortened in five ways.

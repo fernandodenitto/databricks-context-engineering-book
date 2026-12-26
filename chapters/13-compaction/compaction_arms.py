@@ -1,4 +1,4 @@
-"""The contexts of Experiment 6, built from the same case.
+"""The contexts of the experiment of Chapter 13, built from the same case.
 
 Three of them need calls of the model first: `first_calls()` prepares them, `final_prompts()` uses the
 saved replies. `summary` and `pinned` share one summary, word for word. The list is the only difference.

@@ -1,4 +1,4 @@
-"""Experiment 5: which memories enter the prompt, what a run costs, and what it can detect.
+"""Experiment of Chapter 12: which memories enter the prompt, what a run costs, and what it can detect.
 
     python chapters/12-memory/memory_arms.py          tokens per arm and power, without any model
 

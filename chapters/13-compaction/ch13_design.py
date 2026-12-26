@@ -1,4 +1,4 @@
-"""The cost, the floor and the reach of Experiment 6, computed before any call.
+"""The cost, the floor and the reach of the experiment of Chapter 13, computed before any call.
 
     python chapters/13-compaction/ch13_design.py
 """

@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Experiment 1: does a longer context make the answer worse?
+# MAGIC # Experiment of Chapter 4: does a longer context make the answer worse?
 # MAGIC
 # MAGIC A model answers questions about the terms of partner shops. Every notice it needs is in the context.
 # MAGIC We add text around those notices, unrelated or very similar, and we move the notices.

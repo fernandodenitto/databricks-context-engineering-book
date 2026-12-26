@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Experiment 3: where should a document be cut?
+# MAGIC # Experiment of Chapter 8: where should a document be cut?
 # MAGIC
 # MAGIC The same forty documents, cut in five ways. The same questions search all five. Labels are places in the
 # MAGIC source documents, so they do not depend on how we cut.

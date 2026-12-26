@@ -1,4 +1,4 @@
-"""What the full run of Experiment 2 costs, and what it can detect. No workspace, no model.
+"""What the full run of the experiment of Chapter 6 costs, and what it can detect. No workspace, no model.
 
     pip install duckdb sqlglot requests
     python chapters/06-data-as-context/budget.py

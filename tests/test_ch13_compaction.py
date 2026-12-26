@@ -1,4 +1,4 @@
-"""Experiment 6: the truth can be read from the text, no arm wins by construction where it should not,
+"""Experiment of Chapter 13: the truth can be read from the text, no arm wins by construction where it should not,
 the arms differ only as they should, runs resume."""
 
 import json

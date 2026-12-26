@@ -1,4 +1,4 @@
-"""Experiment 2 compares three places for the same facts. Is it the same facts?
+"""The experiment of Chapter 6 compares three places for the same facts. Is it the same facts?
 
 The tests read the prompts that the notebook builds, not the lists they come from: a fact that is
 in the catalog and never reaches the prompt does not count.

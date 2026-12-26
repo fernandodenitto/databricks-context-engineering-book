@@ -5,7 +5,7 @@
 | File | Content |
 |---|---|
 | `HYPOTHESIS.md` | what we expect and how we will judge it, written before the first run, and what we changed before it |
-| `08-chunks.py` | Experiment 3: five ways to cut, same questions |
+| `08-chunks.py` | Experiment of Chapter 8: five ways to cut, same questions |
 | `chunk_arms.py` | the five arms, their sizes and costs, without a model |
 
 The documents come from `datagen/long_documents.py`, the questions and labels from `questions/retrieval.py`.

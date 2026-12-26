@@ -1,4 +1,4 @@
-# Experiment 3: written before the first run
+# Experiment of Chapter 8: written before the first run
 
 Written on 26 December 2026, before any embedding model had seen these documents.
 

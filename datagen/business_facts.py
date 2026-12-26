@@ -6,7 +6,7 @@ The same facts, written three times, once for each place a model can read them:
 2. COMMENTS       on the tables and columns of the schema `documented`
 3. METRIC_VIEWS   names, comments and formulas of four metric views
 
-Experiment 2 compares the places. That is fair only if no place has a fact the others lack. Every fact
+The experiment of Chapter 6 compares the places. That is fair only if no place has a fact the others lack. Every fact
 has an id, and FACT_MARKS says which words prove that it is there. `tests/test_equal_facts.py` looks for
 them in the prompt of each arm, and looks for sentences that belong to no fact. What the metric views
 cannot say is written down in NOT_IN_METRIC_VIEWS, with the reason.

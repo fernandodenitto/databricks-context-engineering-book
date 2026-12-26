@@ -5,7 +5,7 @@
 | File | Content |
 |---|---|
 | `HYPOTHESIS.md` | what we expect and how we will judge it, written before the first run |
-| `11-tools-mcp-and-skills.py` | Experiment 4: which tool does the model choose first? |
+| `11-tools-mcp-and-skills.py` | Experiment of Chapter 11: which tool does the model choose first? |
 | `tool_catalog.py` | sixty tools; twenty of them with two names and two texts |
 | `tool_requests.py` | 140 requests, each with its right tool |
 | `tool_arms.py` | the list of tools for every arm |

@@ -1,4 +1,4 @@
-"""The arms of Experiment 7. All of them start from the same first stage, word for word.
+"""The arms of the experiment of Chapter 14. All of them start from the same first stage, word for word.
 
 One agent does stage 1. Then the job is copied, and stage 2 is done
     one_agent   by the same agent, with its whole conversation

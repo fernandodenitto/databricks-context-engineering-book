@@ -1,4 +1,4 @@
-"""The cost and the reach of Experiment 8, computed before any call.
+"""The cost and the reach of the experiment of Chapter 5, computed before any call.
 
     python chapters/05-instructions-and-examples/ch05_design.py          (two minutes)
 

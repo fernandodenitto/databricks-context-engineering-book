@@ -1,4 +1,4 @@
-"""Experiment 1: the truth can be read from the text, the arms differ only as they should, runs resume."""
+"""Experiment of Chapter 4: the truth can be read from the text, the arms differ only as they should, runs resume."""
 
 import json
 import re

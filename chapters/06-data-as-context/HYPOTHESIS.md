@@ -1,4 +1,4 @@
-# Experiment 2: written before the first run
+# Experiment of Chapter 6: written before the first run
 
 Written on 26 December 2026, before any model had answered any question of the bank.
 

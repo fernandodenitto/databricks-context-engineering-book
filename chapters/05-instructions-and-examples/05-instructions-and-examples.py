@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Experiment 8, part 2: a sentence, some examples, or an optimizer?
+# MAGIC # Experiment of Chapter 5, part 2: a sentence, some examples, or an optimizer?
 # MAGIC
 # MAGIC A model sorts support tickets under six prompts. Some tickets have one topic, others have two, and a house
 # MAGIC rule says which one counts. The hypotheses are in `HYPOTHESIS.md`, written before the first run.

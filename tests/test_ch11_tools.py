@@ -1,4 +1,4 @@
-"""Experiment 4: every request has one right tool, the arms differ only as they should, runs resume."""
+"""Experiment of Chapter 11: every request has one right tool, the arms differ only as they should, runs resume."""
 
 import json
 import re

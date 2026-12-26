@@ -5,7 +5,7 @@
 | File | Content |
 |---|---|
 | `HYPOTHESIS.md` | what we expect and how we will judge it, written before the first run |
-| `14-several-agents-long-tasks.py` | Experiment 7: the same first stage, then the second stage in several arms |
+| `14-several-agents-long-tasks.py` | Experiment of Chapter 14: the same first stage, then the second stage in several arms |
 | `restock_jobs.py` | makes the jobs, their records, their questions and their truth |
 | `team_arms.py` | the arms: what the second agent receives |
 | `ch14_analysis.py` | the result tables and the rule of the pilot |

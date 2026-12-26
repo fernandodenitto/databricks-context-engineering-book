@@ -1,4 +1,4 @@
-"""Experiment 5: answers follow from the notes, arms differ only in notes, runs resume. And the store."""
+"""Experiment of Chapter 12: answers follow from the notes, arms differ only in notes, runs resume. And the store."""
 
 import json
 import re

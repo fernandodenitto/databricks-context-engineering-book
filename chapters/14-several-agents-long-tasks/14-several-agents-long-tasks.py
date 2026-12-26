@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Experiment 7: what should an agent hand over?
+# MAGIC # Experiment of Chapter 14: what should an agent hand over?
 # MAGIC
 # MAGIC A job has two stages. One agent does the first: it chooses a supplier. Then the job is copied, and the second
 # MAGIC stage is done by the same agent, or by a new one that got only the task, a summary, or structured notes.

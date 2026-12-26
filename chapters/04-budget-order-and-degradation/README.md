@@ -7,7 +7,7 @@
 | `HYPOTHESIS.md` | what we expect and how we will judge it, with the changes made before the first run |
 | `04-token-budget.py` | the budget per element, a limit for the answer, three efforts; its first half calls no model |
 | `token_budget.py` | the functions of that notebook |
-| `04-budget-order-and-degradation.py` | Experiment 1: five contexts, same questions |
+| `04-budget-order-and-degradation.py` | Experiment of Chapter 4: five contexts, same questions |
 | `partner_terms.py` | makes the sheets: notices, questions, truth, filler |
 | `ch04_design.py` | cost, number of sheets, power and error bounds, without a model |
 

@@ -1,4 +1,4 @@
-# Experiment 8: written before the first run
+# Experiment of Chapter 5: written before the first run
 
 Written on 26 December 2026, before any model had seen a ticket of this experiment.
 

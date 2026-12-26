@@ -1,4 +1,4 @@
-"""Experiment 8: the labels can be read from the text, the prompts differ only as they should, runs resume."""
+"""Experiment of Chapter 5: the labels can be read from the text, the prompts differ only as they should, runs resume."""
 
 import json
 import re

@@ -1,4 +1,4 @@
-"""The cost and the reach of Experiment 4, computed before any call.
+"""The cost and the reach of the experiment of Chapter 11, computed before any call.
 
     python chapters/11-tools-mcp-and-skills/ch11_design.py
 

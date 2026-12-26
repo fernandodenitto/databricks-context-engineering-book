@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Experiment 8, part 1: let GEPA write a prompt
+# MAGIC # Experiment of Chapter 5, part 1: let GEPA write a prompt
 # MAGIC
 # MAGIC The optimizer starts from the hand-written prompt and sees labelled development tickets. It never sees a
 # MAGIC ticket of the full run. The other notebook compares its prompt with ours.

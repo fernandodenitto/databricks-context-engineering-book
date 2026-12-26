@@ -1,4 +1,4 @@
-"""The five arms of Experiment 3: the same documents, cut in five ways.
+"""The five arms of the experiment of Chapter 8: the same documents, cut in five ways.
 
     python chapters/08-chunks/chunk_arms.py        prints sizes and costs, calls no model
 """

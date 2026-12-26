@@ -1,4 +1,4 @@
-"""Experiment 9: two contexts for the same twelve cases, what each run is worth, and what it costs.
+"""Experiment of Chapter 15: two contexts for the same twelve cases, what each run is worth, and what it costs.
 
     python chapters/15-governing-context/guard_arms.py      the token estimate, without a model
 

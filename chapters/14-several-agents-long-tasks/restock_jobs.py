@@ -1,4 +1,4 @@
-"""The jobs of Experiment 7: choose a supplier, then complete an order.
+"""The jobs of the experiment of Chapter 14: choose a supplier, then complete an order.
 
 A job has two orders, A and B, for two products with different suppliers.
 

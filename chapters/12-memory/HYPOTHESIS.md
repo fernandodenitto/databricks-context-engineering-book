@@ -1,4 +1,4 @@
-# Experiment 5: written before the first run
+# Experiment of Chapter 12: written before the first run
 
 Written on 26 December 2026, before any model had seen a question of this experiment. We had seen one thing: a
 rehearsal of the search in which words were counted instead of embedded. It is quoted below where it shaped the plan.

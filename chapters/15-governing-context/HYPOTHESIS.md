@@ -1,4 +1,4 @@
-# Experiment 9: written before the first run
+# Experiment of Chapter 15: written before the first run
 
 Written on 26 December 2026, before any model had seen one of these texts.
 

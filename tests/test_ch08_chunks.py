@@ -1,4 +1,4 @@
-"""Experiment 3: labels, chunkers and metrics, checked by hand, and the notebook with fake vectors."""
+"""Experiment of Chapter 8: labels, chunkers and metrics, checked by hand, and the notebook with fake vectors."""
 
 import json
 import math

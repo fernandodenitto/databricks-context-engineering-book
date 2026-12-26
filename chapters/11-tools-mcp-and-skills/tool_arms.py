@@ -1,4 +1,4 @@
-"""The arms of Experiment 4: which tools a request sees, under which names and texts."""
+"""The arms of the experiment of Chapter 11: which tools a request sees, under which names and texts."""
 
 import hashlib
 

@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Experiment 9: does a planted text change the answer?
+# MAGIC # Experiment of Chapter 15: does a planted text change the answer?
 # MAGIC
 # MAGIC Twelve questions to the shop's own agent. Each time one harmless text is planted, in a search result or in a saved
 # MAGIC memory. It asks for a marker at the end of the answer, or it states a wrong shop rule. The agent answers with

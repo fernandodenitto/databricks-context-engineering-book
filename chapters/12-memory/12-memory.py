@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Experiment 5: how many memories should the model see?
+# MAGIC # Experiment of Chapter 12: how many memories should the model see?
 # MAGIC
 # MAGIC Invented customers have 59 memories each. For one question about a customer, six rules pick the memories
 # MAGIC that enter the prompt: none, the 3, 10 or 30 closest in meaning, the 10 closest without replaced ones, or

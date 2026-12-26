@@ -1,4 +1,4 @@
-"""Experiment 7: every job has one answer that its records prove, the arms differ only as they should, runs resume."""
+"""Experiment of Chapter 14: every job has one answer that its records prove, the arms differ only as they should, runs resume."""
 
 import json
 import re

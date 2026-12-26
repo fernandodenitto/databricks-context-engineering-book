@@ -3,7 +3,7 @@
 | File | Content |
 |---|---|
 | `HYPOTHESIS.md` | what we expected and how we would judge it, written before the first run; then the changes after the pilot |
-| `06-data-as-context.py` | Experiment 2: five contexts, same questions. Its first cells read the saved pilot |
+| `06-data-as-context.py` | Experiment of Chapter 6: five contexts, same questions. Its first cells read the saved pilot |
 | `budget.py` | tokens per arm and the difference the run can detect, computed on your computer |
 | `results/` | the saved answers of the pilot, so you can do the analysis without quota |
 

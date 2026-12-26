@@ -1,4 +1,4 @@
-# Experiment 4: written before the first run
+# Experiment of Chapter 11: written before the first run
 
 Written on 26 December 2026, before any model had seen a request of this experiment. Changed once since then, also
 before the first run: see the last section.

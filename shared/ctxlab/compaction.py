@@ -22,7 +22,7 @@ HEADED_PROMPT = SUMMARY_PROMPT + """
 Start with the heading RULES OF THE USER: every limit, exclusion and preference
 that still holds. Leave out what the user took back."""
 
-# For your own agent. Experiment 6 does not use it.
+# For your own agent. The experiment of Chapter 13 does not use it.
 HANDOVER_PROMPT = """Write a handover note for the assistant that continues this
 conversation. It will see your note and nothing of what stands above.
 Use these headings:

@@ -5,7 +5,7 @@
 | File | Content |
 |---|---|
 | `HYPOTHESIS.md` | what we expect and how we will judge it, written before the first run |
-| `05-instructions-and-examples.py` | Experiment 8: six prompts, the same tickets |
+| `05-instructions-and-examples.py` | Experiment of Chapter 5: six prompts, the same tickets |
 | `05-optimize-prompt.py` | lets GEPA write the sixth prompt |
 | `triage_prompts.py` | the prompts, and which examples they show |
 | `prompt_parts.py` | cuts a prompt in parts and leaves out one at a time |

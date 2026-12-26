@@ -1,4 +1,4 @@
-"""The cost and the reach of Experiment 1, computed before any call.
+"""The cost and the reach of the experiment of Chapter 4, computed before any call.
 
     python chapters/04-budget-order-and-degradation/ch04_design.py
 

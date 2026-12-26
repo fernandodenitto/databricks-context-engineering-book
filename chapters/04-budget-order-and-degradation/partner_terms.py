@@ -1,4 +1,4 @@
-"""Sheets of questions over the terms of partner shops, and the contexts of Experiment 1.
+"""Sheets of questions over the terms of partner shops, and the contexts of the experiment of Chapter 4.
 
 Partner shops sell Lakeshore gear on their own terms. A term belongs to a key (partner, category,
 topic) and changes over time: each notice sets a new value from a date on. To answer, a reader must

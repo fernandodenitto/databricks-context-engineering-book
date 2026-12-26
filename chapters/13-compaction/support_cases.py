@@ -1,4 +1,4 @@
-"""Support cases for Experiment 6: long conversations, standing requests, and decisions at the end.
+"""Support cases for the experiment of Chapter 13: long conversations, standing requests, and decisions at the end.
 
 A case is a conversation of ten turns between a member of the shop's staff and the assistant. In it
 the user makes standing requests ("Keep Falcon Freight out of this"), each of them once, early, and
