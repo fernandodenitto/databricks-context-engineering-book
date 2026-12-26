@@ -53,13 +53,13 @@ def test_every_step_follows_the_documented_rules():
 def test_a_step_adds_one_kind_of_context():
     parts = {s: curation.count_parts(x) for s, x in SPACES.items()}
     changed = lambda a, b: {k for k in parts[a] if parts[a][k] != parts[b][k]}      # noqa: E731
-    assert changed("names", "data") == {"tables", "hidden_columns"}
+    assert changed("names", "data") == {"tables", "hidden"}
     assert changed("data", "metadata") == set()                 # the same entries, the documented tables
-    assert changed("metadata", "expressions") == {"snippets", "join_specs"}
+    assert changed("metadata", "expressions") == {"exprs", "joins"}
     assert changed("expressions", "examples") == {"examples"}
     assert changed("examples", "text") == {"text"}
     assert SPACES["text"] == SPACES[curation.REPEAT]
-    assert changed("metadata", curation.VIEWS) == {"metric_views"}
+    assert changed("metadata", curation.VIEWS) == {"views"}
     for name in ("names", "data"):
         assert DOCUMENTED not in json.dumps(SPACES[name])
     assert BARE not in json.dumps(SPACES["metadata"])
@@ -87,6 +87,9 @@ def test_names_exist():
      "share an id"),
     (lambda s: s["data_sources"]["tables"].extend(s["data_sources"]["tables"] * 7), "more than 50 tables"),
     (lambda s: s["config"]["sample_questions"][0].update(id="ABC"), "hexadecimal"),
+    (lambda s: s["benchmarks"]["questions"].reverse(), "not sorted by id"),
+    (lambda s: s["instructions"]["sql_snippets"]["measures"].reverse(), "not sorted by id"),
+    (lambda s: s["instructions"]["join_specs"][0]["sql"].pop(), "relationship type"),
 ])
 def test_broken_configurations_are_refused(damage, message):
     space = json.loads(json.dumps(SPACES["text"]))
@@ -137,7 +140,13 @@ def test_net_revenue_as_a_plain_expression_would_be_wrong():
         FROM ord_ln l JOIN ord_hdr h USING (ord_id) LEFT JOIN rfd r USING (ord_id) WHERE h.sts = 'S'""")[0][0]
     right = run(SPARK.con, "shop", """SELECT SUM(o.gross_amount - COALESCE(r.amount, 0)) FROM orders o
         LEFT JOIN refunds r USING (order_id) WHERE o.status = 'settled'""")[0][0]
-    assert float(naive) < float(right) - 1000
+    assert (round(float(naive), 2), round(float(right), 2)) == (1432936.29, 1700537.67)
+
+
+def test_the_form_of_an_amount_does_not_decide():
+    assert [curation.plain(v) for v in ("$1,234.50", "-$3", "12.5%", "1,234")] == ["1234.50", "-3", "12.5", "1234"]
+    for other in ("CO", "2026-06-01", "C00012", "Trail 2,000", 7, None):
+        assert curation.plain(other) == other
 
 
 def test_no_example_is_a_question_of_the_bank():
@@ -162,6 +171,10 @@ def test_what_the_benchmark_can_detect():
     """The numbers in HYPOTHESIS.md."""
     assert len({q["template_id"] for q in bank.pick(DEV, 42)}) == 21
     assert [measuring.smallest_difference(42, share) for share in (0.2, 0.3, 0.4, 0.5)] == [20, 24, 28, 32]
+    strictest = 0.05 / len(curation.TESTED)
+    found = [next((p for p in range(1, round(100 * share) + 1)
+                   if measuring.exact_power(42, share, p / 100, strictest) >= 0.8), None) for share in (0.2, 0.3, 0.4, 0.5)]
+    assert found == [None, 28, 33, 37]
 
 
 # ---------------------------------------------------------------------------- the notebook
@@ -174,6 +187,7 @@ class FakeGenie:
 
     def __init__(self, truths, drop=None):
         self.agents, self.runs, self.truths, self.drop, self.updates = {}, {}, truths, drop, 0
+        self.key_joins, self.wrap = 0, lambda sql: sql
 
     def list_spaces(self, page_token=None):
         if page_token is None:                                    # an empty first page, then the agents
@@ -185,7 +199,7 @@ class FakeGenie:
         self.agents["agent-1"] = {"title": title, "space": json.loads(serialized_space)}
         return types.SimpleNamespace(space_id="agent-1")
 
-    def update_space(self, space_id, *, serialized_space):
+    def update_space(self, space_id, *, serialized_space, warehouse_id):
         self.updates += 1
         self.agents[space_id]["space"] = json.loads(serialized_space)
 
@@ -193,12 +207,18 @@ class FakeGenie:
         space = json.loads(json.dumps(self.agents[space_id]["space"]))
         if self.drop:
             space["instructions"].pop(self.drop, None)
+        if self.key_joins and "documented" in json.dumps(space["data_sources"]):
+            space["instructions"].setdefault("join_specs", []).extend(
+                {"id": f"{n:032x}"} for n in range(900, 900 + self.key_joins))
         return types.SimpleNamespace(serialized_space=json.dumps(space))
 
-    def genie_create_eval_run(self, space_id, *, benchmark_question_ids=None):
+    def do(self, method, path, body):
+        """The one call that goes past the SDK, because the SDK has no argument for the mode."""
+        assert (method, path) == ("POST", "/api/2.0/genie/spaces/agent-1/eval-runs")
+        assert body["execution_mode"] == "GENIE_EVAL_EXECUTION_MODE_CHAT"
         run_id = f"run-{len(self.runs) + 1}"
-        self.runs[run_id] = (benchmark_question_ids, 10 + 5 * len(self.runs))
-        return types.SimpleNamespace(eval_run_id=run_id, eval_run_status=enum("RUNNING"))
+        self.runs[run_id] = (body["benchmark_question_ids"], 10 + 5 * len(self.runs))
+        return {"eval_run_id": run_id, "eval_run_status": "RUNNING"}
 
     def genie_get_eval_run(self, space_id, run_id):
         return types.SimpleNamespace(eval_run_id=run_id, eval_run_status=enum("DONE"))
@@ -213,20 +233,34 @@ class FakeGenie:
         ids, right = self.runs[run_id]
         good = ids.index(result_id) < right
         sql = self.truths[result_id] if good else "SELECT -1"
+        rows = [[str(v) for v in row] for row in SPARK.con.execute(sql).fetchall()]
+        ran = types.SimpleNamespace(result=types.SimpleNamespace(data_array=rows))
         return types.SimpleNamespace(
             assessment=enum("GOOD" if good else "BAD"),
             assessment_reasons=None if good else [enum("SINGLE_CELL_DIFFERENCE")],
             actual_response=[types.SimpleNamespace(response="A sentence.", response_type=enum("TEXT")),
-                             types.SimpleNamespace(response=sql, response_type=enum("SQL"))])
+                             types.SimpleNamespace(response=self.wrap(sql), response_type=enum("SQL"),
+                                                   sql_execution_result=ran)])
 
 
 class GenieSpark(LocalSpark):
-    """LocalSpark, plus the table of this chapter."""
+    """LocalSpark, plus the two tables of this chapter."""
+
+    def __init__(self):
+        super().__init__()
+        self.runs = []
 
     def sql(self, text):
-        if re.match(r"SELECT \* FROM \S+\.genie_answers", text):
-            return Rows(self.saved)
+        if found := re.match(r"SELECT \* FROM \S+\.genie_(answers|runs)", text):
+            return Rows(self.saved if found[1] == "answers" else self.runs)
         return super().sql(text)
+
+    def createDataFrame(self, rows, columns):                                      # noqa: N802
+        if "joins_added" not in columns:
+            return super().createDataFrame(rows, columns)
+        names = [c.split(" ")[0] for c in columns.split(", ")]
+        writer = types.SimpleNamespace(saveAsTable=lambda _: self.runs.extend(dict(zip(names, r)) for r in rows))
+        return types.SimpleNamespace(write=types.SimpleNamespace(mode=lambda _: writer))
 
 
 def literal(rows):
@@ -238,7 +272,8 @@ def literal(rows):
 @pytest.fixture
 def workspace(monkeypatch):
     truths = {b["id"]: literal(run(SPARK.con, "shop", q["truth_sql"])) for b, q in zip(BENCHMARKS, bank.pick(DEV, 42))}
-    fake = types.SimpleNamespace(genie=FakeGenie(truths), warehouses=types.SimpleNamespace(
+    genie = FakeGenie(truths)
+    fake = types.SimpleNamespace(genie=genie, api_client=genie, warehouses=types.SimpleNamespace(
         list=lambda: [types.SimpleNamespace(id="warehouse-1")]))
     sdk = types.ModuleType("databricks.sdk")
     sdk.WorkspaceClient = lambda: fake
@@ -255,6 +290,7 @@ def test_the_notebook_runs_two_steps_and_continues(workspace):
     assert [s["step"] for s in out["steps"]] == ["names", "data"]
     assert [s["right"] for s in out["steps"]] == [10, 15] == [s["good"] for s in out["steps"]]
     assert (out["pairs"][0]["only_A"], out["pairs"][0]["only_B"]) == (0, 5)
+    assert out["pairs"][0]["p_holm"] == 6 * out["pairs"][0]["p"]          # six planned tests, not one
     out = json.loads(run_notebook(spark, path=NOTEBOOK, max_runs=6)["exit"])
     assert [s["step"] for s in out["steps"]] == curation.RUNS and len(spark.saved) == 8 * 42
     assert len(workspace.genie.agents) == 1 and workspace.genie.updates == 7
@@ -282,4 +318,59 @@ def test_an_unfinished_run_is_not_saved(workspace):
     spark = GenieSpark()
     with pytest.raises(RuntimeError, match="nothing saved"):
         run_notebook(spark, path=NOTEBOOK)
+    assert spark.saved == []
+
+
+def test_joins_from_keys_are_reported_and_do_not_stop(workspace, capsys):
+    workspace.genie.key_joins, spark = 7, GenieSpark()
+    run_notebook(spark, path=NOTEBOOK, max_runs=8)
+    assert [r["joins_added"] for r in spark.runs] == [0, 0, 7, 7, 7, 7, 7, 7]
+    assert "metadata: the platform added 7 joins" in capsys.readouterr().out
+
+
+def test_a_lost_join_is_seen_among_the_added_ones():
+    stored = json.loads(json.dumps(SPACES["expressions"]))
+    stored["instructions"]["join_specs"] = [{"id": f"{n:032x}"} for n in range(900, 907)]
+    assert curation.compare(SPACES["expressions"], stored) == ({"joins": (1, 0)}, 7)
+
+
+def test_an_interrupted_step_is_picked_up_and_not_asked_again(workspace):
+    genie, spark = workspace.genie, GenieSpark()
+    read, genie.genie_list_eval_results = genie.genie_list_eval_results, None
+    with pytest.raises(TypeError):
+        run_notebook(spark, path=NOTEBOOK, max_runs=1)
+    assert spark.saved == [] and len(genie.runs) == 1
+    genie.genie_list_eval_results = read
+    run_notebook(spark, path=NOTEBOOK, max_runs=1)
+    assert len(spark.saved) == 42 and len(genie.runs) == 1
+
+
+def test_a_broken_run_is_started_again(workspace):
+    genie, spark = workspace.genie, GenieSpark()
+    genie.genie_get_eval_run = lambda _, r: types.SimpleNamespace(
+        eval_run_status=enum("EVALUATION_TIMEOUT" if r == "run-1" else "DONE"))
+    with pytest.raises(RuntimeError, match="nothing saved"):
+        run_notebook(spark, path=NOTEBOOK, max_runs=1)
+    run_notebook(spark, path=NOTEBOOK, max_runs=1)
+    assert len(genie.runs) == 2 and {r["run_id"] for r in spark.saved} == {"run-2"}
+
+
+def test_a_query_with_parameters_is_judged_by_the_rows_genie_got(workspace):
+    workspace.genie.wrap, spark = lambda sql: f"SELECT * FROM ({sql}) WHERE :first_day IS NOT NULL", GenieSpark()
+    out = json.loads(run_notebook(spark, path=NOTEBOOK, max_runs=1)["exit"])
+    assert out["steps"][0]["right"] == 10 and out["steps"][0]["disagree"] == 0
+
+
+def test_a_run_in_which_every_question_failed_is_not_saved(workspace):
+    genie, spark = workspace.genie, GenieSpark()
+    read = genie.genie_list_eval_results
+
+    def failed(*args, **options):
+        page = read(*args, **options)
+        for result in page.eval_results:
+            result.status = enum("EVALUATION_FAILED")
+        return page
+    genie.genie_list_eval_results = failed
+    with pytest.raises(RuntimeError, match="another `experiment` name"):
+        run_notebook(spark, path=NOTEBOOK, max_runs=1)
     assert spark.saved == []
