@@ -34,7 +34,7 @@ From `python chapters/04-budget-order-and-degradation/ch04_design.py`, with 3,00
 | `similar_long_moved` | 24,627 | 55,240 | 331,524 |
 | **All** | | **200,050** | **1,200,300** |
 
-Together 1,400,350 tokens. The cap is 1,480,000 for everything. The size of an answer is an assumption until the pilot
+Together 1,400,350 tokens. The cap was 1,480,000 for everything, and is 2,400,000 since the pilot (`HYPOTHESIS.md`, last section). The size of an answer is an assumption until the pilot
 measures it. It decides the number of sheets:
 
 | Tokens per answer | Sheets after the pilot | After a harder pilot | After 6 harder sheets |

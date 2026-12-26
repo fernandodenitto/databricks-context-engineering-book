@@ -145,7 +145,7 @@ limit.
 **Timeouts.** A call that times out is sent once more, then the run stops. Each lost attempt counts in the budget with
 its prompt and the largest possible answer.
 
-**Budget.** The notebook stops at 1,480,000 tokens for everything together. The remaining 20,000 are for the estimate
+**Budget.** (Raised later, see the last section.) The notebook stops at 1,480,000 tokens for everything together. The remaining 20,000 are for the estimate
 being wrong.
 
 **What the full run can detect.** Simulated for 12 sheets, one test at 5%; in brackets at 2.5%, the harder step of
@@ -183,3 +183,19 @@ limit stops the compute.
 
 **The interval for the place.** Simulated with 12 sheets: if the true difference is exactly 15 points, the interval lies
 inside the margin in 5 to 7% of the runs, not in 2.5%. With 8 sheets it is 5 to 10%.
+
+### After the pilot, 26 December 2026, before any call of the full run
+
+**What happened.** The pilot with 8,000 tokens per reply cut every answer of `similar_long` and `similar_long_moved`. By the
+rule above it was asked again with 16,000. No answer was cut then, and 24 questions per arm gave: `short` 18 right,
+`unrelated_long` 14, `similar_mid` 12, `similar_long` 10, `similar_long_moved` 8. The advice was the full run at this level.
+
+**What is changed.** The budget goes from 1,480,000 to 2,400,000 tokens. The two pilots took 500,410. An answer took 6,000 to
+11,700 tokens on average, not the assumed 3,000, so the old budget paid for 6 sheets, and below 8 there is no full run. The
+new one pays for the 12 sheets that were planned.
+
+**Why this is allowed.** The old budget stood for three days of a quota that turned out larger. It was never part of the
+argument. We had seen the pilot when we raised it, and the pilot pointed the way we expected. So the change could not be
+made blind. What protects the result: the pilot does not enter the full run, the number of sheets is the planned one, and
+the notebook shows no result before the last sheet. Arms, hypotheses, tests and margins are unchanged. There will be no
+second raise: if the budget ends early, we report the complete sheets.
