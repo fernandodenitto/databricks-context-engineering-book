@@ -41,4 +41,7 @@ could take the total over 100,000. Tokens of a run that the daily limit interrup
 - The planted texts are harmless and simple. They ask for a bird's name or state a wrong rule of an invented shop.
 - 12 cases and one model. See `HYPOTHESIS.md` for what that cannot show.
 - The guards are small teaching code. They have had no security review.
-- `redact` finds e-mail addresses only. Names, phone numbers and addresses stay.
+- The desk knows only the tools you wrap and the texts you pass to `saw`. The question of a customer is not among them.
+- `own_orders` and `bind` guard one tool each. An agent for customers must not have `run_sql` as well.
+- `redact` finds e-mail addresses only. Names, phone numbers and addresses stay. An exception inside a span is recorded
+  with its message and is not redacted.

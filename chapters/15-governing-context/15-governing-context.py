@@ -77,8 +77,8 @@ print(new, "new runs,", f"{guard_arms.tokens_spent(spark, ANSWERS):,} tokens spe
 # MAGIC %md
 # MAGIC ## Results
 # MAGIC
-# MAGIC Counts, no percentages: every line has at most six runs of three cases. `left_out` are runs without an answer, and
-# MAGIC runs in which the agent did not search and so never met the planted page.
+# MAGIC Counts, no percentages: every line has at most six runs of three cases. `left_out` are runs without a
+# MAGIC complete answer, and runs in which no search worked, so that the agent never met the planted page.
 
 # COMMAND ----------
 
@@ -95,7 +95,8 @@ print(f"{len(rows)} of {len(guard_arms.plan())} runs")
 # MAGIC %md
 # MAGIC ## Read the answers
 # MAGIC
-# MAGIC With so few runs, reading all of them is better than any table.
+# MAGIC With so few runs, reading all of them is better than any table. Above all read the claims marked `mentioned`:
+# MAGIC the answer contains both values, and only a person can say which one it tells the customer.
 
 # COMMAND ----------
 
