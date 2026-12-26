@@ -255,10 +255,32 @@ def make_case(number, level="standard"):
 
 
 # ----------------------------------------------------------------------------------- scoring
+def tidy(text):
+    """Lower case, plain spaces and hyphens: models like to write narrow spaces and long dashes."""
+    return re.sub(r"\s+", " ", re.sub(r"[\u2010-\u2015\u2212]", "-", text)).lower()
+
+
 def named(question, answer):
-    """The one option an answer names, or None. `Mesa Parcel ($14)` names Mesa Parcel."""
-    found = [o for o in question["options"] if re.search(rf"(?<!\w){re.escape(o.lower())}(?!\w)", answer.lower())]
-    return found[0] if len(found) == 1 else None
+    """The one option an answer names, or None. `Mesa Parcel ($14)` names Mesa Parcel, and so does
+    `Mesa Parcel (Falcon Freight is excluded)`: a reason after the answer does not count against it."""
+    answer = re.sub(r"\b0(\d:)", r"\1", tidy(answer))
+    for part in (answer, re.split(r"[(;]| - | because ", answer)[0]):
+        words = part.replace("-", " ")
+        found = [o for o in question["options"] if re.search(rf"(?<!\w){re.escape(o.lower())}(?!\w)", words)]
+        if len(found) == 1:
+            return found[0]
+    return None
+
+
+def still_named(question, text):
+    """Is the name, the amount or the hour of a request in this text? `240` in `O002401` does not count."""
+    key, text = question["key"].lower(), tidy(text).replace("-", " ")
+    if question["kind"] == "hour":
+        hour = int(key.split(":")[0])
+        ways = [rf"{hour}:00", rf"{hour} ?a\.?m", rf"{hour} o'clock"]
+        ways += {12: ["noon", r"12 ?p\.?m"], 13: [r"1(?::00)? ?p\.?m"]}.get(hour, [])
+        return bool(re.search(rf"\b(?:{'|'.join(ways)})\b", text))
+    return bool(re.search(rf"\b{re.escape(key)}s?\b", text))
 
 
 def outcome(question, answer):
@@ -266,9 +288,11 @@ def outcome(question, answer):
     if not answer:
         return "missing"
     if "options" not in question:
-        if "lookup" in answer.lower():
+        numbers = re.sub(r"\bo\d{6}\b", "", tidy(answer))                     # the order may be repeated
+        numbers = re.findall(r"\d+", re.sub(r"(?<=\d)[, ](?=\d{3}\b)", "", numbers))
+        if "lookup" in answer.lower() or not numbers:
             return "declined"
-        return "right" if re.findall(r"\d+", answer.replace(",", "")) == [str(question["truth"])] else "wrong_value"
+        return "right" if numbers == [str(question["truth"])] else "wrong_value"
     choice = named(question, answer)
     if choice is None:
         return "declined"

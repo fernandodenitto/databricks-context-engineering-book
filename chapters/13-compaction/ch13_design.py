@@ -19,7 +19,7 @@ from ctxlab import text_experiment, tools  # noqa: E402
 PILOT_CASES, FULL_CASES = [1, 2, 3, 4], list(range(101, 125))       # different cases, never mixed
 TOKEN_BUDGET = 1_500_000
 MAX_TOKENS = 6000                                   # of one reply, reasoning included
-ANSWER = {"write_summary": 900, "write_list": 600}  # assumed tokens per reply. The pilot measures them
+ANSWER = {"write_summary": 900, "write_headed": 900, "write_list": 600}  # assumed tokens per reply. The pilot measures them
 DECISIONS = 1800
 PROSE, TOOL_TEXT = 4.3, 2.3                         # characters per token, measured with o200k_base
 
@@ -41,14 +41,15 @@ def tokens(messages):
 
 
 def tokens_per_call(numbers, level="standard"):
-    """{first call or arm: mean estimated (prompt, answer) tokens}. The two texts are stand-ins."""
+    """{first call or arm: mean estimated (prompt, answer) tokens}. The three texts are stand-ins."""
     cases = [support_cases.make_case(n, level) for n in numbers]
     first = compaction_arms.first_calls(cases)
-    texts = {c["task_id"]: {"write_summary": "word " * c["words"], "write_list": "- Keep Falcon out of this.\n" * 5}
+    texts = {c["task_id"]: {"write_summary": "word " * c["words"], "write_headed": "word " * c["words"],
+                             "write_list": "- Keep Falcon out of this.\n" * 5}
              for c in cases}
     final = compaction_arms.final_prompts(cases, texts)
     definitions = len(json.dumps(tool_options()["tools"])) / PROSE
-    cost = {a: (round(mean(tokens(t["prompts"][a]) for t in first)), ANSWER[a]) for a in compaction_arms.FIRST_CALLS}
+    cost = {a: (round(mean(tokens(t["prompts"][a]) for t in first)), ANSWER[a]) for a in compaction_arms.calls_for(compaction_arms.ARMS)}
     cost.update({a: (round(definitions + mean(tokens(t["prompts"][a]) for t in final)), DECISIONS)
                  for a in compaction_arms.ARMS})
     return cost
@@ -128,7 +129,8 @@ if __name__ == "__main__":
     total = 0
     print(f"{'call':<15}{'prompt':>8}{'answer':>8}{'pilot':>10}{'full run':>10}")
     for call, (prompt, answer) in tokens_per_call(FULL_CASES).items():
-        pilot, full = (prompt + answer) * len(PILOT_CASES), (prompt + answer) * len(FULL_CASES)
+        in_pilot = call in compaction_arms.PILOT_ARMS + compaction_arms.calls_for(compaction_arms.PILOT_ARMS)
+        pilot, full = (prompt + answer) * len(PILOT_CASES) * in_pilot, (prompt + answer) * len(FULL_CASES)
         total += pilot + full
         print(f"{call:<15}{prompt:>8,}{answer:>8,}{pilot:>10,}{full:>10,}")
     print(f"pilot and full run together: {total:,} of {TOKEN_BUDGET:,}\n")
@@ -140,15 +142,15 @@ if __name__ == "__main__":
         table = scores(cases, answer)
         print(name + "\n" + " " * 12 + "".join(f"{k:>16}" for k in kinds))
         for arm in compaction_arms.ARMS:
-            if arm not in ("summary", "pinned"):                       # these depend on the model
+            if arm not in compaction_arms.NEEDS:                       # these depend on the model
                 print(f"{arm:<12}" + "".join(f"{table[arm, k]:>16}" for k in kinds))
 
     print("\nchance to find a difference at alpha 0.05 / at 0.05/3 (Holm, worst case)")
-    for changed in (0.3, 0.4):
-        for shared in (0.0, 0.3):
-            print(f"changed {changed:.0%}, together {shared:.0%}:  " + "   ".join(
-                f"{100 * d:.0f} points: {power(d, changed, 0.05, shared):.0%} / {power(d, changed, 0.05 / 3, shared):.0%}"
-                for d in (0.10, 0.15, 0.20, 0.25)))
-    for changed in (0.1, 0.2):
-        print(f"equal arms, changed {changed:.0%}: interval within 20 points in "
-              f"{chance_to_confirm_equality(changed):.0%} of the runs")
+    for changed, shared in ((0.3, 0.0), (0.3, 0.3), (0.4, 0.3), (0.3, 0.6)):
+        print(f"changed {changed:.0%}, together {shared:.0%}:  " + "   ".join(
+            f"{100 * d:.0f} points: {power(d, changed, 0.05, shared):.0%} / {power(d, changed, 0.05 / 3, shared):.0%}"
+            for d in (0.10, 0.15, 0.20, 0.25)))
+    for shared in (0.3, 0.6):
+        for changed in (0.2, 0.3):
+            print(f"equal arms, changed {changed:.0%}, together {shared:.0%}: interval within 20 points in "
+                  f"{chance_to_confirm_equality(changed, shared=shared):.0%} of the runs")

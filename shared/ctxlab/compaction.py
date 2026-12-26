@@ -17,6 +17,11 @@ can take over the case.
 Cover the goal, what was done, what was found, and what is still open.
 Keep the ids and figures that matter. Write at most {words} words."""
 
+# The same prompt, and one heading more.
+HEADED_PROMPT = SUMMARY_PROMPT + """
+Start with the heading RULES OF THE USER: every limit, exclusion and preference
+that still holds. Leave out what the user took back."""
+
 # For your own agent. Experiment 6 does not use it.
 HANDOVER_PROMPT = """Write a handover note for the assistant that continues this
 conversation. It will see your note and nothing of what stands above.

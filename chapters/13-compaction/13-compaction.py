@@ -2,16 +2,18 @@
 # MAGIC %md
 # MAGIC # Experiment 6: what does a shorter conversation forget?
 # MAGIC
-# MAGIC Ten turns of a support case, about 8,500 tokens. Early on the user says what must not happen. At the end the
-# MAGIC assistant takes nine decisions and recalls four values. Between the two, the conversation is shortened in four ways.
+# MAGIC Ten turns of a support case, about 8,400 tokens. Early on the user says what must not happen. At the end the
+# MAGIC assistant takes nine decisions and recalls four values. Between the two, the conversation is shortened in five ways.
 # MAGIC
 # MAGIC The hypotheses are in `HYPOTHESIS.md`, written before the first run. The notebook needs no data from
 # MAGIC `setup/00-setup`, only the schema `lab` that it creates.
 # MAGIC
 # MAGIC - Every reply is saved. If the run stops, run the notebook again: it continues.
-# MAGIC - The defaults run the pilot: 4 cases, 28 calls, about 140,000 tokens.
-# MAGIC - The full run: `stage` = `full`, 24 other cases, 168 calls, about 830,000 tokens. Expect more than one day on
+# MAGIC - The defaults run the pilot: 4 cases, five arms, 28 calls, about 140,000 tokens.
+# MAGIC - The full run: `stage` = `full`, 24 other cases, six arms, 216 calls, about 1.14 million tokens. Expect more than one day on
 # MAGIC   Free Edition.
+# MAGIC - If the platform refuses old tool messages, set `tool_messages` to `text`: every arm then gets calls and results
+# MAGIC   as plain text. Summaries and lists that are already saved are used again.
 # MAGIC - To look at the analysis without calling a model, set `max_calls` to 0.
 
 # COMMAND ----------
@@ -34,10 +36,16 @@ from ctxlab.models import Model
 
 dbutils.widgets.dropdown("stage", "pilot", ["pilot", "full"])
 dbutils.widgets.dropdown("level", "standard", list(support_cases.LEVELS))
-dbutils.widgets.text("max_calls", "200")
+dbutils.widgets.dropdown("tool_messages", "messages", ["messages", "text"])
+dbutils.widgets.text("max_calls", "250")
 STAGE, LEVEL = dbutils.widgets.get("stage"), dbutils.widgets.get("level")
 MAX_CALLS = int(dbutils.widgets.get("max_calls"))
-EXPERIMENT = f"ch13-{STAGE}-{LEVEL}"
+AS_TEXT = dbutils.widgets.get("tool_messages") == "text"
+TEXTS = f"ch13-{STAGE}-{LEVEL}-texts"
+EXPERIMENT = f"ch13-{STAGE}-{LEVEL}" + ("-plain" if AS_TEXT else "")
+OPTIONS = {} if AS_TEXT else ch13_design.tool_options()
+ARMS = compaction_arms.PILOT_ARMS if STAGE == "pilot" else compaction_arms.ARMS
+FIRST_CALLS = compaction_arms.calls_for(ARMS)
 
 lab = config.Places(spark).name("lab")
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {lab}")
@@ -46,8 +54,9 @@ guard = text_experiment.TimeoutGuard()
 models = {config.MODEL: Model(config.MODEL, post=guard)}
 
 
-def saved(name):
-    return [r.asDict() for r in spark.sql(f"SELECT * FROM {TABLE} WHERE experiment = '{name}'").collect()]
+def saved(name, tasks, options=None):
+    rows = [r.asDict() for r in spark.sql(f"SELECT * FROM {TABLE} WHERE experiment = '{name}'").collect()]
+    return compaction_arms.current(rows, tasks, ch13_design.MAX_TOKENS, options)
 
 # COMMAND ----------
 
@@ -71,33 +80,45 @@ for q in cases[0]["questions"]:
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## First calls: the summary and the list
+# MAGIC ## First calls: the summaries and the list
 # MAGIC
-# MAGIC The arms `summary` and `pinned` use the same summary. The list is made from the user's own messages.
+# MAGIC The arms `summary` and `pinned` use the same summary. The list is made from the user's own messages. `headed`, in the
+# MAGIC full run only, gets a summary from the same prompt with a heading for the user's requests.
+# MAGIC A reply that is cut or empty is asked for once more. If that fails too, the case is left out in every arm.
 # MAGIC The run stops before it passes the token budget of the whole experiment, pilot included.
 
 # COMMAND ----------
 
 common = dict(max_tokens=ch13_design.MAX_TOKENS, token_budget=ch13_design.TOKEN_BUDGET, budget_prefix="ch13-",
               chars_per_token=ch13_design.TOOL_TEXT, whole_tasks=True, guard=guard)
-first = text_experiment.run(spark, TABLE, EXPERIMENT + "-texts", compaction_arms.first_calls(cases), models,
-                            compaction_arms.FIRST_CALLS, max_calls=MAX_CALLS, **common)
-texts = compaction_arms.saved_texts(saved(EXPERIMENT + "-texts"))
-print(first, "new calls,", len(texts), "of", len(cases), "cases have both texts")
+first_tasks = compaction_arms.first_calls(cases)
+first = text_experiment.run(spark, TABLE, TEXTS, first_tasks, models, FIRST_CALLS, max_calls=MAX_CALLS, **common)
+for call in FIRST_CALLS:
+    again = compaction_arms.to_repeat(first_tasks, saved(TEXTS, first_tasks), call)
+    if again:
+        first += text_experiment.run(spark, TABLE, TEXTS, again, models, [call], repetitions=2,
+                                     max_calls=MAX_CALLS - first, **common)
+first_rows = saved(TEXTS, first_tasks)
+texts = compaction_arms.saved_texts(first_rows, ARMS)
+print(first, "new calls,", len(texts), "of", len(cases), "cases have all their texts")
 if texts:
     shown = texts[min(texts)]
-    print("\n" + shown["write_summary"] + "\n\n" + shown["write_list"])
+    print(*("\n" + shown[call] for call in FIRST_CALLS), sep="\n")
 
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## Final calls: the same decisions in five contexts
+# MAGIC ## Final calls: the same decisions in each context
 
 # COMMAND ----------
 
-tasks = compaction_arms.final_prompts(cases, texts)
-new = text_experiment.run(spark, TABLE, EXPERIMENT, tasks, models, compaction_arms.ARMS, max_calls=MAX_CALLS - first,
-                          options=ch13_design.tool_options(), **common)
+tasks = compaction_arms.final_prompts(cases, texts, AS_TEXT, ARMS)
+try:
+    new = text_experiment.run(spark, TABLE, EXPERIMENT, tasks, models, ARMS, max_calls=MAX_CALLS - first,
+                              options=OPTIONS, **common)
+except ValueError:                                            # refused for another reason than the daily limit
+    print("The request was refused. If the message below is about tools, set the widget tool_messages to 'text'.")
+    raise
 print(new, "new calls,", f"{text_experiment.tokens_spent(spark, TABLE, 'ch13-'):,} tokens spent so far")
 
 # COMMAND ----------
@@ -106,12 +127,13 @@ print(new, "new calls,", f"{text_experiment.tokens_spent(spark, TABLE, 'ch13-'):
 # MAGIC ## Results per arm
 # MAGIC
 # MAGIC Percent right, for each kind of question. Do not average the columns: whoever forgets everything has 0% in
-# MAGIC `active` and 100% in `taken_back`. Only cases with all five arms count.
+# MAGIC `active` and 100% in `taken_back`. Only cases with every arm count. `tokens_before` is the price of writing
+# MAGIC the summary, and for `pinned` also the list. Add it to the tokens of the call when you compare costs.
 
 # COMMAND ----------
 
-rows = ch13_analysis.judged(text_experiment.complete_tasks(saved(EXPERIMENT), compaction_arms.ARMS), cases)
-arms_table = ch13_analysis.per_arm(rows)
+rows = ch13_analysis.judged(text_experiment.complete_tasks(saved(EXPERIMENT, tasks, OPTIONS), ARMS), cases)
+arms_table = ch13_analysis.per_arm(rows, first_rows)
 outcomes_table = ch13_analysis.outcomes(rows)
 if rows:
     display(pd.DataFrame(arms_table))
@@ -122,13 +144,15 @@ if rows:
 # MAGIC %md
 # MAGIC ## Results per pair of arms
 # MAGIC
-# MAGIC Only the requests in force. Three comparisons test the hypotheses, and `p_holm` corrects for them. Differences
+# MAGIC Only the requests in force. Three comparisons test the hypotheses, and `p_holm` corrects for them. The other lines
+# MAGIC only describe: read their interval, and draw no conclusion from their `p`. Differences
 # MAGIC are B minus A, as a share: 0.15 is 15 points gained.
 
 # COMMAND ----------
 
 PRIMARY = [("summary", "pinned"), ("full", "summary"), ("full", "pinned")]
-OTHERS = [("full", "cleared"), ("full", "last_turns")]
+OTHERS = [("headed", "pinned"), ("summary", "headed"),
+          ("full", "cleared"), ("full", "last_turns")]
 active = [r for r in rows if r["position"] == "active"]
 pairs = text_experiment.rounded(text_experiment.holm(text_experiment.compare(active, PRIMARY + OTHERS), PRIMARY))
 if pairs:

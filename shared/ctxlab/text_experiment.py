@@ -233,17 +233,22 @@ def group(rows, *keys):
     return groups
 
 
+def quoted(text):
+    """`text` as a string literal of Databricks SQL. A backslash and an apostrophe need a backslash before them."""
+    return "'" + text.replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
 def read(spark, table, name, max_tokens, options=None):
     """The answers of one experiment that were asked with this limit and these options, as dictionaries."""
     settings = json.dumps(options or {}, sort_keys=True)
     return [r.asDict() for r in spark.sql(
-        f"SELECT * FROM {table} WHERE experiment = '{name}' AND status <> 'timeout' "
-        f"AND max_tokens = {max_tokens} AND options = '{settings}'").collect()]
+        f"SELECT * FROM {table} WHERE experiment = {quoted(name)} AND status <> 'timeout' "
+        f"AND max_tokens = {max_tokens} AND options = {quoted(settings)}").collect()]
 
 
 def complete_tasks(rows, arms):
-    """The rows of the tasks that have an answer in every one of `arms`."""
-    seen = {}
+    """The rows of the tasks that have an answer in every one of `arms`. A call that timed out is no answer."""
+    rows, seen = [r for r in rows if r.get("status") != "timeout"], {}
     for r in rows:
         seen.setdefault((r["model"], r["task_id"]), set()).add(r["arm"])
     return [r for r in rows if set(arms) <= seen[r["model"], r["task_id"]]]

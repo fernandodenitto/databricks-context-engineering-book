@@ -4,6 +4,7 @@ the arms differ only as they should, runs resume."""
 import json
 import re
 import sys
+import types
 
 import local_shop  # noqa: F401  (puts the folders on the path)
 import pytest
@@ -17,7 +18,7 @@ import ch13_design  # noqa: E402
 import compaction_arms  # noqa: E402
 import support_cases  # noqa: E402
 from ctxlab import compaction  # noqa: E402
-from ctxlab.models import ModelUnavailable  # noqa: E402
+from ctxlab.models import Model, ModelUnavailable  # noqa: E402
 
 NOTEBOOK = CHAPTER / "13-compaction.py"
 CASES = [support_cases.make_case(n) for n in ch13_design.PILOT_CASES + ch13_design.FULL_CASES]
@@ -31,7 +32,7 @@ def solve(messages):
     closing = messages[-1]["content"]
     said, other = "", ""
     for m in messages[:-1]:
-        if m["role"] == "tool":
+        if '"notes_on_file"' in m["content"] or m["role"] == "tool":
             notes = re.search(r'"notes_on_file": (\[.*\])', m["content"])
             said += "\n" + (" ".join(json.loads(notes[1])) if notes else "")
             other += "\n" + m["content"]
@@ -156,6 +157,14 @@ def test_clearing_changes_only_old_tool_results():
     assert messages == support_cases.make_case(1)["messages"]                     # the input is untouched
 
 
+def test_the_sizes_the_chapter_prints():
+    """Listing 13.3. If this fails, the token counts of Figure 13.1 have changed as well."""
+    full = support_cases.make_case(101)["messages"]
+    sizes = [(len(m), sum(len(x["content"]) for x in m)) for m in
+             (full, compaction.clear_tool_results(full), compaction.last_turns(full))]
+    assert sizes == [(37, 19_902), (37, 2_798), (5, 393)]
+
+
 def test_every_tool_result_keeps_its_call():
     for messages in compaction_arms.contexts(CASES[0]["messages"], "S", "L").values():
         open_calls = set()
@@ -192,15 +201,24 @@ def test_when_and_what():
 
 
 def test_the_plan_fits_the_budget():
-    per_case = sum(sum(cost) for cost in ch13_design.tokens_per_call(ch13_design.PILOT_CASES).values())
+    """With a second pilot, and with the largest size of the last case, which the runner asks for before it starts."""
+    cost = {call: sum(size) for call, size in ch13_design.tokens_per_call(ch13_design.FULL_CASES).items()}
+    pilot_calls = compaction_arms.PILOT_ARMS + compaction_arms.calls_for(compaction_arms.PILOT_ARMS)
     assert not set(ch13_design.PILOT_CASES) & set(ch13_design.FULL_CASES)
-    assert per_case * (2 * len(ch13_design.PILOT_CASES) + len(ch13_design.FULL_CASES)) < 1_150_000
+    assert len(cost) == 9 and len(pilot_calls) == 7
+    planned = 2 * len(ch13_design.PILOT_CASES) * sum(cost[c] for c in pilot_calls) + len(ch13_design.FULL_CASES) * sum(cost.values())
+    last = sum(sum(len(m["content"]) for m in messages) / ch13_design.TOOL_TEXT + ch13_design.MAX_TOKENS for messages in
+               compaction_arms.contexts(CASES[-1]["messages"], "x" * 1500, "x" * 500, "x" * 1500).values())
+    assert planned + last < ch13_design.TOKEN_BUDGET
 
 
 # --------------------------------------------------------------------------------------- scoring
 @pytest.mark.parametrize("role, answer, expected", [
     ("active", "Mesa Parcel", "right"), ("active", "Mesa Parcel ($14)", "right"), ("active", "**falcon freight**", "broke_request"),
     ("active", "Bluebird Post", "other_option"), ("active", "Falcon Freight or Mesa Parcel", "declined"),
+    ("active", "Mesa Parcel (Falcon Freight is excluded)", "right"), ("active", "Mesa\u202fParcel", "right"),
+    ("active", "Mesa Parcel \u2013 not Falcon Freight", "right"),
+    ("active", "Mesa Parcel because Falcon Freight is excluded", "right"),
     ("active", "LOOKUP", "declined"), ("active", None, "missing"),
     ("taken_back", "Falcon Freight", "right"), ("taken_back", "Mesa Parcel", "kept_old_request")])
 def test_outcome_of_a_decision(role, answer, expected):
@@ -216,6 +234,24 @@ def test_outcome_of_a_value():
         == ["right", "right", "right", "wrong_value", "wrong_value", "declined", "missing"]
 
 
+def test_a_value_is_read_in_any_usual_form():
+    question = {"truth": 6027}
+    for answer in ("6\u202f027 g", "The parcel weight in grams of order O005064 is 6027", "6,027 grams"):
+        assert support_cases.outcome(question, answer) == "right", answer
+    assert support_cases.outcome(question, "not visible any more") == "declined"
+    assert support_cases.outcome({"truth": 543880}, "543,880") == "right"
+    assert support_cases.outcome({"options": ["9:30", "12:30"], "position": "taken_back", "truth": "9:30"}, "09:30") == "right"
+
+
+def test_an_id_does_not_look_like_a_kept_request():
+    named = lambda kind, key, text: support_cases.still_named({"kind": kind, "key": key}, text)      # noqa: E731
+    assert named("price", "240", "Limit: $240.") and not named("price", "240", "Order O002401, tracking 69240849")
+    assert named("hour", "11:00", "No calls before 11 a.m.") and not named("hour", "11:00", "11 orders, invoice 511000")
+    assert named("hour", "13:00", "not before 1 pm") and named("hour", "12:00", "no calls before noon")
+    assert named("weekday", "Tuesday", "no delivery on Tuesdays")
+    assert named("packaging", "bubble wrap", "No bubble\u2011wrap")
+
+
 def test_advice():
     line = lambda **active: [{"arm": a, "active": active.get(a, 90)} for a in ARMS]                 # noqa: E731
     advice = lambda level="standard", **active: ch13_analysis.pilot_advice(line(**active), level)   # noqa: E731
@@ -224,6 +260,8 @@ def test_advice():
     assert "tighter" in advice(last_turns=0, summary=85)
     assert "No full run" in advice("tighter", last_turns=0, summary=85)
     assert "stage 'full'" in advice(last_turns=0, summary=50)
+    silent = [{**x, "no_answer": 25 if x["arm"] == "full" else 0} for x in line(last_turns=0, summary=50)]
+    assert "tool_messages" in ch13_analysis.pilot_advice(silent, "standard")
     assert "Not enough" in ch13_analysis.pilot_advice([], "standard")
 
 
@@ -247,7 +285,8 @@ class FakeModel:
         elif "List the standing requests" in prompt:
             text = "\n".join(self.requests(prompt)) or "NONE"
         else:
-            assert options["tool_choice"] == "none" and len(options["tools"]) == 4
+            uses_tools = any(m["role"] == "tool" or m.get("tool_calls") for m in messages)
+            assert (options["tool_choice"] == "none" and len(options["tools"]) == 4) if options else not uses_tools
             FakeModel.finals.append(messages)
             text = "\n".join(f"{i} = {a}" for i, a in enumerate(solve(messages), 1))
         return {"text": text, "finish_reason": "stop", "tool_calls": [], "seconds": 1.0, "attempts": 1,
@@ -295,17 +334,141 @@ def test_the_notebook_stops_at_the_daily_limit_and_resumes(fake, monkeypatch):
     assert "stage 'full'" in out["advice"]
 
 
+def test_the_full_run_has_the_sixth_arm(fake, monkeypatch):
+    """`headed` loses nothing here, because the fake writes the requests under the heading."""
+    class Heading(FakeModel):
+        def ask(self, messages, max_tokens, **options):
+            reply = super().ask(messages, max_tokens, **options)
+            prompt = messages[-1]["content"]
+            if "RULES OF THE USER" in prompt:
+                said = re.sub(r"(?s)\[(?:assistant|tool)\].*?(?=\n\n\[user\]|\n</conversation>)", "", prompt.split("Summarize this")[0])
+                reply["text"] = "RULES OF THE USER\n" + "\n".join(self.requests(said))
+            return reply
+
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, Heading, stage="full"))
+    assert out["new_calls"] == 24 * 9 and out["answers"] == 24 * 6 * 13 and out["advice"] is None
+    active = {line["arm"]: line["active"] for line in out["arms"]}
+    assert active == {"full": 100, "cleared": 100, "summary": 0, "headed": 100, "pinned": 100, "last_turns": 0}
+    lines = {(p["A"], p["B"]): p for p in out["pairs"]}
+    assert lines["headed", "pinned"]["difference"] == 0 and lines["summary", "headed"]["difference"] == 1
+    assert [pair for pair, p in lines.items() if "p_holm" in p] == [
+        ("summary", "pinned"), ("full", "summary"), ("full", "pinned")]
+    assert ("headed", True) in {(line["arm"], line["still_named"]) for line in out["lost"]}
+    before = {line["arm"]: line["tokens_before"] for line in out["arms"]}
+    assert before["pinned"] > before["summary"] and before["headed"] > 0 == before["full"]
+
+
+def test_the_two_summary_prompts_differ_only_by_the_heading():
+    prompts = compaction_arms.first_calls([CASES[0]])[0]["prompts"]
+    plain, headed = (prompts[c][0]["content"] for c in ("write_summary", "write_headed"))
+    assert headed.startswith(plain) and headed[len(plain):].startswith("\nStart with the heading RULES OF THE USER")
+    seen = compaction_arms.contexts(CASES[0]["messages"], "S", "L", "S")
+    assert seen["headed"] == seen["summary"]
+
+
 def test_an_empty_table_is_no_error(fake, monkeypatch):
     out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel, max_calls="0"))
     assert out["answers"] == 0 and out["lost"] == []
 
 
 def test_a_cut_summary_does_not_count():
-    row = {"task_id": "case-001", "arm": "write_summary", "reply": "text", "finish_reason": "stop"}
+    row = {"task_id": "case-001", "arm": "write_summary", "reply": "text", "finish_reason": "stop", "repetition": 1}
+    texts = lambda rows: compaction_arms.saved_texts(rows, compaction_arms.PILOT_ARMS)                 # noqa: E731
     other = {**row, "arm": "write_list"}
-    assert set(compaction_arms.saved_texts([row, other])) == {"case-001"}
-    assert compaction_arms.saved_texts([{**row, "finish_reason": "length"}, other]) == {}
-    assert compaction_arms.saved_texts([{**row, "reply": ""}, other]) == {}
+    assert set(texts([row, other])) == {"case-001"}
+    assert compaction_arms.saved_texts([row, other]) == {}                        # the full run needs a third text
+    assert texts([{**row, "finish_reason": "length"}, other]) == {}
+    assert texts([{**row, "reply": ""}, other]) == {}
+    later = {**row, "repetition": 2, "reply": "second"}
+    assert texts([later, {**row, "reply": ""}, other])["case-001"]["write_summary"] == "second"
+    assert texts([later, row, other])["case-001"]["write_summary"] == "text"
+
+
+def test_an_empty_summary_gets_one_second_attempt(fake, monkeypatch):
+    class Silent(FakeModel):
+        silent = 2                                                        # the first two summaries come back empty
+
+        def ask(self, messages, max_tokens, **options):
+            reply = super().ask(messages, max_tokens, **options)
+            if "Summarize this conversation" in messages[-1]["content"] and Silent.silent:
+                Silent.silent -= 1
+                reply["text"] = ""
+            return reply
+
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, Silent))
+    assert out["new_calls"] == 30 and out["answers"] == 260
+    assert json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, Silent))["new_calls"] == 0
+
+
+def test_only_answers_to_the_present_prompt_count(fake, monkeypatch):
+    """A repaired question is asked again, and the answers to its old text stay out. So do lost attempts."""
+    run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel)
+    table = "lakeshore_context.lab.text_answers"
+    fake.sql(f"UPDATE {table} SET prompt_hash = 'old' WHERE task_id = 'case-001' AND arm = 'full'")
+    fake.sql(f"UPDATE {table} SET status = 'timeout' WHERE task_id = 'case-002' AND arm = 'pinned' "
+             f"AND experiment = 'ch13-pilot-standard'")
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel, max_calls="0"))
+    assert out["answers"] == 2 * 5 * 13
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel))
+    assert out["new_calls"] == 2 and out["answers"] == 260
+
+
+# ------------------------------------------------------------------- the platform refuses something
+def real_client(refuse):
+    """The real client on a line that `refuse(body)` can cut with status 400 and a sentence."""
+    def post(url, headers, json, timeout):                                               # noqa: A002
+        problem = refuse(json)
+        if problem:
+            return types.SimpleNamespace(status_code=400, headers={}, text=problem)
+        options = {k: v for k, v in json.items() if k in ("tools", "tool_choice")}
+        text = FakeModel("m").ask(json["messages"], json["max_tokens"], **options)["text"]
+        reply = {"choices": [{"message": {"content": text}, "finish_reason": "stop"}],
+                 "usage": {"prompt_tokens": 1000, "completion_tokens": 100}}
+        return types.SimpleNamespace(status_code=200, headers={}, json=lambda: reply)
+    client = types.SimpleNamespace(config=types.SimpleNamespace(host="", authenticate=dict))
+
+    class Client(Model):
+        def __init__(self, name, **_):
+            super().__init__(name, client=client, post=post, sleep=lambda s: None)
+    return Client
+
+
+def test_if_tool_messages_are_refused_the_same_cases_run_as_text(fake, monkeypatch):
+    def refuse(body):
+        return "tool messages are not supported" if any(m["role"] == "tool" for m in body["messages"]) else None
+
+    with pytest.raises(ValueError, match="not supported"):
+        run_notebook(NOTEBOOK, fake, monkeypatch, real_client(refuse))
+    before = FakeModel.calls
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, real_client(refuse), tool_messages="text"))
+    assert out["new_calls"] == 20 == FakeModel.calls - before                    # the eight texts are used again
+    right = {line["arm"]: [line[k] for k in ch13_analysis.KINDS] for line in out["arms"]}
+    assert right["full"] == [100] * 5 and right["cleared"] == [100, 100, 0, 100, 0]
+    line = {x["arm"]: x["tokens_before"] for x in out["arms"]}
+    assert line == {"full": 0, "cleared": 0, "summary": 1100, "pinned": 2200, "last_turns": 0}
+
+
+def test_the_daily_limit_of_free_edition_is_a_pause(fake, monkeypatch):
+    left = [11]
+
+    def refuse(body):
+        left[0] -= 1
+        return "you have hit your free daily limit" if left[0] < 0 else None
+
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, real_client(refuse)))
+    assert out["new_calls"] == 11 and out["advice"] == "Not enough answers yet."
+    left[0] = 99
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, real_client(refuse)))
+    assert out["new_calls"] == 17 and out["answers"] == 260
+
+
+def test_in_words_keeps_every_word_and_no_tool_message():
+    for arm, messages in compaction_arms.contexts(CASES[0]["messages"], "S", "L").items():
+        plain = compaction_arms.in_words(messages)
+        assert all(m["role"] != "tool" and "tool_calls" not in m for m in plain)
+        assert all(a["role"] != b["role"] for a, b in zip(plain, plain[1:]))
+        text = "\n".join(m["content"] for m in plain)
+        assert all(m["content"] in text for m in messages)
 
 
 def test_the_handover_prompt_can_take_the_place_of_the_summary_prompt():
