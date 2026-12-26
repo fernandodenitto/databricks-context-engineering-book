@@ -2,9 +2,9 @@
   {
     "name": "data_facts", "chapter": 6, "rests_on": "experiment of Chapter 6",
     "options": ["none", "comments", "pasted_facts", "metric_views"],
-    "value": "pasted_facts", "status": "open", "deciding": true,
+    "value": "pasted_facts", "status": "decided", "deciding": true,
     "rule": "The place with the highest share of right answers on gpt-oss-120b. Places whose interval against it includes zero count as equal: of those, the one with the fewest prompt tokens. If none counts as better than schema_only: none.",
-    "evidence": null
+    "evidence": "91 questions, gpt-oss-120b: pasted_facts 87.9%, metric_views 81.3% (-6.6, -17.6 to 4.3: counts as equal), comments 62.6%, schema_only 27.5%. Prompt tokens: 1,062 against 1,459."
   },
   {
     "name": "work_rules", "chapter": 5, "rests_on": "experiment of Chapter 5",

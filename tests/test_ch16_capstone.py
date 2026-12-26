@@ -372,7 +372,7 @@ def notebook(monkeypatch, spark=None, **widgets):
 
 
 def test_offline_calls_no_model(monkeypatch):
-    assert notebook(monkeypatch)["open"] == ["data_facts", "work_rules", "ranking"]
+    assert notebook(monkeypatch)["open"] == ["work_rules", "ranking"]
     assert FakeModel.calls == 0
 
 
