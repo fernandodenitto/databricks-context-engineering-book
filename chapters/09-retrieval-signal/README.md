@@ -1,6 +1,7 @@
 # Chapter 9: retrieval signal
 
-> **The offline part is complete and tested. Nothing that calls a model has run yet.**
+> **The notebook ran on 26 December 2026** on Databricks Free Edition, all three stages; the results are in `results/`.
+> `09-ai-search.py` has not run yet.
 
 | File | Content |
 |---|---|

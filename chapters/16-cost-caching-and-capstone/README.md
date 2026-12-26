@@ -1,6 +1,6 @@
 # Chapter 16: cost, caching and the capstone
 
-> **Not yet run.** The code passes its tests with a scripted model. Three deciding entries of `choices.json` are open, so
+> **Not yet run.** The code passes its tests with a scripted model. One deciding entry of `choices.json` is open (`work_rules`), so
 > the notebook refuses the final run. No result exists.
 
 | File | Content |
@@ -22,7 +22,7 @@
 1. `setup/00-setup` first. The notebook reads its schemas `bare`, `documented`, `shop` and `knowledge`, and writes to `lab`.
 2. `stage` = `offline`: prints the choices and builds the agents.
 3. `stage` = `rehearsal`: four other questions. Look at the answers, not at the score.
-4. Close the open entries with the results of Chapters 5, 6 and 9: write `value`, `"status": "decided"` and `evidence`.
+4. Close the open entry with the result of Chapter 5 (those of Chapters 6 and 9 are closed): write `value`, `"status": "decided"` and `evidence`.
 5. `stage` = `final`, again the next day if the daily limit stops it, then `ablations`. Or `one_day` alone: the notebook refuses to
    run both, and it refuses to go on if a choice or a prompt has changed since the first answer.
 
