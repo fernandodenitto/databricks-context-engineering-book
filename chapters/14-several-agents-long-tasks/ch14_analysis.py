@@ -66,6 +66,8 @@ def per_arm(branches, jobs):
             "all_five": sum(all(r["is_correct"] for r in mine if r["task_id"] == b["task_id"]) for b in runs),
             "contradicts": sum(map(contradicts, runs)) if arm.startswith("dependent") else None,
             "unfinished": sum(b["second"]["stopped"] != "answered" for b in runs),
+            "cut_notes": sum(b["note"]["stopped"] == "length" or not b["note"]["answer"] for b in runs if b["note"]),
+            "note_words": round(mean(len(b["note"]["answer"].split()) for b in runs)) if runs[0]["note"] else None,
             "tokens": round(mean(map(team_experiment.tokens, runs))),
             "stage_2_tokens": round(mean(team_experiment.tokens(b) - first_tokens(b) for b in runs)),
             "stage_2_steps": round(mean(b["second"]["steps"] for b in runs), 1)})

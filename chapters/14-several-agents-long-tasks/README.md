@@ -10,7 +10,7 @@
 | `team_arms.py` | the arms: what the second agent receives |
 | `ch14_analysis.py` | the result tables and the rule of the pilot |
 | `ch14_design.py` | token estimate and power; needs no model |
-| `handoff_examples.py` | three rehearsals with scripted models: a contradiction, a flooded orchestrator, a restart |
+| `handoff_examples.py` | three rehearsals with scripted models: a contradiction, a flooded orchestrator, a restart. Here each supplier is a record of its own |
 | `../../shared/ctxlab/handoff.py` | summary, notes, task message, sub-agent as a tool, reports: usable in your own agent |
 | `../../shared/ctxlab/long_task.py` | steps with dependencies and a checkpoint file |
 | `../../shared/ctxlab/team_experiment.py` | runs the legs, saves them, resumes |
@@ -30,20 +30,22 @@ From `python chapters/14-several-agents-long-tasks/ch14_design.py` (about a minu
 reads what each arm lacks and answers right. The size of a reply is assumed: 200 tokens for a request, 900 for an answer, 600
 for a handoff. The cost of a job depends most on how many records the model reads at a time.
 
-| Leg | Steps | Tokens per job | Pilot, 4 jobs | Full run, 30 jobs | One record at a time: steps | Tokens per job |
+| Leg | Steps | Tokens per job | Pilot, 6 jobs | Full run, 30 jobs | One record at a time: steps | Tokens per job |
 |---|---|---|---|---|---|---|
-| Stage 1, once for all arms | 3 | 3,154 | 12,616 | 94,620 | 8 | 8,523 |
-| dependent `one_agent` | 2 | 3,703 | 14,812 | 111,090 | 2 | 4,035 |
-| dependent `task_only` | 3 | 4,005 | 16,020 | 120,150 | 9 | 12,106 |
-| dependent `summary` | 2 | 4,281 | 17,124 | 128,430 | 2 | 4,353 |
-| dependent `notes` | 2 | 4,365 | 17,460 | 130,950 | 2 | 4,437 |
-| separable `one_agent` | 3 | 6,159 | 24,636 | 184,770 | 9 | 20,058 |
-| separable `task_only` | 3 | 4,102 | 16,408 | 123,060 | 9 | 12,398 |
-| **All** | | **29,769** | **119,076** | **893,070** | | **65,910** |
+| Stage 1, once for all arms | 2 | 2,449 | 14,694 | 73,470 | 3 | 3,141 |
+| dependent `one_agent` | 2 | 3,613 | 21,678 | 108,390 | 2 | 3,679 |
+| dependent `task_only` | 2 | 2,988 | 17,928 | 89,640 | 4 | 5,362 |
+| dependent `summary` | 2 | 4,273 | 25,638 | 128,190 | 2 | 4,288 |
+| dependent `notes` | 2 | 4,357 | 26,142 | 130,710 | 2 | 4,372 |
+| separable `one_agent` | 2 | 4,311 | 25,866 | 129,330 | 4 | 8,143 |
+| separable `task_only` | 2 | 3,053 | 18,318 | 91,590 | 4 | 5,493 |
+| **All** | | **25,044** | **150,264** | **751,320** | | **34,478** |
 
-Reading in groups, pilot and full run take about 1.01 million tokens, or 1.15 million with a second pilot. The cap is 1,500,000
-for everything whose name starts with `ch14-`. The pilot measures the real cost, and the full run has as many jobs as the rest
-pays for. Reading one record at a time, that would be 18 jobs. This is below the minimum of 20, so the full run would not start.
+Reading in groups, pilot and full run take about 0.90 million tokens. If the model reads one record at a time it is 1.24 million.
+With a second pilot, the full run is at level `harder` too: about 1.16 million, and one record at a time the budget pays for about 27
+jobs. The cap is 1,500,000 for everything whose name starts with
+`ch14-`. The pilot measures the real cost, and the full run has as many jobs as the rest pays for. The full run does not start if that
+is fewer than 20 jobs. Without a second pilot, this happens above about 57,000 tokens per job.
 
 ## Limits
 
@@ -51,4 +53,5 @@ pays for. Reading one record at a time, that would be 18 jobs. This is below the
 - Code divides the job and writes the task messages. A model that plans may do it worse or better.
 - One handoff per job. Errors that grow over a chain of agents are not tested.
 - One model does everything, once per job.
+- The writer of a handoff sees the next task with its questions. A handoff for unknown questions may do worse.
 - Tokens of a request that timed out and was sent again are not counted.

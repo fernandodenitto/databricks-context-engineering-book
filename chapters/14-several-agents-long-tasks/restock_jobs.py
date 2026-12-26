@@ -112,16 +112,29 @@ def records(rng, order, warehouses):
     return found
 
 
+def in_groups(texts, orders):
+    """What the agents of the experiment can read: three records per order, with all its suppliers in one.
+
+    The suppliers stand in the order of their ids, which says nothing about their prices."""
+    found = {}
+    for order in orders:
+        label, ids = order["label"], sorted(s["id"] for s in order["sellers"])
+        found[f"offers {label}"] = texts[f"offers {label}"]
+        found[f"suppliers {label}"] = f"Suppliers for order {label}\n" + "\n".join(texts[f"supplier {i}"] for i in ids)
+        found[f"warehouses {label}"] = texts[f"warehouses {label}"]
+    return found
+
+
 def reader(texts):
     """The only tool. Every agent of every arm has it."""
     def read(names):
         names = [names] if isinstance(names, str) else names
         unknown = [n for n in names if n not in texts]
         if unknown:
-            raise ToolError(f"No record {unknown}. Names look like: offers A, supplier S07, warehouses A.")
+            raise ToolError(f"No record {unknown}. The records are: {', '.join(texts)}.")
         return "\n\n".join(texts[n] for n in names)
-    return Tool("read_records", "Read one or more records. Names: 'offers A' (all offers for an order), "
-                "'supplier S07' (one supplier's terms), 'warehouses A' (rooms and fees for an order).",
+    return Tool("read_records", "Read one or more records. Names: 'offers A' (all offers for an order), 'suppliers A' "
+                "(the terms of all these suppliers), 'warehouses A' (rooms and fees for an order).",
                 {"type": "object", "required": ["names"], "properties": {
                     "names": {"type": "array", "items": {"type": "string"}}}}, read)
 
@@ -137,13 +150,15 @@ ASKED = """Finish with these six lines:
 1 = id of the supplier of this order
 2 = units to order: the quantity, rounded up to full cases of this supplier
 3 = arrival date (YYYY-MM-DD)
-4 = price of these units in dollars, without the warehouse fee
+4 = price of these units in dollars, before any discount and without the warehouse fee
 5 = town of the warehouse: the lowest fee among those with room for these units and served by the supplier's carrier
 6 = id of the second choice: the supplier the rule gives if this one cancels today"""
 
 
 def make_job(number, level="standard"):
-    """One job: the texts of its stages, its tool, and the truth of both versions of stage 2."""
+    """One job: the texts of its stages, its tool, and the truth of both versions of stage 2.
+
+    `texts` has one text per supplier. `records` is what the tool returns."""
     rng, size = random.Random(1400 + number), LEVELS[level]
     ids, words = rng.sample(range(1, 90), 2 * size), rng.sample(NAMES, 2 * size)
     names, products = list(zip(ids, words)), rng.sample([p[0] for p in shop.PRODUCTS if p[3] >= 60], 2)
@@ -159,8 +174,9 @@ def make_job(number, level="standard"):
         "dependent": "Stage 2. Complete order A, with the supplier that stage 1 chooses. " + ASKED,
         "separable": f"Stage 2. Complete order B: {facts(b)}. Its supplier is {given}, chosen earlier by the same "
                      "rule. " + ASKED}
-    return {"task_id": f"job-{number:03d}", "stage_1": stage_1, "stage_2": stage_2, "texts": texts,
-            "orders": {"dependent": a, "separable": b}, "tools": [reader(texts)]}
+    sent = in_groups(texts, (a, b))
+    return {"task_id": f"job-{number:03d}", "stage_1": stage_1, "stage_2": stage_2, "texts": texts, "records": sent,
+            "orders": {"dependent": a, "separable": b}, "tools": [reader(sent)]}
 
 
 def first_supplier(reply):
@@ -170,7 +186,10 @@ def first_supplier(reply):
 
 
 def is_right(truth, answer):
-    """An id may stand beside its name, as in `S07 Hollis`. The rest is compared as usual."""
-    if answer and re.fullmatch(r"S\d{2}", str(truth)):
-        return re.findall(r"S\d{2}", answer) == [truth]
+    """An id may stand beside its name, as in `S07 Hollis`, and a town in a phrase, as in `Pueblo, fee $51`.
+    A second id or town makes the answer wrong, unless it stands in brackets. The rest is compared as usual."""
+    known = r"S\d{2}" if re.fullmatch(r"S\d{2}", str(truth)) else "|".join(TOWNS) if truth in TOWNS else None
+    if answer and known:
+        named = re.findall(rf"\b(?:{known})\b", re.sub(r"\([^)]*\)", "", answer), re.IGNORECASE)
+        return {name.lower() for name in named} == {truth.lower()}
     return text_experiment.is_right(truth, answer)

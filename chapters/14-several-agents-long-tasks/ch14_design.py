@@ -20,7 +20,7 @@ import team_arms  # noqa: E402
 from ctxlab import stats, text_experiment  # noqa: E402
 from ctxlab.agent import Agent  # noqa: E402
 
-PILOT_JOBS, FULL_JOBS = list(range(1, 5)), list(range(101, 131))        # different jobs, never mixed
+PILOT_JOBS, FULL_JOBS = list(range(1, 7)), list(range(101, 131))        # different jobs, never mixed
 TOKEN_BUDGET = 1_500_000
 MAX_STEPS, MAX_TOKENS = 12, 4000
 WRITES = {"request": 200, "answer": 900, "note": 600}     # assumed tokens per reply, reasoning included
@@ -35,7 +35,7 @@ class PaperBuyer:
 
     name = "paper"
 
-    def __init__(self, job, at_once=9, writes=WRITES):
+    def __init__(self, job, at_once=3, writes=WRITES):
         self.job, self.at_once, self.writes, self.requests = job, at_once, writes, 0
 
     def ask(self, messages, tools=None, **options):
@@ -48,14 +48,12 @@ class PaperBuyer:
         kind = next((k for k, t in self.job["stage_2"].items() if t in task), None)
         order = self.job["orders"][kind or "dependent"]
         label, truth = order["label"], order["truth"]
-        waves = [[f"offers {label}"] + ([f"warehouses {label}"] if kind else []),
-                 [f"supplier {s['id']}" for s in order["sellers"]]]
+        needed = [f"offers {label}", f"suppliers {label}"] + ([f"warehouses {label}"] if kind else [])
         if "<handoff>" in task and kind == "dependent":
-            waves = [[f"warehouses {label}"]]
-        for wave in waves:
-            missing = [n for n in wave if self.job["texts"][n] not in text]
-            if missing:
-                return self.reply("", "request", missing[:self.at_once])
+            needed = [f"warehouses {label}"]
+        missing = [n for n in needed if self.job["records"][n] not in text]
+        if missing:
+            return self.reply("", "request", missing[:self.at_once])
         if kind is None:
             return self.reply(f"1 = {truth['supplier']}", "answer")
         return self.reply("\n".join(f"{i} = {truth[q]}" for i, q in enumerate(restock_jobs.QUESTIONS, 1)), "answer")
@@ -68,7 +66,7 @@ class PaperBuyer:
                 "prompt_tokens": self.prompt, "completion_tokens": self.writes[what], "attempts": 1}
 
 
-def cost(number, level="standard", at_once=9):
+def cost(number, level="standard", at_once=3):
     """{(kind, arm) or "stage 1": (tokens, steps)} of one job. A handoff is part of its arm."""
     job = restock_jobs.make_job(number, level)
     model = PaperBuyer(job, at_once)

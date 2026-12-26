@@ -10,9 +10,9 @@
 # MAGIC `setup/00-setup`, only the schema `lab` that it creates.
 # MAGIC
 # MAGIC - Every run of an agent is saved. If the notebook stops, run it again: it continues.
-# MAGIC - The defaults run the pilot: 4 jobs, 36 legs, about 120,000 tokens if the model reads several records at a
-# MAGIC   time, about 265,000 if it reads them one by one.
-# MAGIC - The full run: `stage` = `full`, up to 30 other jobs, 0.9 million tokens or more. Expect several days on Free
+# MAGIC - The defaults run the pilot: 6 jobs, 54 legs, about 150,000 tokens if the model reads several records at a
+# MAGIC   time, about 207,000 if it reads them one by one.
+# MAGIC - The full run: `stage` = `full`, up to 30 other jobs, 0.75 to 1.05 million tokens. Expect several days on Free
 # MAGIC   Edition. It stops before 1.5 million tokens for the whole experiment.
 # MAGIC - To look at the analysis without calling a model, set `max_legs` to 0.
 
@@ -57,8 +57,8 @@ example = restock_jobs.make_job(1, LEVEL)
 print(example["stage_1"], "\n")
 print(example["stage_2"]["dependent"], "\n")
 print(example["stage_2"]["separable"].split("Finish")[0], "\n")
-for name in ("offers A", "warehouses A"):
-    print(example["texts"][name], "\n")
+for name in ("offers A", "suppliers A", "warehouses A"):
+    print(example["records"][name], "\n")
 
 # COMMAND ----------
 
@@ -83,7 +83,8 @@ print(new, "new legs,", f"{runner.spent:,} tokens spent so far")
 # MAGIC
 # MAGIC Only jobs that are finished in every arm. `right` is the percentage of the five points of stage 2. `tokens` is the
 # MAGIC cost of the whole job, first stage and handoff included. `contradicts` counts jobs in which the second agent
-# MAGIC worked with another supplier than the first had chosen.
+# MAGIC worked with another supplier than the first had chosen. `note_words` is the mean length of the handoffs: nothing
+# MAGIC enforces the limit of 100 words, so compare the two arms before you compare their results.
 
 # COMMAND ----------
 

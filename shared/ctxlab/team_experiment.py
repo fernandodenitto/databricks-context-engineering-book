@@ -75,7 +75,7 @@ class Runner:
                 random.Random(job["task_id"]).shuffle(branches)
                 for kind, arm in branches:
                     self.branch(job, kind, arm)
-                self.save()
+                    self.save()
         except Stop as reason:
             print(f"Stopped: {reason}")
         except ModelUnavailable as error:
@@ -100,6 +100,8 @@ class Runner:
         """The legs of one arm. The first leg is the same row for every arm of the job."""
         first = self.leg(job, "both", "all", "first", self.agent_run(job, [], job["stage_1"]))
         messages = json.loads(first["messages"])
+        if not messages[-1]["content"]:             # an empty answer: some models refuse an empty message
+            messages[-1]["content"] = "(no answer)"
         request, note = self.note_request(arm, messages, job, kind), None
         if request:
             note = self.leg(job, kind, arm, "note", self.written(request))
@@ -144,7 +146,7 @@ class Runner:
                        tool_calls=sum(len(s.calls) for s in result.steps))
             self.done[key], self.new = row, self.new + 1
             return row
-        except ModelUnavailable:
+        except Exception:                           # the limit of the day, or a request that was refused
             row["stopped"] = "broken_off"
             raise
         finally:

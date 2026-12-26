@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from datetime import date, timedelta
+from types import SimpleNamespace
 
 import local_shop  # noqa: F401  (puts the folders on the path)
 import pytest
@@ -20,7 +21,7 @@ import team_arms  # noqa: E402
 from ctxlab import handoff, team_experiment  # noqa: E402
 from ctxlab.agent import Agent, ScriptedModel, ToolError  # noqa: E402
 from ctxlab.long_task import Plan  # noqa: E402
-from ctxlab.models import ModelUnavailable  # noqa: E402
+from ctxlab.models import Model, ModelUnavailable  # noqa: E402
 
 NOTEBOOK = CHAPTER / "14-several-agents-long-tasks.py"
 JOBS = [restock_jobs.make_job(n, level) for level in restock_jobs.LEVELS for n in design.PILOT_JOBS + design.FULL_JOBS]
@@ -65,6 +66,18 @@ def test_the_two_orders_share_no_supplier():
     for job in JOBS:
         a, b = ({s["id"] for s in o["sellers"]} | {s["name"] for s in o["sellers"]} for o in job["orders"].values())
         assert not a & b
+
+
+def test_the_tool_gives_three_records_per_order_and_no_hint_of_the_price():
+    for job in JOBS:
+        assert sorted(job["records"]) == ["offers A", "offers B", "suppliers A", "suppliers B", "warehouses A", "warehouses B"]
+        for order in job["orders"].values():
+            group = job["records"][f"suppliers {order['label']}"]
+            ids = re.findall(r"(?m)^(S\d\d) ", group)
+            assert ids == sorted(s["id"] for s in order["sellers"])
+            assert all(job["texts"][f"supplier {i}"] in group for i in ids)
+    with pytest.raises(ToolError):
+        JOBS[0]["tools"][0].function(names=["supplier S21"])
 
 
 def test_same_number_same_job():
@@ -114,7 +127,11 @@ def test_answers_are_read_and_judged():
     assert restock_jobs.first_supplier("Because.\n1 = S07 Hollis") == "S07"
     assert restock_jobs.first_supplier("no idea") is None
     assert restock_jobs.is_right("S07", "S07 Hollis") and not restock_jobs.is_right("S07", "S07 or S08")
-    assert restock_jobs.is_right(10357.2, "$10,357.20") and restock_jobs.is_right("Pueblo", "pueblo")
+    assert restock_jobs.is_right("S07", "S07 (S08 is late)")
+    assert restock_jobs.is_right(10357.2, "$10,357.20") and restock_jobs.is_right(10357.2, "105 x 98.64 = 10357.20")
+    for text in ("pueblo", "Pueblo warehouse", "Pueblo, fee $51", "Pueblo (Golden is too small)"):
+        assert restock_jobs.is_right("Pueblo", text), text
+    assert not any(restock_jobs.is_right("Pueblo", text) for text in ("Pueblo or Golden", "Golden", "none", None))
 
 
 # ------------------------------------------------------------------------------- the runner
@@ -173,6 +190,50 @@ def test_one_first_stage_for_all_arms_and_resume(fake, capsys):
     before = fake.calls
     assert make_runner(spark, fake()).run(jobs) == 0 and fake.calls == before
     assert len(second.finished(jobs)) == 12
+    for messages in (json.loads(r["messages"]) for r in rows):          # every tool result follows its request
+        asked = [c["id"] for m in messages for c in m.get("tool_calls") or []]
+        assert asked == [m["tool_call_id"] for m in messages if m["role"] == "tool"]
+
+
+def test_the_daily_limit_of_free_edition_stops_the_run_cleanly(capsys):
+    reply = SimpleNamespace(status_code=400, headers={}, text='{"message": "you have hit your free daily limit"}')
+    client = SimpleNamespace(config=SimpleNamespace(host="https://example.com", authenticate=dict))
+    model = Model("m", client=client, post=lambda *a, **k: reply, sleep=lambda seconds: None)
+    spark = lab()
+    assert make_runner(spark, model).run(JOBS[:2]) == 0
+    assert "Run this cell again later" in capsys.readouterr().out
+    assert team_experiment.read(spark, "lab.team_runs", "ch14-test") == []
+
+
+def test_tokens_of_a_refused_request_are_kept(fake, monkeypatch):
+    spark, runs = lab(), []
+
+    def ask(self, messages, **options):
+        runs.append(1)
+        if len(runs) == 2:
+            raise ValueError("m answered 400: bad request")
+        return design.PaperBuyer.ask(self, messages, **options)
+    monkeypatch.setattr(fake, "ask", ask)
+    runner = make_runner(spark, fake())
+    with pytest.raises(ValueError):
+        runner.run(JOBS[:1])
+    assert runner.spent > 0
+    assert team_experiment.tokens_spent(spark, "lab.team_runs", "ch14-") == runner.spent
+    assert team_experiment.read(spark, "lab.team_runs", "ch14-test") == []
+
+
+def test_an_empty_first_answer_is_never_sent_back_empty(fake, monkeypatch):
+    seen, original = [], fake.ask
+
+    def ask(self, messages, **options):
+        seen.append(messages)
+        reply = original(self, messages, **options)
+        first = messages[-1]["role"] == "tool" and "Stage 2" not in str(messages)
+        return {**reply, "text": ""} if first else reply
+    monkeypatch.setattr(fake, "ask", ask)
+    make_runner(lab(), fake()).run(JOBS[:1])
+    assert any("(no answer)" in str(messages) for messages in seen)
+    assert not any(m["role"] == "assistant" and not m["content"] and not m.get("tool_calls") for ms in seen for m in ms)
 
 
 def test_a_changed_text_asks_again(fake, monkeypatch):
@@ -185,9 +246,9 @@ def test_a_changed_text_asks_again(fake, monkeypatch):
 
 
 def test_the_budget_stops_before_a_leg(fake, capsys):
-    runner = make_runner(lab(), fake(), token_budget=40_000)
+    runner = make_runner(lab(), fake(), token_budget=45_000)
     runner.run(JOBS[:3])
-    assert "could pass" in capsys.readouterr().out and runner.spent <= 40_000
+    assert "could pass" in capsys.readouterr().out and runner.spent <= 45_000
 
 
 # ------------------------------------------------------------------------------- the analysis
@@ -199,6 +260,7 @@ def test_the_tables(fake):
     branches = analysis.complete(runner.finished(jobs))
     lines = {t["arm"]: t for t in analysis.per_arm(branches, jobs)}
     assert lines["dependent notes"]["right"] == 100 and lines["dependent notes"]["all_five"] == 4
+    assert lines["dependent notes"]["note_words"] == 101 and lines["dependent one_agent"]["note_words"] is None
     assert lines["dependent task_only"]["right"] == 80 and lines["dependent task_only"]["contradicts"] == 4
     assert lines["dependent notes"]["contradicts"] == 0 and lines["separable task_only"]["contradicts"] is None
     assert analysis.first_stage_right(branches, jobs) == (4, 4)
@@ -213,10 +275,11 @@ def test_the_tables(fake):
 def test_the_rule_of_the_pilot():
     def table(**right):
         arms = [f"{k} {a}" for k, v in team_arms.ARMS.items() for a in v]
-        return [{"arm": a, "jobs": 4, "right": right.get(a.replace(" ", "_"), 90)} for a in arms]
-    say = lambda t, first=4, level="standard", pays=30: analysis.advice(t, first, 4, level, pays)     # noqa: E731
+        return [{"arm": a, "jobs": 6, "right": right.get(a.replace(" ", "_"), 90)} for a in arms]
+    say = lambda t, first=6, level="standard", pays=30: analysis.advice(t, first, 6, level, pays)     # noqa: E731
     assert "Run stage 'full'" in say(table())
-    assert "Repair" in say(table(dependent_one_agent=60)) and "Repair" in say(table(), first=3)
+    assert "Repair" in say(table(dependent_one_agent=60)) and "Repair" in say(table(), first=4)
+    assert "Run stage 'full'" in say(table(), first=5)                  # one bad draw of six does not end the experiment
     assert "harder" in say(table(dependent_task_only=95))
     assert "No full run" in say(table(dependent_task_only=100), level="harder")
     assert "No full run" in say(table(), pays=12)
@@ -226,7 +289,7 @@ def test_the_rule_of_the_pilot():
 def test_the_notebook(fake, monkeypatch):
     spark = FakeSpark()
     out = json.loads(run_notebook(NOTEBOOK, spark, monkeypatch, fake))
-    assert out["new_legs"] == 36 and "harder" in out["advice"]           # the fake never errs
+    assert out["new_legs"] == 54 and "harder" in out["advice"]           # the fake never errs
     again = json.loads(run_notebook(NOTEBOOK, spark, monkeypatch, fake, max_legs="0"))
     assert again["new_legs"] == 0 and again["arms"] == out["arms"]
     empty = json.loads(run_notebook(NOTEBOOK, FakeSpark(), monkeypatch, fake, max_legs="0"))
@@ -234,8 +297,17 @@ def test_the_notebook(fake, monkeypatch):
 
 
 def test_the_estimate_fits_the_cap():
-    per_job = sum(t for t, _ in design.mean_cost(design.FULL_JOBS).values())
-    assert per_job * 34 < 0.7 * design.TOKEN_BUDGET
+    """Also if the model reads its records one at a time, and needs a second pilot."""
+    batch, single = (sum(t for t, _ in design.mean_cost(design.FULL_JOBS, at_once=n).values()) for n in (3, 1))
+    harder = sum(t for t, _ in design.mean_cost(design.PILOT_JOBS, level="harder", at_once=1).values())
+    pilots = len(design.PILOT_JOBS) * (single + harder)
+    assert batch < single < 1.5 * batch
+    assert (design.TOKEN_BUDGET - pilots) // harder >= analysis.FEWEST_JOBS
+
+
+def test_the_limit_of_steps_decides_nothing():
+    for level in restock_jobs.LEVELS:
+        assert max(steps for _, steps in design.mean_cost(design.PILOT_JOBS, level=level, at_once=1).values()) <= 4
 
 
 # ------------------------------------------------------------------------------- the tools of the chapter
@@ -268,6 +340,8 @@ def test_the_plan_survives_a_restart(tmp_path):
 
 
 def test_the_examples_run(capsys, tmp_path):
+    for run in handoff_examples.run_team("Book it.", handoff_examples.read("supplier S57"), "Booked."):
+        assert not any(call["error"] for step in run[1].steps for call in step.calls)
     handoff_examples.contradiction()
     handoff_examples.flood()
     handoff_examples.checkpoint(tmp_path)

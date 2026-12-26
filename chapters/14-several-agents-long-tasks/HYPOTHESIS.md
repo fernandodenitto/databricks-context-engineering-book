@@ -1,6 +1,7 @@
 # Experiment 7: written before the first run
 
 Written on 26 December 2026, before any model had seen a job of this experiment.
+Changed once since then, also before the first run: the last section says what, and it wins over the text above it.
 
 ## Question
 
@@ -110,3 +111,33 @@ With 20 jobs, the fewest we accept, the middle line reads 18%, 32%, 50%, 70%, 86
 
 So the run sees about 25 points if the points of a job move together often, and more than 30 if they always do. An effect of
 10 points stays invisible.
+
+## Changes before the first run
+
+26 December 2026, after an independent check, before any model had seen a job. Question, hypotheses, arms, margin and tests
+are unchanged.
+
+- **Three records per order instead of eight.** `suppliers A` holds the terms of all suppliers of order A, sorted by id. Before,
+  each supplier was a record of its own. A model that opened them one by one would have made a job cost 65,900 tokens
+  instead of 29,800, and the full run would never have started. Now it costs 34,500 instead of 25,000. The facts are the same.
+- **The limit of steps.** At level `harder`, a reader of single records needed all 12 steps in `task_only`, and one mistake would have
+  ended the run. Now it needs 4 steps at both levels, and the limit of 12 decides nothing.
+- **The pilot has 6 jobs, 54 legs**, not 4 jobs, 36 legs. With 4, a single wrong first stage meant "repair the task". A model that is
+  right 9 times in 10 would have failed that rule in 34% of the pilots. With 6 jobs it is 11%. The rule itself stays.
+- **The price** is now asked "before any discount". The records mention a discount for early payment.
+- **Scoring.** A town in a phrase ("Pueblo, fee $51") is right, and so is an id with a remark in brackets. Two ids or towns
+  outside brackets stay wrong.
+- **What the writer of a handoff sees.** It reads the next task, so it knows the five questions. It can work out four of the answers and
+  put them in the note, in both arms. Hypothesis 1 therefore tests the best case, a handoff written for a known task. The five
+  headings do not name the questions.
+- **Length.** Nobody enforces 100 words. The table now shows the mean length of the handoffs, and how many came back cut or empty.
+  If `notes` is much longer than `summary`, the two cannot be compared.
+- **One first stage per job.** All arms share its luck. It does not enter their differences directly, but a wrong choice reaches
+  `one_agent`, `summary` and `notes` and not `task_only`. Each job has another first stage, so this is part of the spread between jobs that
+  the test uses. The run says nothing about how much two first stages of the same job differ.
+- **Fewer tokens for `task_only` on separable jobs** follows from the design: it sends less with every request. The run measures how much.
+- **Tokens.** Pilot 150,264, full run 751,320, together 0.90 million, or 1.24 million if records are read one at a time. With a second
+  pilot (168,456) and the full run at level `harder`, about 1.16 million. Read one at a time, the budget then pays for about 27 of the
+  30 jobs. The cap stays at 1,500,000.
+- **Power** was computed again with other code: an exact sign-flip test and 8,000 simulated runs per value. No value of the
+  table differs by more than 4 points, and none of the conclusions changes.

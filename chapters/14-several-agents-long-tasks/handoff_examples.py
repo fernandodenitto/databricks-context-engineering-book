@@ -19,14 +19,15 @@ from ctxlab.agent import Agent, ScriptedModel  # noqa: E402
 from ctxlab.long_task import Plan  # noqa: E402
 
 JOB = restock_jobs.make_job(1)
+TOOLS = [restock_jobs.reader(JOB["texts"])]         # here each supplier is a record of its own
 GOAL = "Restock 104 Torrent 65L Backpacks, needed by 2026-07-21."
 FACTS = {"quantity": ["104"], "deadline": ["2026-07-21"],
          "chosen supplier": ["s21"], "why not S57": ["s57", "late"]}
 
 
 def scripted(*replies):
-    """An agent with the tool of the experiment, whose model plays back `replies`."""
-    return Agent(ScriptedModel(*replies), "You buy stock.", JOB["tools"])
+    """An agent with real records, whose model plays back `replies`."""
+    return Agent(ScriptedModel(*replies), "You buy stock.", TOOLS)
 
 
 def read(*names):
@@ -76,8 +77,8 @@ def flood(teams=5):
     print("sub-agents   full results   reports")
     for number in range(1, teams + 1):
         job = restock_jobs.make_job(number)
-        truth, texts = job["orders"]["dependent"]["truth"], job["texts"]
-        everything = "\n\n".join(t for n, t in texts.items() if not n.endswith(" B"))
+        truth, records = job["orders"]["dependent"]["truth"], job["records"]
+        everything = "\n\n".join(t for n, t in records.items() if n.endswith(" A"))
         full += len(everything) // 4
         short += len(shelf.report(
             everything, "One supplier passes at the lowest price.",
