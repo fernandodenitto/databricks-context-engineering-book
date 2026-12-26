@@ -1,0 +1,35 @@
+{
+ "in_trace": [
+  [
+   "D09-01",
+   "D01-01",
+   "D05-04"
+  ]
+ ],
+ "WHAT_WAS_SHOWN": [
+  [
+   "D09",
+   "2025-01-06",
+   "2026-01-05",
+   "14",
+   "2"
+  ]
+ ],
+ "NEVER_FOUND": [
+  [
+   "D06",
+   "Tent Care Guide",
+   "guide"
+  ],
+  [
+   "D07",
+   "Kayak Safety Guide",
+   "guide"
+  ],
+  [
+   "D08",
+   "Boot Fitting Guide",
+   "guide"
+  ]
+ ]
+}

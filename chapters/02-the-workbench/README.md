@@ -22,8 +22,9 @@ The agent is in `shared/ctxlab/agent.py`, its tools in `tools.py`, the search in
 | The notebook with `call_models = no` | 0 | 0 |
 | The notebook with `call_models = yes` | about 25, plus a few embeddings of one line | 25,000 to 40,000 |
 
-These are estimates from characters divided by four, with a margin for what the model writes. The notebook had not
-yet run on a workspace when they were written. It prints the real counts.
+These are estimates from characters divided by four, with a margin for what the model writes. The notebook ran on
+26 December 2026 on Databricks Free Edition. The output of the half with a model is in `results/model-half.txt`, and three
+small checks of the agent and the model are in `results/small-checks.json`.
 
 ## Optional
 

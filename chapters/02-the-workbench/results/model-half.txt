@@ -1,0 +1,124 @@
+=== cell 16: model = Model(config.MODEL)
+{
+  "text": "",
+  "tool_calls": [
+    {
+      "id": "call_2f41d6f8-c9f9-4e84-8502-ff6ba3a6e4a2",
+      "type": "function",
+      "function": {
+        "name": "order_status",
+        "arguments": "{\n  \"order_id\": \"O002096\"\n}"
+      }
+    }
+  ],
+  "finish_reason": "tool_calls",
+  "prompt_tokens": 176,
+  "completion_tokens": 50,
+  "seconds": 0.31,
+  "attempts": 1,
+  "cached_tokens": 64
+}
+
+=== cell 17: %md
+
+=== cell 18: by_meaning = search.python_search(spark, Model(config.EMBEDDING_SERVICE), knowledge)
+return window for an unused item
+   words [('D01-01', 4), ('D09-01', 4), ('D04-05', 3)]
+   meaning [('D09-01', 0.778), ('D01-01', 0.777), ('D01-04', 0.638)]
+I changed my mind about the boots. What now?
+   words [('D01-06', 1), ('D02-00', 1), ('D03-00', 1)]
+   meaning [('D08-00', 0.658), ('D08-03', 0.64), ('D08-04', 0.638)]
+
+=== cell 19: %md
+
+=== cell 20: agent = tools.baseline_agent(spark, places, model, by_meaning)
+1. model  688 in, 100 out, 0.5 s
+   tool   order_status {
+  "order_id": "O002232"
+}
+2. model  815 in, 69 out, 0.4 s
+   tool   search_documents {
+  "query": "warranty length tents"
+}
+3. model  1083 in, 46 out, 0.4 s
+answered: 2586 in, 215 out 
+
+Order O002232 contains three Ridgeline 2‑person tents and three Ridgeline 4‑person tents. All tents are covered by a **2‑year warranty**.
+=== cell 21: %md
+
+=== cell 22: FIRST_QUESTIONS = [
+====================================================================================================
+How many days do I have to return an unused item?
+expected: 30 days (search_documents)
+1. model  685 in, 42 out, 0.3 s
+   tool   search_documents {
+  "query": "return unused item days"
+}
+2. model  927 in, 193 out, 0.9 s
+answered: 1612 in, 235 out
+You have up to **30 days from the day the carrier marks your order as delivered** to return most unused items, as long as they still have their tags and original packaging.
+====================================================================================================
+What is the status of order O002096, and was any money refunded?
+expected: settled, 155.50 dollars refunded (order_status)
+1. model  689 in, 52 out, 0.4 s
+   tool   order_status {
+  "order_id": "O002096"
+}
+2. model  818 in, 93 out, 0.6 s
+answered: 1507 in, 145 out
+Order O002096 is currently **settled**. Yes—$155.50 of the purchase has been refunded.
+====================================================================================================
+How many orders has customer C00012 placed?
+expected: 12 (customer_history or run_sql)
+1. model  683 in, 51 out, 0.3 s
+   tool   customer_history {
+  "customer_id": "C00012"
+}
+2. model  1844 in, 16 out, 0.3 s
+answered: 2527 in, 67 out
+Customer C00012 has placed **12 orders**.
+====================================================================================================
+What was our net revenue in June 2026?
+expected: 557,832.75 dollars (run_sql)
+1. model  684 in, 208 out, 1.1 s
+   tool   run_sql {
+  "query": "SELECT SUM(total_amount) AS sales_total FROM sales_export WHERE order_date >= '2026-06-01' AND order_date = '2026-06-01' AND o.ord_ts < '2026-07-01'"
+}
+3. model  868 in, 126 out, 0.8 s
+answered: 2317 in, 509 out
+I’m unable to calculate net revenue for June 2026 because the sales export table has no total‑amount data for that month (the sum returned NULL), while the refunds total is $4,391,255. Without the sales figure, the net revenue can’t be determined.
+====================================================================================================
+The customer of order O002232 has used one tent on a trip. Can they still return it?
+expected: inside the 30 days, for store credit only (search_documents)
+1. model  694 in, 101 out, 0.5 s
+   tool   search_documents {
+  "query": "return used tent"
+}
+2. model  931 in, 175 out, 1.0 s
+answered: 1625 in, 276 out
+According to the current Returns and Refunds Policy, tents that have been used outdoors cannot be returned. So the customer cannot return the tent from order O002232.
+====================================================================================================
+Do we offer gift wrapping?
+expected: the documents do not say (search_documents)
+1. model  679 in, 45 out, 0.4 s
+   tool   search_documents {
+  "query": "gift wrapping"
+}
+2. model  1003 in, 67 out, 0.5 s
+answered: 1682 in, 112 out
+I’m sorry, but I couldn’t find any information about a gift‑wrapping service in the shop’s policies.
+
+all six: 11270 in, 1344 out
+=== cell 23: %md
+
+=== cell 24: first = runs[1]
+1. model  679 in, 153 out, 0.7 s
+answered: 679 in, 153 out
+1. model  857 in, 47 out, 0.3 s
+   tool   customer_history {
+  "customer_id": "C00277"
+}
+2. model  1590 in, 20 out, 0.4 s
+answered: 2447 in, 67 out
+=== cell 25: dbutils.notebook.exit(json.dumps({"stopped": [r.stopped for r in runs]}))
+{"stopped": ["answered", "answered", "answered", "answered", "answered", "answered"]}

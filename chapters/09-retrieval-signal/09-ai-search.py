@@ -9,7 +9,7 @@
 # MAGIC 2. Run this notebook with `action` = `create`. It makes a table with two date columns and an index on it.
 # MAGIC 3. Run it with `action` = `delete` when you are done. The endpoint is deleted by `setup/01-search-index`.
 # MAGIC
-# MAGIC No chat model is called. The index embeds 54 chunks and at most 222 queries, about 8,000 tokens.
+# MAGIC No chat model is called unless you set `ask_agent`. The index embeds 54 chunks and at most 222 queries, about 8,000 tokens.
 
 # COMMAND ----------
 
@@ -30,6 +30,7 @@ from databricks.sdk.errors import DatabricksError, NotFound
 
 dbutils.widgets.dropdown("action", "create", ["create", "delete"])
 ACTION = dbutils.widgets.get("action")
+dbutils.widgets.dropdown("ask_agent", "no", ["no", "yes"])
 w, knowledge = WorkspaceClient(), config.Places(spark).name("knowledge")
 ENDPOINT, TABLE = "context_engineering", f"{knowledge}.chunks_dated"
 INDEX, TODAY = f"{TABLE}_index", 20260630
@@ -129,6 +130,30 @@ if ACTION == "create":
         print(reply.get("debug_info"), [row[0] for row in reply["result"]["data_array"]])
     except DatabricksError as error:
         print("No reranker here:", error)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## What the filter means for an answer
+# MAGIC
+# MAGIC The agent of Chapter 2 answers the same question ten times with each search. Set `ask_agent` to `yes`: 20 runs,
+# MAGIC about 35,000 tokens.
+
+# COMMAND ----------
+
+def for_agent(filters):
+    """The search of this notebook with three results, in the form the agent expects."""
+    return search_index("ANN", filters, k=3)
+
+
+answers = {}
+if ACTION == "create" and dbutils.widgets.get("ask_agent") == "yes":
+    from ctxlab import tools
+    for name, filters in (("all", None), ("in force", IN_FORCE)):
+        agent = tools.baseline_agent(spark, config.Places(spark), search=for_agent(filters))
+        answers[name] = [agent.run("How many days do I have to return an unused item?").answer for _ in range(10)]
+        print(name, sum("30" in a for a in answers[name]), "of 10 say 30 days,",
+              sum("14" in a for a in answers[name]), "say 14")
 
 # COMMAND ----------
 

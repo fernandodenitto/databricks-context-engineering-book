@@ -1,0 +1,165 @@
+{
+ "question": "How many days do I have to return an unused item?",
+ "all versions": {
+  "answers": [
+   "You have 14 days from delivery to return an unused item.",
+   "You have 14 days from the date of delivery to return an unused item.",
+   "You have 14 days from the delivery date to return an unused item. The item must still have its tags attached and be in its original packaging.",
+   "You have 14 days from delivery to return an unused item.",
+   "You have up to 30 days from the day the carrier marks your order as delivered to return an unused item.",
+   "You have 14 days from the delivery date to return an unused item. The product must still have its tags attached and be in its original packaging.",
+   "You have 14 days from the delivery date to return an unused item, provided it still has its tags attached.",
+   "You have 14 days from the delivery date to return an unused item. The product must still have its tags attached and be in its original condition.",
+   "You have 14 days from the day the carrier marks your order as delivered to return an unused item. The item must still have its tags attached and be in its original packaging.",
+   "You have 30 days from the day the carrier marks your order as delivered to return an unused item (it must still have its tags and original packaging)."
+  ],
+  "found": [
+   [
+    "D09-01",
+    "D01-01",
+    "D05-04"
+   ],
+   [
+    "D09-01",
+    "D01-01",
+    "D09-02"
+   ],
+   [
+    "D09-01",
+    "D01-01",
+    "D05-04"
+   ],
+   [
+    "D09-01",
+    "D01-01",
+    "D09-02"
+   ],
+   [
+    "D09-01",
+    "D01-01",
+    "D05-04"
+   ],
+   [
+    "D09-01",
+    "D01-01",
+    "D05-04"
+   ],
+   [
+    "D09-01",
+    "D01-01",
+    "D09-02"
+   ],
+   [
+    "D09-01",
+    "D01-01",
+    "D09-02"
+   ],
+   [
+    "D09-01",
+    "D01-01",
+    "D05-04"
+   ],
+   [
+    "D09-01",
+    "D01-01",
+    "D05-04"
+   ],
+   [
+    "D09-01",
+    "D01-01",
+    "D05-04"
+   ]
+  ],
+  "search_seconds": [
+   1.4,
+   0.33,
+   0.24,
+   0.31,
+   0.29,
+   1.24,
+   0.24,
+   0.32,
+   0.29,
+   0.39,
+   0.54
+  ]
+ },
+ "in force": {
+  "answers": [
+   "You have 30 days from the delivery date to return an unused item. The count starts when the carrier marks the order as delivered.",
+   "You have 30 days from the delivery date to return an unused item.",
+   "You have 30 days from delivery to return an unused item. The clock starts when the carrier marks the order as delivered.",
+   "You have 30 days from the delivery date to return an unused item. The clock starts when the carrier marks the order as delivered.",
+   "You have 30 days from the delivery date to return an unused item. The return window starts when the carrier marks the order as delivered.",
+   "You have 30 days from the delivery date to return an unused item. The clock starts when the carrier marks the order as delivered.",
+   "You have 30 days from delivery to return an unused item. The clock starts when the carrier marks the order as delivered.",
+   "You have 30 days from the delivery date to return an unused item. The clock starts when the carrier marks your order as delivered.",
+   "You have 30 days from the day the carrier marks your order as delivered to return an unused item.",
+   "You have 30 days from delivery to return an unused item. The clock starts when the carrier marks the order as delivered."
+  ],
+  "found": [
+   [
+    "D01-01",
+    "D05-04",
+    "D01-05"
+   ],
+   [
+    "D01-01",
+    "D05-04",
+    "D01-05"
+   ],
+   [
+    "D01-01",
+    "D05-04",
+    "D01-05"
+   ],
+   [
+    "D01-01",
+    "D05-04",
+    "D01-05"
+   ],
+   [
+    "D01-01",
+    "D05-04",
+    "D01-05"
+   ],
+   [
+    "D01-01",
+    "D01-05",
+    "D05-04"
+   ],
+   [
+    "D01-01",
+    "D05-04",
+    "D01-05"
+   ],
+   [
+    "D01-01",
+    "D05-04",
+    "D01-05"
+   ],
+   [
+    "D01-01",
+    "D05-04",
+    "D01-05"
+   ],
+   [
+    "D01-01",
+    "D05-04",
+    "D01-05"
+   ]
+  ],
+  "search_seconds": [
+   0.61,
+   0.29,
+   0.69,
+   0.28,
+   0.31,
+   0.28,
+   0.28,
+   0.26,
+   0.38,
+   0.3
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "found": [
+  [
+   "D09-01",
+   0.691,
+   161
+  ],
+  [
+   "D01-01",
+   0.689,
+   307
+  ],
+  [
+   "D01-04",
+   0.576,
+   307
+  ]
+ ],
+ "report": "1. model  685 in, 56 out, 0.5 s\n   tool   search_documents {\n  \"query\": \"return unused item days\"\n}\n2. model  927 in, 129 out, 0.8 s\nanswered: 1612 in, 185 out",
+ "answer": "You have 14 days from the delivery date to return an unused item, as long as it still has its tags attached.",
+ "seconds": 2.6,
+ "tool_calls_for_two_orders": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "broken_json": [
+  "tool_calls",
+  "",
+  [
+   {
+    "id": "call_c49bf387-ae58-4f61-b1a0-b6d6096fcfb5",
+    "type": "function",
+    "function": {
+     "name": "order_status",
+     "arguments": "{\"order_id\":\"O002232\"}"
+    }
+   }
+  ]
+ ],
+ "max_tokens_200": [
+  [
+   "cut_off",
+   747
+  ],
+  [
+   "cut_off",
+   635
+  ],
+  [
+   "cut_off",
+   659
+  ],
+  [
+   "cut_off",
+   0
+  ],
+  [
+   "cut_off",
+   560
+  ]
+ ]
+}
