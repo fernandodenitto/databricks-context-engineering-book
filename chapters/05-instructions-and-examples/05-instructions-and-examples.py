@@ -109,7 +109,10 @@ print(new, "new calls,", f"{text_experiment.tokens_spent(spark, TABLE, 'ch05-'):
 
 # COMMAND ----------
 
-rows = [r.asDict() for r in spark.sql(f"SELECT * FROM {TABLE} WHERE experiment = '{EXPERIMENT}'").collect()]
+# Only answers to the prompts above. If a prompt was repaired after a pilot, the old answers are still in the table.
+current = {(t["task_id"], arm, text_experiment.hash_of(m)) for t in tasks for arm, m in t["prompts"].items()}
+rows = [r for r in text_experiment.read(spark, TABLE, EXPERIMENT, max_tokens=2000)
+        if (r["task_id"], r["arm"], r["prompt_hash"]) in current]
 arms_table = text_experiment.per_arm(rows, "kind", "arm")
 if rows:
     display(pd.DataFrame(arms_table))

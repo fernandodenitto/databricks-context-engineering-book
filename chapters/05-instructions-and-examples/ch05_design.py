@@ -18,7 +18,8 @@ import triage_tickets  # noqa: E402
 from ctxlab import text_experiment  # noqa: E402
 
 TOKEN_BUDGET = 1_100_000            # pilot, full run and the stage `parts`. The notebook stops before it
-OPTIMIZER_BUDGET = 300_000          # GEPA: our calls are counted, the calls of its reflection model are not
+OPTIMIZER_BUDGET = 300_000          # GEPA starts no new round after it. Labels and rewrites both count
+OPTIMIZER_LIMIT = 390_000           # no call can pass it. A run that gets here is thrown away
 CHARS_PER_TOKEN = 4.4               # measured on these prompts with the public tokenizer o200k_base
 WRAPPING = 80                       # what the server adds to a request, assumed from the pilot of Chapter 6
 OUTPUT_TOKENS = 200                 # assumed: one label and the reasoning before it. The pilot measures it

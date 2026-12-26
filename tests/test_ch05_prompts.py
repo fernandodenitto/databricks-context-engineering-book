@@ -120,7 +120,8 @@ def test_the_plan_fits_the_budget():
     full, pilot = ch05_design.tokens_per_arm("full"), ch05_design.tokens_per_arm("pilot")
     pilot.pop("optimized")
     assert 180 * sum(full.values()) + 42 * sum(pilot.values()) <= ch05_design.TOKEN_BUDGET
-    assert ch05_design.TOKEN_BUDGET + ch05_design.OPTIMIZER_BUDGET <= 1_500_000
+    assert ch05_design.OPTIMIZER_BUDGET < ch05_design.OPTIMIZER_LIMIT
+    assert ch05_design.TOKEN_BUDGET + ch05_design.OPTIMIZER_LIMIT <= 1_500_000
 
 
 # ------------------------------------------------------------------------------- reading labels
@@ -138,6 +139,15 @@ def test_a_reply_becomes_a_numbered_answer():
     assert text_experiment.read_answers(reply["text"]) == {1: "sizing"}
 
 
+@pytest.mark.parametrize("text", ["1. shipping_delay\n2. sizing", "1 = sizing or wrong_item", "1: refund", ""])
+def test_a_numbered_list_without_one_clear_label_is_missing(text):
+    model = types.SimpleNamespace(ask=lambda m, **o: {"text": text, "completion_tokens": 5})
+    reply = labels.LabelModel(model, triage_prompts.LABELS).ask([])
+    task = {"questions": [{"question_id": "x", "truth": "shipping_delay"}]}
+    row, = text_experiment.score(task, reply, 2000)
+    assert (row["status"], row["is_correct"]) == ("missing", False) and text.split("\n")[0] in reply["text"]
+
+
 # ------------------------------------------------------------------ a model that follows its prompt
 class FakeModel:
     """Finds the topics with patterns. It knows the rule only if the prompt states it, or if the examples
@@ -152,6 +162,9 @@ class FakeModel:
         if FakeModel.limit is not None and FakeModel.calls >= FakeModel.limit:
             raise ModelUnavailable("the free daily limit is used up")
         FakeModel.calls += 1
+        if len(messages) == 1:                                            # the call that rewrites a prompt
+            return {"text": f"```\n{triage_prompts.system_prompts()['one_rule']}\n```", "prompt_tokens": 1000,
+                    "completion_tokens": 500}
         system, body = messages[0]["content"], messages[1]["content"].removeprefix("Ticket: ")
         found = [f.copy().pop() for f in topics_in(body)]
         label, rule = found[0], re.search(r"in this list: (.+)\.", system)
@@ -188,6 +201,14 @@ def test_the_pilot_stops_at_the_daily_limit_and_resumes(fake, monkeypatch):
     assert {right["clear", a] for a in ("hand", "one_rule", "twelve")} == {100.0}
     assert out["advice"].startswith("There is room")
     assert run(fake, monkeypatch, max_calls="0")["new_calls"] == 0
+
+
+def test_answers_to_an_older_prompt_do_not_count(fake, monkeypatch):
+    run(fake, monkeypatch)
+    monkeypatch.setattr(triage_prompts, "HAND", triage_prompts.HAND.replace("torn or stained", "torn, bent or stained"))
+    out = run(fake, monkeypatch)
+    assert out["new_calls"] == 210 and out["answers"] == 210              # 420 are in the table
+    assert {line["answers"] for line in out["arms"]} == {30, 12}
 
 
 def test_the_full_run_waits_for_the_optimizer(fake, monkeypatch):
@@ -244,7 +265,7 @@ def test_the_rule_after_the_pilot():
 
 # ---------------------------------------------------------------------------------- the optimizer
 def test_the_meter_remembers_the_daily_limit(fake):
-    meter = triage_optimizer.Meter(FakeModel("m"), token_budget=10_000)
+    meter = triage_optimizer.Meter(FakeModel("m"), token_budget=10_000, token_limit=20_000)
     ticket = triage_tickets.tickets("train")[0]
     assert meter.label(triage_prompts.HAND, ticket["body"]) in triage_prompts.LABELS and not meter.stop()
     FakeModel.limit = 1
@@ -252,6 +273,24 @@ def test_the_meter_remembers_the_daily_limit(fake):
         with pytest.raises(ModelUnavailable):
             meter.label(triage_prompts.HAND, ticket["body"])
     assert meter.stop() and "daily limit" in meter.problem
+
+
+def test_the_meter_counts_rewrites_and_never_passes_its_limit(fake):
+    meter = triage_optimizer.Meter(FakeModel("m"), token_budget=5_000, token_limit=12_000)
+    assert "in this list" in meter.rewrite("Improve this.") and meter.tokens == 1_500 and meter.rewrites == 1
+    with pytest.raises(ModelUnavailable):
+        while True:
+            meter.rewrite("Improve this.")
+    assert 5_000 < meter.tokens <= 12_000 and "12,000" in meter.problem
+
+
+def test_any_error_makes_the_result_invalid():
+    def broken(messages, **options):
+        raise ValueError("m answered 403: no permission")
+    meter = triage_optimizer.Meter(types.SimpleNamespace(ask=broken), token_budget=5_000, token_limit=9_000)
+    with pytest.raises(ValueError):
+        meter.rewrite("Improve this.")
+    assert meter.stop() and "403" in meter.problem
 
 
 def test_verdict():
@@ -297,7 +336,10 @@ class FakeMlflow(types.ModuleType):
         before, original = score(), self.versions[0]
         after = 0.0
         if not any(stop(None) for stop in optimizer["gepa_kwargs"]["stop_callbacks"]):
-            rule = triage_prompts.system_prompts()["one_rule"]
+            try:
+                rule = optimizer["gepa_kwargs"]["reflection_strategy"]("Improve this.").strip("`\n")
+            except Exception:                                             # what GEPA does
+                rule = original.template
             self.versions[0] = types.SimpleNamespace(format=lambda: rule)
             after = score()
             self.versions[0] = original
@@ -305,13 +347,16 @@ class FakeMlflow(types.ModuleType):
                                      initial_eval_score=before, final_eval_score=after)
 
 
-@pytest.mark.parametrize("limit, saved", [(None, True), (30, False)])
+@pytest.mark.parametrize("limit, saved", [(None, True), (15, False), (21, False), (30, False)])
 def test_the_optimizer_notebook(fake, monkeypatch, limit, saved):
     fake.sql("CREATE SCHEMA IF NOT EXISTS lakeshore_context.lab")
     mlflow, FakeModel.limit = FakeMlflow(), limit
     for name, content in {"mlflow": mlflow, "mlflow.entities": {"Feedback": types.SimpleNamespace},
                           "mlflow.genai": {}, "mlflow.genai.optimize": {"GepaPromptOptimizer": lambda **k: k},
-                          "mlflow.genai.scorers": {"scorer": lambda f: f}}.items():
+                          "mlflow.genai.scorers": {"scorer": lambda f: f}, "gepa": {}, "gepa.proposer": {},
+                          "gepa.proposer.reflective_mutation": {},
+                          "gepa.proposer.reflective_mutation.reflection_lm": {"StatelessReflectionLM": lambda f: f},
+                          }.items():
         if isinstance(content, dict):
             module = types.ModuleType(name)
             module.__dict__.update(content)
@@ -320,7 +365,7 @@ def test_the_optimizer_notebook(fake, monkeypatch, limit, saved):
     out = json.loads(run_notebook(OPTIMIZE, fake, monkeypatch, FakeModel))
     assert out["saved"] is saved
     if saved:
-        assert out["after"] == 1.0 and out["before"] < 1 and out["calls"] == 42
+        assert out["after"] == 1.0 and out["before"] < 1 and out["calls"] == 42 and out["rewrites"] == 1
         assert fake.sql("SELECT COUNT(*) FROM lakeshore_context.lab.ch05_prompts").collect()[0][0] == 1
     else:
         assert "daily limit" in out["problem"]

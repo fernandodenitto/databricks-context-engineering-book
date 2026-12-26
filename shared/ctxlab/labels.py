@@ -15,7 +15,10 @@ def read_label(text, labels):
 
 
 class LabelModel:
-    """A model whose replies end in a line `1 = label`. The original reply stays above that line."""
+    """A model whose replies end in a line `1 = label`. The original reply stays above that line.
+
+    Without a clear label every line gets a mark in front. Otherwise the runner would read the numbered list
+    `1. sizing`, `2. wrong_item` as the answer `sizing`."""
 
     def __init__(self, model, labels):
         self.model, self.labels = model, labels
@@ -23,7 +26,9 @@ class LabelModel:
     def ask(self, messages, **options):
         reply = self.model.ask(messages, **options)
         label = read_label(reply["text"], self.labels)
-        return {**reply, "text": reply["text"] + (f"\n1 = {label}" if label else "")}
+        if label:
+            return {**reply, "text": f"{reply['text']}\n1 = {label}"}
+        return {**reply, "text": "\n".join(f"no label | {line}" for line in reply["text"].splitlines())}
 
 
 def as_task(row, prompts):

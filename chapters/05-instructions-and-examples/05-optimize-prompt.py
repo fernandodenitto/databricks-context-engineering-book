@@ -5,8 +5,8 @@
 # MAGIC The optimizer starts from the hand-written prompt and sees labelled development tickets. It never sees a
 # MAGIC ticket of the full run. The other notebook compares its prompt with ours.
 # MAGIC
-# MAGIC - Run it on environment version 5, on a day with an untouched quota: about 180 calls to label tickets, and
-# MAGIC   a few to the model that rewrites the prompt.
+# MAGIC - Run it on environment version 5, on a day with an untouched quota: 180 to 206 calls to label tickets, and
+# MAGIC   at most 27 that rewrite the prompt. It counts the tokens of both and stops before 390,000.
 # MAGIC - It cannot continue a stopped run. If the daily limit comes first, the result is thrown away.
 # MAGIC - The prompt goes to the MLflow Prompt Registry and to the table `lab.ch05_prompts`.
 
@@ -36,6 +36,7 @@ import triage_prompts
 import triage_tickets
 from ctxlab import config
 from ctxlab.models import Model
+from gepa.proposer.reflective_mutation.reflection_lm import StatelessReflectionLM
 from mlflow.entities import Feedback
 from mlflow.genai.optimize import GepaPromptOptimizer
 from mlflow.genai.scorers import scorer
@@ -47,7 +48,8 @@ ORDER = triage_tickets.ORDERS[ORDER_NAME]
 
 lab = config.Places(spark).name("lab")
 PROMPT = f"{lab}.ch05_triage_{ORDER_NAME}"
-REFLECTION_MODEL = "databricks:/databricks-" + config.MODEL.split(".")[-1]       # MLflow wants the endpoint name
+# MLflow asks for this name. The calls go through `meter.rewrite`, to the same model, so that they are counted.
+REFLECTION_MODEL = "databricks:/databricks-" + config.MODEL.split(".")[-1]
 mlflow.set_registry_uri("databricks-uc")
 
 # COMMAND ----------
@@ -79,7 +81,7 @@ print("versions", first.version, "and", second.version, "| candidate:",
 # COMMAND ----------
 
 train, check = (triage_optimizer.records(part, ORDER) for part in ("train", "check"))
-meter = triage_optimizer.Meter(Model(config.MODEL), ch05_design.OPTIMIZER_BUDGET)
+meter = triage_optimizer.Meter(Model(config.MODEL), ch05_design.OPTIMIZER_BUDGET, ch05_design.OPTIMIZER_LIMIT)
 
 
 def predict_fn(ticket):
@@ -102,14 +104,15 @@ def right_label(outputs, expectations):
 # COMMAND ----------
 
 optimizer = GepaPromptOptimizer(reflection_model=REFLECTION_MODEL, max_metric_calls=MAX_CALLS,
-                                gepa_kwargs={"valset": check, "stop_callbacks": [meter.stop]})
+                                gepa_kwargs={"valset": check, "stop_callbacks": [meter.stop],
+                                             "reflection_strategy": StatelessReflectionLM(meter.rewrite)})
 result = mlflow.genai.optimize_prompts(predict_fn=predict_fn, train_data=train, prompt_uris=[first.uri],
                                        optimizer=optimizer, scorers=[right_label])
 if meter.problem:
-    dbutils.notebook.exit(json.dumps({"saved": False, "problem": meter.problem}))
+    dbutils.notebook.exit(json.dumps({"saved": False, "problem": meter.problem, "tokens": meter.tokens}))
 
 best = result.optimized_prompts[0]
-print(f"{meter.calls} calls, {meter.tokens:,} tokens, without the reflection model")
+print(f"{meter.calls} tickets labelled, {meter.rewrites} rewrites, {meter.tokens:,} tokens in all")
 print("score on `check`:", result.initial_eval_score, "->", result.final_eval_score)
 print(best.template)
 
@@ -132,4 +135,5 @@ spark.createDataFrame([row], COLUMNS).write.mode("append").saveAsTable(TABLE)
 # COMMAND ----------
 
 dbutils.notebook.exit(json.dumps({"saved": True, "version": best.version, "before": result.initial_eval_score,
-                                  "after": result.final_eval_score, "calls": meter.calls, "tokens": meter.tokens}))
+                                  "after": result.final_eval_score, "calls": meter.calls, "rewrites": meter.rewrites,
+                                  "tokens": meter.tokens}))
