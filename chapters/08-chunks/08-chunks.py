@@ -141,12 +141,16 @@ print("overlap:", "no difference that matters" if within_margin else "no claim, 
 # MAGIC ## What the full set can detect
 # MAGIC
 # MAGIC The smallest true difference found with 80% power by a single test at 5%, from the spread seen here.
+# MAGIC Questions of one kind move together, and the design effect says how much that costs. The pilot has two
+# MAGIC questions per kind and the full run nine, so the pilot cannot measure it: until the full run it is the planned 1.5.
 
 # COMMAND ----------
 
+PLANNED_EFFECT = 1.5
 n = sum(q["split"] == "full" for q in queries)
-detectable = {f"{t['A']} / {t['B']}": round(2.8 * t["sd"] * (max(1, t["design_effect"]) / n) ** 0.5, 3)
-              for t in pairs[DECIDES]}
+effects = [max(1, t["design_effect"]) if SPLIT == "full" else PLANNED_EFFECT for t in pairs[DECIDES]]
+detectable = {f"{t['A']} / {t['B']}": round(2.8 * t["sd"] * (effect / n) ** 0.5, 3)
+              for t, effect in zip(pairs[DECIDES], effects)}
 print(n, "queries:", detectable)
 
 # COMMAND ----------

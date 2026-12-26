@@ -4,6 +4,7 @@ import json
 import math
 import re
 import sys
+import types
 import zlib
 from statistics import mean
 
@@ -18,7 +19,7 @@ import long_documents  # noqa: E402
 import retrieval  # noqa: E402
 import texts  # noqa: E402
 from ctxlab import chunk_experiment as ce  # noqa: E402
-from ctxlab.models import ModelUnavailable  # noqa: E402
+from ctxlab.models import Model, ModelUnavailable  # noqa: E402
 
 NOTEBOOK = ROOT / "chapters" / "08-chunks" / "08-chunks.py"
 DOCUMENTS = long_documents.long_document_rows()
@@ -217,7 +218,7 @@ class FakeModel:
     def embed(self, batch):
         assert len(batch) <= 8
         if FakeModel.limit is not None and FakeModel.calls >= FakeModel.limit:
-            raise ModelUnavailable("the free daily limit is used up")
+            raise ModelUnavailable("you have hit your free daily limit")
         FakeModel.calls += 1
         vectors = []
         for text in batch:
@@ -242,3 +243,35 @@ def test_the_notebook_stops_at_the_daily_limit_and_resumes(monkeypatch):
     calls = FakeModel.calls
     full = json.loads(run_notebook(NOTEBOOK, spark, monkeypatch, FakeModel, split="full", max_calls="0"))
     assert FakeModel.calls == calls and full["arms"][0]["queries"] == 292
+    for result, planned in ((out, True), (full, False)):              # the pilot cannot measure the design effect
+        pair = result["pairs"]["recall_800w"][0]
+        effect = 1.5 if planned else max(1, pair["design_effect"])
+        assert result["detectable"]["fixed / headings"] == round(2.8 * pair["sd"] * (effect / 292) ** 0.5, 3)
+    saved = {split: {r[0] for r in spark.sql(
+        f"SELECT question_id FROM lakeshore_context.lab.chunk_scores_{split}").collect()} for split in ("pilot", "full")}
+    assert len(saved["pilot"]) == 60 and len(saved["full"]) == 292 and not saved["pilot"] & saved["full"]
+
+
+def test_the_real_client_stops_at_the_daily_limit_and_only_new_texts_are_embedded():
+    """The answer of Free Edition: status 400 and a sentence. Vectors saved before it are kept and used again."""
+    sent, left = [], [3]
+
+    def post(url, headers, json, timeout):                                               # noqa: A002
+        if not left[0]:
+            return types.SimpleNamespace(status_code=400, headers={}, text="you have hit your free daily limit")
+        left[0] -= 1
+        sent.append(json["input"])
+        data = [{"index": i, "embedding": [len(t), 1.0]} for i, t in enumerate(json["input"])]
+        return types.SimpleNamespace(status_code=200, headers={}, json=lambda: {"data": data[::-1]})
+
+    client = types.SimpleNamespace(config=types.SimpleNamespace(host="", authenticate=dict))
+    model = Model("m", client=client, post=post, sleep=lambda _: None)
+    spark, table, texts_ = FakeSpark(), "lakeshore_context.main.v", ["x" * n for n in range(1, 41)]
+    assert ce.embed_missing(spark, table, model, texts_ + texts_) == 16                  # 24 of 40 are saved
+    left[0] = 99
+    assert ce.embed_missing(spark, table, model, texts_) == 0
+    assert [len(batch) for batch in sent] == [8] * 5 and sorted(sum(sent, []), key=len) == texts_
+    assert ce.embed_missing(spark, table, model, ["changed", *texts_[1:]]) == 0 and sent[-1] == ["changed"]
+    vectors = ce.load_vectors(spark, table, "m")
+    assert all(vectors[ce.hash_of(t)] == ce.unit([len(t), 1.0]) for t in texts_)
+    assert ce.missing_texts(spark, table, "another model", texts_) == texts_

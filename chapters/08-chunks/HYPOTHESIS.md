@@ -177,3 +177,16 @@ searches that guess independently it is 0.61 to 0.67, and two real searches shou
 | 0.60 | 1.5 | 0.12 | 0.14 | 28% |
 
 The row with 0.40 is the plan. From 0.50 on, the run cannot reliably see 0.10 in all three tests, and the text says so.
+
+## After an independent check, 26 December 2026, still before the first run
+
+One calculation changed. Documents, questions, arms, deciding measure, margin and tests stay as they are.
+
+- **The pilot gives the spread, not the design effect.** The notebook took both from the pilot. The pilot has about two
+  questions per kind and the full run nine. The more questions of a kind there are, the more it costs that they move
+  together, so the design effect of the pilot is too small for the full run, and with two per kind it is mostly noise.
+  Until the full run the notebook now uses the planned 1.5. The full run uses its own.
+- **What the checker saw.** To test this, a search by weighted word counts, without a model, ran over the questions. We
+  looked only at the spread: standard deviations of 0.37 to 0.52, design effects of 0.7 to 1.9 with the 292 questions.
+  `headings` against `fixed` had the largest, about 0.5 and 1.9. With such values one test sees 0.11 and not 0.10, so
+  hypothesis 1 may stay open. The number of questions stays, and the text will say what the run could see.
