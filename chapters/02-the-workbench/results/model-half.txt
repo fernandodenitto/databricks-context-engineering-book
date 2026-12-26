@@ -82,7 +82,11 @@ What was our net revenue in June 2026?
 expected: 557,832.75 dollars (run_sql)
 1. model  684 in, 208 out, 1.1 s
    tool   run_sql {
-  "query": "SELECT SUM(total_amount) AS sales_total FROM sales_export WHERE order_date >= '2026-06-01' AND order_date = '2026-06-01' AND o.ord_ts < '2026-07-01'"
+  "query": "SELECT SUM(total_amount) AS sales_total FROM sales_export WHERE order_date >= '2026-06-01' AND order_date <= '2026-06-30'"
+}
+2. model  765 in, 175 out, 0.9 s
+   tool   run_sql {
+  "query": "SELECT SUM(r.rf_amt) AS refunds_total FROM rfd r JOIN ord_hdr o ON r.ord_id = o.ord_id WHERE o.ord_ts >= '2026-06-01' AND o.ord_ts < '2026-07-01'"
 }
 3. model  868 in, 126 out, 0.8 s
 answered: 2317 in, 509 out
