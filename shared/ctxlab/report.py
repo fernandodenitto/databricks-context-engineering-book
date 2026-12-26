@@ -1,5 +1,6 @@
 """Turn saved answers into the two tables of a paired experiment."""
 
+import csv
 from statistics import mean, median
 
 from . import stats
@@ -71,6 +72,14 @@ def per_pair(rows, contrasts):
                 line[f"need_{points}"] = stats.pairs_needed(changed, points / 100)
             table.append(line)
     return table
+
+
+def read_csv(path):
+    """Answers exported to a CSV file, with the types the functions above expect."""
+    flags, whole = ("is_correct", "refused", "used_decoy"), ("repetition", "prompt_tokens", "completion_tokens")
+    with open(path, newline="", encoding="utf-8") as f:
+        return prepare([{**r, **{k: r[k] == "true" for k in flags}, **{k: int(r[k]) for k in whole},
+                         "seconds": float(r["seconds"])} for r in csv.DictReader(f)])
 
 
 def prepare(rows):

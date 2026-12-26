@@ -49,6 +49,8 @@ class Model:
                         "prompt_tokens": usage["prompt_tokens"],
                         "completion_tokens": usage["completion_tokens"],
                         "seconds": round(time.time() - start, 2), "attempts": attempt}
+            if "daily limit" in str(detail):               # Free Edition says this with status 400
+                raise ModelUnavailable(f"{self.name}: the free daily limit is used up. {detail}")
             if status != 429 and status < 500:             # our mistake: a retry cannot help
                 raise ValueError(f"{self.name} answered {status}: {detail}")
             if attempt < self.retries:

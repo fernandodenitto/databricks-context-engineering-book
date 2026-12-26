@@ -117,6 +117,13 @@ def test_gives_up_and_says_so():
         fake_model([reply(400, "bad")], []).ask([])
 
 
+def test_daily_limit_is_a_stop_not_an_error():
+    """The platform reports the daily quota as a 400, which would otherwise look like our mistake."""
+    text = "Sorry, you have hit your free daily limit. Please come back again tomorrow."
+    with pytest.raises(models.ModelUnavailable):
+        fake_model([reply(400, text)], []).ask([])
+
+
 # ------------------------------------------------------------------------------ experiment
 def test_plan_keeps_pairs_together():
     calls = experiment.plan(["q1", "q2"], ["m"], ["a", "b", "c"], 2)
