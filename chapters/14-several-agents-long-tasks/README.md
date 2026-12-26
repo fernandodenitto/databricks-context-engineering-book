@@ -1,6 +1,18 @@
 # Chapter 14: several agents, long tasks
 
-> **Not yet run.** The code passes its tests with a fake model. No result exists yet.
+> **Run on 26 December 2026** on Databricks Free Edition: the pilot (6 jobs) and the full run (30 jobs, five points each).
+> Tables, and every leg with its messages, are in `results/`.
+
+| Full run | Points right | Tokens per job |
+|---|---|---|
+| Dependent, `one_agent` | 99% | 6,600 |
+| Dependent, `task_only` | 69% | 5,592 |
+| Dependent, `summary` | 99% | 7,898 |
+| Dependent, `notes` | 83% | 8,241 |
+| Separable, `one_agent` | 100% | 7,021 |
+| Separable, `task_only` | 92% | 5,864 |
+
+The one planned test, `notes` against `task_only`, is not significant: 14 points, 95% interval -4 to 32, p 0.18.
 
 | File | Content |
 |---|---|
