@@ -1,6 +1,16 @@
 # Chapter 4: budget, order and degradation
 
-> **Not yet run.** The code passes its tests with a fake model. No result exists yet.
+> **Run on 26 December 2026** on Databricks Free Edition: two pilots and the full run. Answers and tables are in `results/`.
+
+| Arm, 144 questions each | Prompt tokens | Right |
+|---|---|---|
+| `short` | 2,564 | 81% |
+| `similar_mid` | 8,707 | 55% |
+| `unrelated_long` | 24,625 | 51% |
+| `similar_long` | 24,717 | 35% |
+| `similar_long_moved` | 24,717 | 35% |
+
+Length costs 31 points (95% interval 20 to 41), similar text another 15 (10 to 22). Edge or middle: no difference that matters.
 
 | File | Content |
 |---|---|
