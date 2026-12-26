@@ -334,6 +334,16 @@ def test_a_lost_join_is_seen_among_the_added_ones():
     assert curation.compare(SPACES["expressions"], stored) == ({"joins": (1, 0)}, 7)
 
 
+def test_metric_views_stored_as_tables_are_no_change_but_a_lost_one_is():
+    sent = SPACES[curation.VIEWS]
+    stored = json.loads(json.dumps(sent))
+    sources = stored["data_sources"]
+    sources["tables"] += sources.pop("metric_views")
+    assert curation.compare(sent, stored) == ({}, 0)
+    sources["tables"].pop()
+    assert curation.compare(sent, stored)[0]
+
+
 def test_an_interrupted_step_is_picked_up_and_not_asked_again(workspace):
     genie, spark = workspace.genie, GenieSpark()
     read, genie.genie_list_eval_results = genie.genie_list_eval_results, None

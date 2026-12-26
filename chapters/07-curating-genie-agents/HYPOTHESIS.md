@@ -113,3 +113,9 @@ All eight runs are done, whatever the first ones show. If the notebook stops whi
 picks up the same run. A run that the platform cancels or times out is not saved and is repeated whole. A step that
 the platform did not store completely stops the notebook. If the benchmark API is not available, we ask the
 questions through the conversation API, say so, and report no assessment.
+
+## Change of 26 December 2026, before the step `metric views` ran
+
+The step stopped at our check of the stored configuration, before a question was asked. The platform had stored all
+four metric views, but in the list of tables and not under `metric_views`. The check now compares the names over
+both lists. The configuration that we send, the questions and the comparisons are unchanged.

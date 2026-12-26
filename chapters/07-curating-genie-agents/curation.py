@@ -301,8 +301,13 @@ def count_parts(space):
 def compare(sent, stored):
     """What the platform changed: ({kind: (sent, stored)}, how many joins it added on its own).
 
-    The documentation says that Genie saves primary and foreign keys as joins. Those are no error."""
+    The documentation says that Genie saves primary and foreign keys as joins. Those are no error.
+    Neither is a metric view that comes back in the list of tables, as long as every name is there."""
     before, after = count_parts(sent), count_parts(stored)
+    names = [{t["identifier"] for kind in ("tables", "metric_views")
+              for t in s.get("data_sources", {}).get(kind, [])} for s in (sent, stored)]
+    if names[0] == names[1]:           # the platform lists metric views among the tables
+        after["tables"], after["views"] = before["tables"], before["views"]
     ids = [{j["id"] for j in s.get("instructions", {}).get("join_specs", [])} for s in (sent, stored)]
     added = len(ids[1] - ids[0])
     after["joins"] -= added
