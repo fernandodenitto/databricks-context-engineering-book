@@ -182,3 +182,10 @@ tests, margin and budget. This is a departure from the letter of the rule, decid
 
 **What it means for the hypotheses.** Hypothesis 2 expected `full` to be the best case. The pilot makes that doubtful, and also
 hypothesis 3, that `pinned` and `full` are about equal. We do not rewrite them.
+
+## Correction after the full run, 26 December 2026
+
+"None can be read two ways" was wrong. "They complained about our last chat message, so do not use that" can mean the message
+or the channel. One of the five wrong answers of `full` in the pilot had this form, and so have 13 of the 120 `active` requests
+of the full run. Without them `pinned` still gains 16.8 points over `summary` (interval 8.3 to 25.9). All answers were scored a
+second time from the saved replies, with the same verdicts.
