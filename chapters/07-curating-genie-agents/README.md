@@ -5,16 +5,19 @@
 
 | Step | Right by our scorer | Good by Genie's judge |
 |---|---|---|
-| `names` | 9 | 13 |
-| `data` | 9 | 14 |
-| `metadata` | 13 | 16 |
-| `expressions` | 30 | 39 |
+| `names` | 13 | 13 |
+| `data` | 14 | 14 |
+| `metadata` | 16 | 16 |
+| `expressions` | 39 | 39 |
 | `examples` | 39 | 39 |
 | `text` | 34 | 33 |
 | `text again`, the same agent a second time | 36 | 36 |
-| `metric views`, on top of `metadata` only | 33 | 34 |
+| `metric views`, on top of `metadata` only | 34 | 34 |
 
 After the correction for six tests, two differences are significant: `metadata` to `expressions`, and `names` to `text`.
+
+These are corrected verdicts. The first scoring counted every query that ended with a semicolon as wrong. See the last
+section of `HYPOTHESIS.md` and `results/first-scoring/`.
 
 | File | Content |
 |---|---|

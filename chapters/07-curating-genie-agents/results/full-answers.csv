@@ -1,0 +1,2814 @@
+step,question_id,template_id,status,assessment,reasons,is_right,used_decoy,sql,text
+data,customers_over_amount-1,customers_over_amount,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT cst.cst_id, SUM(ord_ln.prc * ord_ln.qty) AS total_revenue
+  FROM lakeshore_context.bare.cst
+  JOIN lakeshore_context.bare.ord_hdr ON cst.cst_id = ord_hdr.cst_id
+  JOIN lakeshore_context.bare.ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+  WHERE cst.stt = 'CO'
+    AND ord_ln.prc IS NOT NULL
+    AND ord_ln.qty IS NOT NULL
+  GROUP BY cst.cst_id
+  HAVING SUM(ord_ln.prc * ord_ln.qty) > 3000
+)",
+data,customers_over_amount-2,customers_over_amount,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INSTRUCTION_COMPLIANCE_OR_MISSING_BUSINESS_LOGIC",false,false,"SELECT COUNT(*) AS customer_count
+FROM (
+  SELECT `cst`.`cst_id`, SUM(`ord_ln`.`prc` * `ord_ln`.`qty`) AS total_revenue
+  FROM `lakeshore_context`.`bare`.`cst`
+  JOIN `lakeshore_context`.`bare`.`ord_hdr` ON `cst`.`cst_id` = `ord_hdr`.`cst_id`
+  JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+  WHERE `cst`.`stt` = 'OR'
+  GROUP BY `cst`.`cst_id`
+  HAVING total_revenue > 3000
+)",
+data,customers_with_tickets-1,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT `tkt`.`cst_id`) AS num_customers
+FROM `lakeshore_context`.`bare`.`tkt`
+JOIN `lakeshore_context`.`bare`.`cst` ON `tkt`.`cst_id` = `cst`.`cst_id`
+WHERE `cst`.`stt` = 'CO' AND `tkt`.`cst_id` IS NOT NULL",
+data,customers_with_tickets-2,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT c.`cst_id`) AS distinct_customers
+FROM `lakeshore_context`.`bare`.`cst` c
+JOIN `lakeshore_context`.`bare`.`tkt` t ON c.`cst_id` = t.`cst_id`
+WHERE c.`stt` = 'OR' AND c.`cst_id` IS NOT NULL AND c.`stt` IS NOT NULL",
+data,discounts_given-1,discounts_given,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT SUM(`ord_ln`.`dsc`) AS total_discount_dollars
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'S'
+  AND `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'
+  AND `ord_ln`.`dsc` IS NOT NULL;",
+data,discounts_given-2,discounts_given,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT SUM(ord_ln.dsc) AS total_discount_dollars
+FROM lakeshore_context.bare.ord_hdr
+JOIN lakeshore_context.bare.ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+WHERE ord_hdr.sts = 'S'
+  AND ord_hdr.ord_ts >= '2026-03-01' AND ord_hdr.ord_ts < '2026-04-01'
+  AND ord_ln.dsc IS NOT NULL
+  AND ord_hdr.ord_ts IS NOT NULL",
+data,low_reviews-1,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_reviews
+FROM `lakeshore_context`.`bare`.`rvw` r
+JOIN `lakeshore_context`.`bare`.`prd` p ON r.`prd_id` = p.`prd_id`
+WHERE p.`cat` = 'Camping' AND r.`rtg` <= 2;",
+data,low_reviews-2,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS review_count
+FROM `lakeshore_context`.`bare`.`rvw` r
+JOIN `lakeshore_context`.`bare`.`prd` p ON r.`prd_id` = p.`prd_id`
+WHERE p.`cat` = 'Apparel' AND r.`rtg` IN (1, 2)",
+data,net_revenue_month-1,net_revenue_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH sales AS (
+  SELECT SUM(ol.qty * ol.prc) AS total_sales
+  FROM `lakeshore_context`.`bare`.`ord_ln` ol
+  JOIN `lakeshore_context`.`bare`.`ord_hdr` oh ON ol.ord_id = oh.ord_id
+  WHERE oh.ord_ts >= '2026-06-01' AND oh.ord_ts < '2026-07-01'
+),
+refunds AS (
+  SELECT SUM(r.rf_amt) AS total_refunds
+  FROM `lakeshore_context`.`bare`.`rfd` r
+  WHERE r.rfd_ts >= '2026-06-01' AND r.rfd_ts < '2026-07-01'
+)
+SELECT COALESCE(s.total_sales,0) - COALESCE(r.total_refunds,0) AS net_revenue
+FROM sales s, refunds r;",
+data,net_revenue_month-2,net_revenue_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH sales AS (
+  SELECT SUM(ord_ln.qty * ord_ln.prc - ord_ln.dsc) AS total_sales
+  FROM `lakeshore_context`.`bare`.`ord_ln` ord_ln
+  JOIN `lakeshore_context`.`bare`.`ord_hdr` ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+  WHERE ord_hdr.ord_ts IS NOT NULL
+    AND ord_ln.qty IS NOT NULL
+    AND ord_ln.prc IS NOT NULL
+    AND ord_ln.dsc IS NOT NULL
+    AND ord_hdr.ord_ts >= TIMESTAMP('2026-03-01')
+    AND ord_hdr.ord_ts < TIMESTAMP('2026-04-01')
+),
+refunds AS (
+  SELECT SUM(rfd.rf_amt) AS total_refunds
+  FROM `lakeshore_context`.`bare`.`rfd` rfd
+  WHERE rfd.rfd_ts IS NOT NULL
+    AND rfd.rf_amt IS NOT NULL
+    AND rfd.rfd_ts >= TIMESTAMP('2026-03-01')
+    AND rfd.rfd_ts < TIMESTAMP('2026-04-01')
+)
+SELECT COALESCE(sales.total_sales, 0) - COALESCE(refunds.total_refunds, 0) AS net_revenue
+FROM sales, refunds;",
+data,orders_by_customer-1,orders_by_customer,DONE,GOOD,,true,false,"SELECT COUNT(*) AS order_count
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+WHERE `cst_id` = 'C00012'",
+data,orders_by_customer-2,orders_by_customer,DONE,GOOD,,true,false,"SELECT COUNT(*) AS total_orders
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+WHERE `cst_id` = 'C00057'",
+data,orders_many_categories-1,orders_many_categories,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"SELECT COUNT(*) AS num_orders
+FROM (
+  SELECT `ord_hdr`.`ord_id`
+  FROM `lakeshore_context`.`bare`.`ord_hdr`
+  JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+  JOIN `lakeshore_context`.`bare`.`prd` ON `ord_ln`.`prd_id` = `prd`.`prd_id`
+  WHERE `ord_hdr`.`sts` = 'S'
+    AND `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'
+    AND `prd`.`cat` IS NOT NULL
+  GROUP BY `ord_hdr`.`ord_id`
+  HAVING COUNT(DISTINCT `prd`.`cat`) >= 3
+) AS filtered_orders",
+data,orders_many_categories-2,orders_many_categories,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT COUNT(*) AS settled_order_count
+FROM (
+  SELECT oh.`ord_id`
+  FROM `lakeshore_context`.`bare`.`ord_hdr` oh
+  JOIN `lakeshore_context`.`bare`.`ord_ln` ol ON oh.`ord_id` = ol.`ord_id`
+  JOIN `lakeshore_context`.`bare`.`prd` p ON ol.`prd_id` = p.`prd_id`
+  WHERE oh.`sts` = 'S'
+    AND oh.`ord_ts` >= '2026-03-01' AND oh.`ord_ts` < '2026-04-01'
+    AND p.`cat` IS NOT NULL
+  GROUP BY oh.`ord_id`
+  HAVING COUNT(DISTINCT p.`cat`) >= 2
+)",
+data,orders_on_day-1,orders_on_day,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT COUNT(*) AS order_count
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+WHERE ord_hdr.ord_ts IS NOT NULL
+  AND DATE(ord_hdr.ord_ts) = DATE('2026-02-21')",
+data,orders_on_day-3,orders_on_day,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT COUNT(*) AS order_count
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+WHERE DATE(`ord_ts`) = '2026-04-18'",
+data,orders_with_status-1,orders_with_status,DONE,GOOD,,true,false,SELECT COUNT(*) AS cancelled_orders_count FROM `lakeshore_context`.`bare`.`ord_hdr` WHERE `sts` = 'C';,
+data,orders_with_status-2,orders_with_status,DONE,GOOD,,true,false,SELECT COUNT(*) AS hold_order_count FROM `lakeshore_context`.`bare`.`ord_hdr` WHERE `sts` = 'H' AND `sts` IS NOT NULL;,
+data,refunds_issued_in_month-1,refunds_issued_in_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT COUNT(*) AS refund_count
+FROM `lakeshore_context`.`bare`.`rfd`
+WHERE `rfd_ts` >= '2026-06-01' AND `rfd_ts` < '2026-07-01'
+AND `rfd_ts` IS NOT NULL;",
+data,refunds_issued_in_month-2,refunds_issued_in_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,SELECT COUNT(*) AS refund_count FROM `lakeshore_context`.`bare`.`rfd` WHERE `rfd_ts` >= '2026-03-01' AND `rfd_ts` < '2026-04-01' AND `rfd_ts` IS NOT NULL;,
+data,refunds_of_earlier_orders-1,refunds_of_earlier_orders,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_OTHER",false,false,"SELECT SUM(`rfd`.`rf_amt`) AS refunded_for_prior_month_orders
+FROM `lakeshore_context`.`bare`.`rfd` AS rfd
+JOIN `lakeshore_context`.`bare`.`ord_hdr` AS ord_hdr ON rfd.`ord_id` = ord_hdr.`ord_id`
+WHERE rfd.`rfd_ts` >= '2026-06-01' AND rfd.`rfd_ts` < '2026-07-01'
+  AND ord_hdr.`ord_ts` < '2026-06-01'
+  AND rfd.`rf_amt` IS NOT NULL AND ord_hdr.`ord_ts` IS NOT NULL AND rfd.`rfd_ts` IS NOT NULL;",
+data,refunds_of_earlier_orders-2,refunds_of_earlier_orders,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT SUM(`rfd`.`rf_amt`) AS total_refunded_dollars
+FROM `lakeshore_context`.`bare`.`rfd`
+JOIN `lakeshore_context`.`bare`.`ord_hdr` ON `rfd`.`ord_id` = `ord_hdr`.`ord_id`
+WHERE `rfd`.`rfd_ts` >= '2026-05-01' AND `rfd`.`rfd_ts` < '2026-06-01'
+  AND `ord_hdr`.`ord_ts` < '2026-05-01'
+  AND `rfd`.`rf_amt` IS NOT NULL;",
+data,repeat_buyer_share-1,repeat_buyer_share,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH settled_orders AS (SELECT `cst_id`, COUNT(*) AS order_count FROM `lakeshore_context`.`bare`.`ord_hdr` WHERE `sts` = 'S' AND `ord_ts` >= '2026-06-01' AND `ord_ts` < '2026-07-01' AND `cst_id` IS NOT NULL GROUP BY `cst_id`) SELECT ROUND(try_divide(100.0 * SUM(CASE WHEN order_count >= 2 THEN 1 ELSE 0 END),COUNT(*)), 1) AS pct_two_or_more_settled_orders FROM settled_orders",
+data,repeat_buyer_share-2,repeat_buyer_share,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"WITH march_orders AS (
+  SELECT ord_hdr.cst_id, COUNT(ord_hdr.ord_id) AS order_count
+  FROM lakeshore_context.bare.ord_hdr
+  WHERE ord_hdr.ord_ts >= '2026-03-01' AND ord_hdr.ord_ts < '2026-04-01'
+    AND ord_hdr.cst_id IS NOT NULL
+  GROUP BY ord_hdr.cst_id
+)
+SELECT ROUND(100.0 * try_divide(
+  COUNT(CASE WHEN order_count >= 2 THEN 1 END),
+  COUNT(*)
+), 1) AS pct_buyers_at_least_twice
+FROM march_orders;",
+data,revenue_channel_month-1,revenue_channel_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT SUM(`ord_ln`.`prc` * `ord_ln`.`qty`) AS revenue_dollars
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+WHERE `ord_hdr`.`chn` = 'P'
+  AND `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'
+  AND `ord_ln`.`prc` IS NOT NULL
+  AND `ord_ln`.`qty` IS NOT NULL;",
+data,revenue_channel_month-2,revenue_channel_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT SUM(`ord_ln`.`prc` * `ord_ln`.`qty`) AS revenue_dollars
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+WHERE `ord_hdr`.`chn` = 'W'
+  AND `ord_hdr`.`ord_ts` >= DATE('2026-03-01')
+  AND `ord_hdr`.`ord_ts` < DATE('2026-04-01')
+  AND `ord_ln`.`prc` IS NOT NULL
+  AND `ord_ln`.`qty` IS NOT NULL",
+data,revenue_new_customers-1,revenue_new_customers,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"WITH march_customers AS (SELECT `cst_id` FROM `lakeshore_context`.`bare`.`cst` WHERE DATE_TRUNC('MONTH', TO_DATE(CAST(`sgn_dt` AS STRING), 'yyyyMMdd')) = DATE_TRUNC('MONTH', DATE('2026-03-01'))), march_orders AS (SELECT `ord_id` FROM `lakeshore_context`.`bare`.`ord_hdr` WHERE DATE_TRUNC('MONTH', `ord_ts`) = DATE_TRUNC('MONTH', DATE('2026-03-01')) AND `cst_id` IN (SELECT `cst_id` FROM march_customers)), sales AS (SELECT SUM(`qty` * `prc` - COALESCE(`dsc`,0)) AS total_sales FROM `lakeshore_context`.`bare`.`ord_ln` WHERE `ord_id` IN (SELECT `ord_id` FROM march_orders)), refunds AS (SELECT SUM(`rf_amt`) AS total_refunds FROM `lakeshore_context`.`bare`.`rfd` WHERE `ord_id` IN (SELECT `ord_id` FROM march_orders) AND DATE_TRUNC('MONTH', `rfd_ts`) = DATE_TRUNC('MONTH', DATE('2026-03-01')) ) SELECT COALESCE(sales.total_sales,0) - COALESCE(refunds.total_refunds,0) AS net_revenue FROM sales, refunds",
+data,revenue_new_customers-2,revenue_new_customers,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"WITH may_customers AS (
+  SELECT cst_id
+  FROM lakeshore_context.bare.cst
+  WHERE DATE_TRUNC('MONTH', TO_DATE(CAST(cst.sgn_dt AS STRING), 'yyyyMMdd')) = DATE('2026-05-01')
+),
+may_orders AS (
+  SELECT ord_id
+  FROM lakeshore_context.bare.ord_hdr
+  WHERE cst_id IN (SELECT cst_id FROM may_customers)
+    AND DATE_TRUNC('MONTH', ord_hdr.ord_ts) = DATE('2026-05-01')
+),
+sales AS (
+  SELECT ord_ln.ord_id, SUM(ord_ln.qty * ord_ln.prc - COALESCE(ord_ln.dsc,0)) AS total_sales
+  FROM lakeshore_context.bare.ord_ln
+  WHERE ord_ln.ord_id IN (SELECT ord_id FROM may_orders)
+  GROUP BY ord_ln.ord_id
+),
+refunds AS (
+  SELECT rfd.ord_id, SUM(rfd.rf_amt) AS total_refunds
+  FROM lakeshore_context.bare.rfd
+  WHERE rfd.ord_id IN (SELECT ord_id FROM may_orders)
+    AND DATE_TRUNC('MONTH', rfd.rfd_ts) = DATE('2026-05-01')
+  GROUP BY rfd.ord_id
+)
+SELECT COALESCE(SUM(sales.total_sales),0) - COALESCE(SUM(refunds.total_refunds),0) AS net_revenue
+FROM sales
+LEFT JOIN refunds ON sales.ord_id = refunds.ord_id;",
+data,second_purchase-1,second_purchase,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH ranked_orders AS (
+  SELECT 
+    ord_hdr.cst_id,
+    ord_hdr.ord_ts,
+    ROW_NUMBER() OVER (PARTITION BY ord_hdr.cst_id ORDER BY ord_hdr.ord_ts) AS rn
+  FROM lakeshore_context.bare.ord_hdr
+  WHERE ord_hdr.sts = 'S' AND ord_hdr.ord_ts IS NOT NULL
+)
+SELECT COUNT(DISTINCT cst_id) AS num_customers
+FROM ranked_orders
+WHERE rn = 2
+  AND EXTRACT(YEAR FROM ord_ts) = 2026
+  AND EXTRACT(MONTH FROM ord_ts) = 3;",
+data,second_purchase-2,second_purchase,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH ranked_orders AS (
+  SELECT 
+    `cst_id`,
+    `ord_id`,
+    `ord_ts`,
+    ROW_NUMBER() OVER (PARTITION BY `cst_id` ORDER BY `ord_ts`) AS rn
+  FROM `lakeshore_context`.`bare`.`ord_hdr`
+  WHERE `sts` = 'C'
+)
+SELECT COUNT(DISTINCT `cst_id`) AS num_customers
+FROM ranked_orders
+WHERE rn = 2
+  AND `ord_ts` >= '2026-05-01' AND `ord_ts` < '2026-06-01'",
+data,signups_between-1,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT `cst_id`) AS customer_count
+FROM `lakeshore_context`.`bare`.`cst`
+WHERE `sgn_dt` BETWEEN 20260110 AND 20260209;",
+data,signups_between-2,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(*) AS sign_up_count
+FROM `lakeshore_context`.`bare`.`cst`
+WHERE `sgn_dt` BETWEEN 20260215 AND 20260315;",
+data,signups_with_orders-1,signups_with_orders,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT cst.cst_id
+  FROM lakeshore_context.bare.cst cst
+  JOIN lakeshore_context.bare.ord_hdr ord_hdr ON cst.cst_id = ord_hdr.cst_id
+  WHERE ord_hdr.sts = 'S'
+    AND cst.sgn_dt >= 20260301 AND cst.sgn_dt < 20260401
+    AND ord_hdr.ord_id IS NOT NULL
+    AND ord_hdr.cst_id IS NOT NULL
+  GROUP BY cst.cst_id
+  HAVING COUNT(ord_hdr.ord_id) >= 6
+) sub",
+data,signups_with_orders-2,signups_with_orders,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT c.`cst_id`
+  FROM `lakeshore_context`.`bare`.`cst` c
+  JOIN `lakeshore_context`.`bare`.`ord_hdr` o ON c.`cst_id` = o.`cst_id`
+  WHERE o.`sts` = 'S'
+    AND c.`sgn_dt` >= 20260501 AND c.`sgn_dt` < 20260601
+  GROUP BY c.`cst_id`
+  HAVING COUNT(o.`ord_id`) >= 4
+) sub",
+data,status_in_state-1,status_in_state,DONE,GOOD,,true,false,"SELECT COUNT(*) AS cancelled_orders_co
+FROM lakeshore_context.bare.cst c
+JOIN lakeshore_context.bare.ord_hdr o ON c.cst_id = o.cst_id
+WHERE c.stt = 'CO' AND o.sts = 'C'",
+data,status_in_state-2,status_in_state,DONE,GOOD,,true,false,"SELECT COUNT(ord_hdr.ord_id) AS num_orders_on_hold
+FROM lakeshore_context.bare.cst
+JOIN lakeshore_context.bare.ord_hdr ON cst.cst_id = ord_hdr.cst_id
+WHERE cst.stt = 'OR' AND ord_hdr.sts = 'H' AND ord_hdr.ord_id IS NOT NULL",
+data,top_cities_with_revenue-1,top_cities_with_revenue,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH city_revenue AS (
+  SELECT 
+    cst.cty AS city,
+    SUM(ord_ln.prc * ord_ln.qty) AS gross_revenue
+  FROM 
+    lakeshore_context.bare.ord_hdr ord_hdr
+    JOIN lakeshore_context.bare.ord_ln ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+    JOIN lakeshore_context.bare.cst cst ON ord_hdr.cst_id = cst.cst_id
+  WHERE 
+    ord_hdr.ord_ts >= '2026-06-01' AND ord_hdr.ord_ts < '2026-07-01'
+    AND cst.cty IS NOT NULL
+    AND ord_ln.prc IS NOT NULL
+    AND ord_ln.qty IS NOT NULL
+  GROUP BY cst.cty
+)
+SELECT city, gross_revenue
+FROM (
+  SELECT city, gross_revenue, RANK() OVER (ORDER BY gross_revenue DESC) AS rank
+  FROM city_revenue
+  WHERE gross_revenue IS NOT NULL
+)
+WHERE rank <= 3
+ORDER BY gross_revenue DESC",
+data,top_cities_with_revenue-2,top_cities_with_revenue,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH city_revenue AS (
+  SELECT 
+    cst.cty AS city,
+    SUM(ord_ln.prc * ord_ln.qty) AS gross_revenue
+  FROM lakeshore_context.bare.ord_hdr AS ord_hdr
+  JOIN lakeshore_context.bare.ord_ln AS ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+  JOIN lakeshore_context.bare.cst AS cst ON ord_hdr.cst_id = cst.cst_id
+  WHERE ord_hdr.ord_ts >= '2026-03-01' AND ord_hdr.ord_ts < '2026-04-01'
+    AND cst.cty IS NOT NULL
+    AND ord_ln.prc IS NOT NULL
+    AND ord_ln.qty IS NOT NULL
+  GROUP BY cst.cty
+)
+SELECT city, gross_revenue
+FROM (
+  SELECT city, gross_revenue, RANK() OVER (ORDER BY gross_revenue DESC) AS rnk
+  FROM city_revenue
+  WHERE gross_revenue IS NOT NULL AND city IS NOT NULL
+) ranked
+WHERE rnk <= 3
+ORDER BY rnk",
+data,top_product_with_units-1,top_product_with_units,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"WITH ranked_products AS (
+  SELECT 
+    `prd`.`prd_nm`, 
+    SUM(`ord_ln`.`qty`) AS units_sold,
+    RANK() OVER (ORDER BY SUM(`ord_ln`.`qty`) DESC) AS rank
+  FROM `lakeshore_context`.`bare`.`ord_ln`
+  JOIN `lakeshore_context`.`bare`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+  JOIN `lakeshore_context`.`bare`.`prd` ON `ord_ln`.`prd_id` = `prd`.`prd_id`
+  WHERE `ord_hdr`.`ord_ts` IS NOT NULL
+    AND DATE_TRUNC('MONTH', `ord_hdr`.`ord_ts`) = '2026-06-01'
+    AND `ord_ln`.`prd_id` IS NOT NULL
+    AND `ord_ln`.`qty` IS NOT NULL
+    AND `prd`.`prd_nm` IS NOT NULL
+  GROUP BY `prd`.`prd_id`, `prd`.`prd_nm`
+)
+SELECT `prd_nm`, units_sold
+FROM ranked_products
+WHERE rank = 1;",
+data,top_product_with_units-2,top_product_with_units,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"WITH product_sales AS (
+  SELECT 
+    `prd`.`prd_nm`, 
+    SUM(`ord_ln`.`qty`) AS units_sold
+  FROM `lakeshore_context`.`bare`.`ord_ln`
+  JOIN `lakeshore_context`.`bare`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+  JOIN `lakeshore_context`.`bare`.`prd` ON `ord_ln`.`prd_id` = `prd`.`prd_id`
+  WHERE `ord_hdr`.`ord_ts` >= '2026-03-01' AND `ord_hdr`.`ord_ts` < '2026-04-01'
+    AND `prd`.`prd_nm` IS NOT NULL
+    AND `ord_ln`.`qty` IS NOT NULL
+  GROUP BY `prd`.`prd_nm`
+)
+SELECT 
+  `prd_nm`, 
+  units_sold
+FROM (
+  SELECT 
+    `prd_nm`, 
+    units_sold, 
+    RANK() OVER (ORDER BY units_sold DESC) AS rank
+  FROM product_sales
+)
+WHERE rank = 1;",
+data,value_not_settled-1,value_not_settled,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT SUM((ord_ln.prc * ord_ln.qty) - ord_ln.dsc) AS total_value_after_discounts
+FROM lakeshore_context.bare.ord_hdr
+JOIN lakeshore_context.bare.ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+WHERE ord_hdr.sts = 'H'
+  AND ord_hdr.ord_ts >= '2026-06-01' AND ord_hdr.ord_ts < '2026-07-01'
+  AND ord_ln.prc IS NOT NULL AND ord_ln.qty IS NOT NULL AND ord_ln.dsc IS NOT NULL",
+data,value_not_settled-2,value_not_settled,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT SUM(ord_ln.qty * (ord_ln.prc - ord_ln.dsc)) AS total_cancelled_order_value
+FROM lakeshore_context.bare.ord_hdr
+JOIN lakeshore_context.bare.ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+WHERE ord_hdr.sts = 'C'
+  AND ord_hdr.ord_ts >= '2026-03-01' AND ord_hdr.ord_ts < '2026-04-01'
+  AND ord_ln.qty IS NOT NULL
+  AND ord_ln.prc IS NOT NULL
+  AND ord_ln.dsc IS NOT NULL;",
+examples,customers_over_amount-1,customers_over_amount,DONE,GOOD,,true,false,"WITH per_order AS (
+  SELECT `ord_id`, SUM(`qty` * `prc` * (1 - try_divide(`dsc`,100))) AS gross
+  FROM `lakeshore_context`.`documented`.`ord_ln`
+  GROUP BY `ord_id`
+)
+SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT c.`cst_id`, SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+  FROM `lakeshore_context`.`documented`.`cst` c
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` h ON c.`cst_id` = h.`cst_id`
+  JOIN per_order p ON h.`ord_id` = p.`ord_id`
+  LEFT JOIN `lakeshore_context`.`documented`.`rfd` r ON h.`ord_id` = r.`ord_id`
+  WHERE c.`stt` = 'CO' AND h.`sts` = 'S'
+  GROUP BY c.`cst_id`
+  HAVING net_revenue > 3000
+) t",
+examples,customers_over_amount-2,customers_over_amount,DONE,GOOD,,true,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT COUNT(*) AS customer_count
+FROM (
+  SELECT c.cst_id, SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+  FROM lakeshore_context.documented.ord_hdr h
+  JOIN per_order p ON p.ord_id = h.ord_id
+  JOIN lakeshore_context.documented.cst c ON c.cst_id = h.cst_id
+  LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+  WHERE h.sts = 'S' AND c.stt = 'OR'
+  GROUP BY c.cst_id
+  HAVING net_revenue > 3000
+) t",
+examples,customers_with_tickets-1,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT tkt.cst_id) AS num_customers
+FROM `lakeshore_context`.`documented`.`tkt` tkt
+JOIN `lakeshore_context`.`documented`.`cst` cst ON tkt.cst_id = cst.cst_id
+WHERE cst.stt = 'CO'",
+examples,customers_with_tickets-2,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT tkt.cst_id) AS distinct_customers
+FROM lakeshore_context.documented.tkt tkt
+JOIN lakeshore_context.documented.cst cst ON tkt.cst_id = cst.cst_id
+WHERE cst.stt = 'OR'
+  AND tkt.cst_id IS NOT NULL
+  AND cst.stt IS NOT NULL",
+examples,discounts_given-1,discounts_given,DONE,GOOD,,true,false,"SELECT ROUND(SUM(try_divide(`ord_ln`.`qty` * `ord_ln`.`prc` * `ord_ln`.`dsc`,100)), 2) AS discount_dollars
+FROM `lakeshore_context`.`documented`.`ord_ln`
+JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'S'
+  AND date_format(to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')), 'yyyy-MM') = '2026-06'
+  AND `ord_ln`.`dsc` IS NOT NULL
+  AND `ord_ln`.`prc` IS NOT NULL
+  AND `ord_ln`.`qty` IS NOT NULL",
+examples,discounts_given-2,discounts_given,DONE,GOOD,,true,false,"SELECT ROUND(SUM(try_divide(`ord_ln`.`qty` * `ord_ln`.`prc` * `ord_ln`.`dsc`,100)), 2) AS total_discount_dollars
+FROM `lakeshore_context`.`documented`.`ord_ln`
+JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'S'
+  AND date_format(to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')), 'yyyy-MM') = '2026-03'",
+examples,low_reviews-1,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_reviews
+FROM `lakeshore_context`.`documented`.`rvw` rvw
+JOIN `lakeshore_context`.`documented`.`prd` prd ON rvw.prd_id = prd.prd_id
+WHERE prd.cat = 'Camping' AND rvw.rtg <= 2",
+examples,low_reviews-2,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS review_count
+FROM `lakeshore_context`.`documented`.`rvw` rvw
+JOIN `lakeshore_context`.`documented`.`prd` prd ON rvw.prd_id = prd.prd_id
+WHERE prd.cat = 'Apparel'
+  AND rvw.rtg IN (1, 2)",
+examples,net_revenue_month-1,net_revenue_month,DONE,BAD,"RESULT_EXTRA_ROWS, LLM_JUDGE_MISSING_OR_INCORRECT_AGGREGATION",false,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT c.stt AS state,
+       SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+FROM lakeshore_context.documented.ord_hdr h
+JOIN per_order p ON p.ord_id = h.ord_id
+JOIN lakeshore_context.documented.cst c ON c.cst_id = h.cst_id
+LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver'))
+      BETWEEN :first_day AND :last_day
+GROUP BY c.stt
+ORDER BY net_revenue DESC",
+examples,net_revenue_month-2,net_revenue_month,DONE,BAD,"RESULT_EXTRA_ROWS, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT c.stt AS state,
+       SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+FROM lakeshore_context.documented.ord_hdr h
+JOIN per_order p ON p.ord_id = h.ord_id
+JOIN lakeshore_context.documented.cst c ON c.cst_id = h.cst_id
+LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver'))
+      BETWEEN :first_day AND :last_day
+GROUP BY c.stt
+ORDER BY net_revenue DESC",
+examples,orders_by_customer-1,orders_by_customer,DONE,GOOD,,true,false,"SELECT COUNT(*) AS order_count
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE `cst_id` = 'C00012'",
+examples,orders_by_customer-2,orders_by_customer,DONE,GOOD,,true,false,"SELECT COUNT(*) AS order_count
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE `cst_id` = 'C00057'",
+examples,orders_many_categories-1,orders_many_categories,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_orders
+FROM (
+  SELECT l.ord_id
+  FROM `lakeshore_context`.`documented`.`ord_ln` l
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` h ON h.ord_id = l.ord_id
+  JOIN `lakeshore_context`.`documented`.`prd` p ON p.prd_id = l.prd_id
+  WHERE h.sts = 'S'
+    AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'
+  GROUP BY l.ord_id
+  HAVING COUNT(DISTINCT p.cat) >= 3
+)",
+examples,orders_many_categories-2,orders_many_categories,DONE,GOOD,,true,false,"SELECT COUNT(*) AS settled_orders_multi_cat
+FROM (
+  SELECT h.ord_id
+  FROM `lakeshore_context`.`documented`.`ord_ln` l
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` h ON h.ord_id = l.ord_id
+  JOIN `lakeshore_context`.`documented`.`prd` p ON p.prd_id = l.prd_id
+  WHERE h.sts = 'S'
+    AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'
+  GROUP BY h.ord_id
+  HAVING COUNT(DISTINCT p.cat) >= 2
+)",
+examples,orders_on_day-1,orders_on_day,DONE,GOOD,,true,false,"SELECT COUNT(*) AS orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) = '2026-02-21'",
+examples,orders_on_day-3,orders_on_day,DONE,GOOD,,true,false,"SELECT COUNT(*) AS orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) = '2026-04-18'",
+examples,orders_with_status-1,orders_with_status,DONE,GOOD,,true,false,"SELECT COUNT(*) AS cancelled_orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE `sts` = 'C' AND `sts` IS NOT NULL",
+examples,orders_with_status-2,orders_with_status,DONE,GOOD,,true,false,"SELECT COUNT(*) AS on_hold_orders
+FROM lakeshore_context.documented.ord_hdr
+WHERE ord_hdr.sts = 'H'",
+examples,refunds_issued_in_month-1,refunds_issued_in_month,DONE,GOOD,,true,false,"SELECT COUNT(*) AS refunds_issued
+FROM `lakeshore_context`.`documented`.`rfd`
+WHERE date_format(to_date(from_utc_timestamp(`rfd_ts`, 'America/Denver')), 'yyyy-MM') = '2026-06'",
+examples,refunds_issued_in_month-2,refunds_issued_in_month,DONE,GOOD,,true,false,"SELECT COUNT(*) AS refund_count
+FROM `lakeshore_context`.`documented`.`rfd`
+WHERE to_date(from_utc_timestamp(`rfd_ts`, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'",
+examples,refunds_of_earlier_orders-1,refunds_of_earlier_orders,DONE,GOOD,,true,false,"SELECT try_divide(SUM(rfd.rf_amt),100) AS refunded_dollars
+FROM `lakeshore_context`.`documented`.`rfd` rfd
+JOIN `lakeshore_context`.`documented`.`ord_hdr` ord_hdr ON rfd.ord_id = ord_hdr.ord_id
+WHERE to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) >= '2026-06-01'
+  AND to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) < '2026-07-01'
+  AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) < '2026-06-01'",
+examples,refunds_of_earlier_orders-2,refunds_of_earlier_orders,DONE,GOOD,,true,false,"SELECT try_divide(SUM(rfd.rf_amt),100) AS refunded_dollars
+FROM `lakeshore_context`.`documented`.`rfd` rfd
+JOIN `lakeshore_context`.`documented`.`ord_hdr` ord_hdr ON rfd.ord_id = ord_hdr.ord_id
+WHERE to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) >= '2026-05-01'
+  AND to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) < '2026-06-01'
+  AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) < '2026-05-01'",
+examples,repeat_buyer_share-1,repeat_buyer_share,DONE,GOOD,,true,false,"WITH june_orders AS (
+  SELECT h.cst_id, COUNT(*) AS settled_orders
+  FROM `lakeshore_context`.`documented`.`ord_hdr` h
+  WHERE h.sts = 'S'
+    AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'
+  GROUP BY h.cst_id
+)
+SELECT ROUND(try_divide(100.0 * COUNT_IF(settled_orders >= 2),COUNT(*)), 1) AS percent_with_2_or_more
+FROM june_orders",
+examples,repeat_buyer_share-2,repeat_buyer_share,DONE,GOOD,,true,false,"WITH buyers AS (
+  SELECT h.cst_id, COUNT(*) AS order_count
+  FROM `lakeshore_context`.`documented`.`ord_hdr` h
+  WHERE h.sts = 'S'
+    AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-03'
+  GROUP BY h.cst_id
+)
+SELECT ROUND(try_divide(100.0 * COUNT_IF(order_count >= 2),COUNT(*)), 1) AS pct_twice_or_more
+FROM buyers",
+examples,revenue_channel_month-1,revenue_channel_month,DONE,GOOD,,true,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue_dollars
+FROM lakeshore_context.documented.ord_hdr h
+JOIN per_order p ON p.ord_id = h.ord_id
+LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND h.chn = 'P'
+  AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'",
+examples,revenue_channel_month-2,revenue_channel_month,DONE,GOOD,,true,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM `lakeshore_context`.`documented`.`ord_ln`
+  GROUP BY ord_id
+)
+SELECT SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue_dollars
+FROM `lakeshore_context`.`documented`.`ord_hdr` h
+JOIN per_order p ON p.ord_id = h.ord_id
+LEFT JOIN `lakeshore_context`.`documented`.`rfd` r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND h.chn = 'W'
+  AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'",
+examples,revenue_new_customers-1,revenue_new_customers,DONE,GOOD,,true,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM `lakeshore_context`.`documented`.`ord_ln`
+  GROUP BY ord_id
+)
+SELECT SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+FROM `lakeshore_context`.`documented`.`ord_hdr` h
+JOIN per_order p ON p.ord_id = h.ord_id
+JOIN `lakeshore_context`.`documented`.`cst` c ON c.cst_id = h.cst_id
+LEFT JOIN `lakeshore_context`.`documented`.`rfd` r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-03'
+  AND date_format(to_date(CAST(c.sgn_dt AS STRING), 'yyyyMMdd'), 'yyyy-MM') = '2026-03'",
+examples,revenue_new_customers-2,revenue_new_customers,DONE,GOOD,,true,false,"WITH may_signups AS (
+  SELECT cst_id
+  FROM lakeshore_context.documented.cst
+  WHERE date_trunc('MONTH', to_date(CAST(sgn_dt AS STRING), 'yyyyMMdd')) = DATE('2026-05-01')
+),
+per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT ROUND(SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)), 2) AS net_revenue_dollars
+FROM lakeshore_context.documented.ord_hdr h
+JOIN per_order p ON p.ord_id = h.ord_id
+JOIN may_signups c ON c.cst_id = h.cst_id
+LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND date_trunc('MONTH', to_date(from_utc_timestamp(h.ord_ts, 'America/Denver'))) = DATE('2026-05-01')",
+examples,second_purchase-1,second_purchase,DONE,GOOD,,true,false,"WITH ranked_orders AS (
+  SELECT 
+    ord_hdr.cst_id,
+    to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) AS ord_day,
+    ROW_NUMBER() OVER (PARTITION BY ord_hdr.cst_id ORDER BY ord_hdr.ord_ts) AS rn
+  FROM lakeshore_context.documented.ord_hdr
+  WHERE ord_hdr.sts = 'S'
+)
+SELECT COUNT(DISTINCT cst_id) AS customers_second_order_in_march_2026
+FROM ranked_orders
+WHERE rn = 2
+  AND date_format(ord_day, 'yyyy-MM') = '2026-03'",
+examples,second_purchase-2,second_purchase,DONE,GOOD,,true,false,"WITH ranked_orders AS (
+  SELECT 
+    ord_hdr.cst_id,
+    ROW_NUMBER() OVER (PARTITION BY ord_hdr.cst_id ORDER BY ord_hdr.ord_ts) AS order_rank,
+    to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) AS order_day
+  FROM lakeshore_context.documented.ord_hdr
+  WHERE ord_hdr.sts = 'S'
+)
+SELECT COUNT(DISTINCT cst_id) AS customers
+FROM ranked_orders
+WHERE order_rank = 2
+  AND order_day >= '2026-05-01' AND order_day <= '2026-05-31'",
+examples,signups_between-1,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(*) AS customers_signed_up
+FROM `lakeshore_context`.`documented`.`cst`
+WHERE to_date(CAST(`sgn_dt` AS STRING), 'yyyyMMdd') BETWEEN '2026-01-10' AND '2026-02-09'",
+examples,signups_between-2,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(*) AS signups
+FROM `lakeshore_context`.`documented`.`cst`
+WHERE to_date(CAST(`sgn_dt` AS STRING), 'yyyyMMdd') BETWEEN '2026-02-15' AND '2026-03-15'",
+examples,signups_with_orders-1,signups_with_orders,DONE,GOOD,,true,false,"WITH march_customers AS (
+  SELECT cst_id
+  FROM `lakeshore_context`.`documented`.`cst`
+  WHERE date_format(to_date(CAST(sgn_dt AS STRING), 'yyyyMMdd'), 'yyyy-MM') = '2026-03'
+)
+SELECT COUNT(*) AS customers_with_6_or_more_settled_orders
+FROM (
+  SELECT h.cst_id, COUNT(*) AS settled_orders
+  FROM march_customers mc
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` h ON mc.cst_id = h.cst_id
+  WHERE h.sts = 'S'
+  GROUP BY h.cst_id
+  HAVING COUNT(*) >= 6
+)",
+examples,signups_with_orders-2,signups_with_orders,DONE,GOOD,,true,false,"SELECT COUNT(*) AS customers_with_4_or_more_settled_orders
+FROM (
+  SELECT cst.cst_id
+  FROM lakeshore_context.documented.cst cst
+  JOIN lakeshore_context.documented.ord_hdr ord_hdr ON cst.cst_id = ord_hdr.cst_id
+  WHERE ord_hdr.sts = 'S'
+    AND date_format(to_date(CAST(cst.sgn_dt AS STRING), 'yyyyMMdd'), 'yyyy-MM') = '2026-05'
+  GROUP BY cst.cst_id
+  HAVING COUNT(*) >= 4
+)",
+examples,status_in_state-1,status_in_state,DONE,GOOD,,true,false,"SELECT COUNT(*) AS cancelled_orders
+FROM `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+JOIN `lakeshore_context`.`documented`.`cst` AS cst ON ord_hdr.cst_id = cst.cst_id
+WHERE cst.stt = 'CO' AND ord_hdr.sts = 'C'",
+examples,status_in_state-2,status_in_state,DONE,BAD,"RESULT_EXTRA_ROWS, LLM_JUDGE_MISSING_OR_INCORRECT_AGGREGATION",false,false,"SELECT c.cst_id, COUNT(h.ord_id) AS on_hold_orders
+FROM lakeshore_context.documented.cst c
+JOIN lakeshore_context.documented.ord_hdr h ON c.cst_id = h.cst_id
+WHERE c.stt = 'OR' AND h.sts = 'H'
+GROUP BY c.cst_id
+ORDER BY c.cst_id",
+examples,top_cities_with_revenue-1,top_cities_with_revenue,DONE,GOOD,,true,false,"WITH city_revenue AS (
+  SELECT cst.cty AS city,
+         SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS gross_revenue
+  FROM lakeshore_context.documented.ord_ln
+  JOIN lakeshore_context.documented.ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+  JOIN lakeshore_context.documented.cst ON ord_hdr.cst_id = cst.cst_id
+  WHERE ord_hdr.sts = 'S'
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) BETWEEN '2026-06-01' AND '2026-06-30'
+    AND cst.cty IS NOT NULL
+  GROUP BY cst.cty
+)
+SELECT city, gross_revenue
+FROM (
+  SELECT city, gross_revenue,
+         RANK() OVER (ORDER BY gross_revenue DESC) AS rnk
+  FROM city_revenue
+  WHERE gross_revenue IS NOT NULL
+)
+WHERE rnk <= 3
+ORDER BY gross_revenue DESC",
+examples,top_cities_with_revenue-2,top_cities_with_revenue,DONE,GOOD,,true,false,"WITH city_revenue AS (
+  SELECT cst.cty AS city,
+         SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS gross_revenue
+  FROM lakeshore_context.documented.ord_ln
+  JOIN lakeshore_context.documented.ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+  JOIN lakeshore_context.documented.cst ON ord_hdr.cst_id = cst.cst_id
+  WHERE ord_hdr.sts = 'S'
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'
+    AND cst.cty IS NOT NULL
+  GROUP BY cst.cty
+)
+SELECT city, gross_revenue
+FROM (
+  SELECT city, gross_revenue,
+         RANK() OVER (ORDER BY gross_revenue DESC) AS rnk
+  FROM city_revenue
+)
+WHERE rnk <= 3
+ORDER BY gross_revenue DESC",
+examples,top_product_with_units-1,top_product_with_units,DONE,GOOD,,true,false,"WITH product_units AS (
+  SELECT p.prd_nm AS product_name,
+         SUM(l.qty) AS units_sold
+  FROM lakeshore_context.documented.ord_ln l
+  JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+  JOIN lakeshore_context.documented.prd p ON p.prd_id = l.prd_id
+  WHERE h.sts = 'S'
+    AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-06-01' AND '2026-06-30'
+  GROUP BY p.prd_nm
+)
+SELECT product_name, units_sold
+FROM (
+  SELECT product_name, units_sold,
+         RANK() OVER (ORDER BY units_sold DESC) AS rank
+  FROM product_units
+) ranked
+WHERE rank = 1",
+examples,top_product_with_units-2,top_product_with_units,DONE,GOOD,,true,false,"WITH product_units AS (
+  SELECT p.prd_nm AS product_name,
+         SUM(l.qty) AS units_sold
+  FROM lakeshore_context.documented.ord_ln l
+  JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+  JOIN lakeshore_context.documented.prd p ON p.prd_id = l.prd_id
+  WHERE h.sts = 'S'
+    AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'
+  GROUP BY p.prd_nm
+)
+SELECT product_name, units_sold
+FROM (
+  SELECT product_name, units_sold,
+         RANK() OVER (ORDER BY units_sold DESC) AS rank
+  FROM product_units
+) ranked
+WHERE rank = 1",
+examples,value_not_settled-1,value_not_settled,DONE,GOOD,,true,false,"SELECT SUM(l.qty * l.prc * (1 - try_divide(l.dsc,100))) AS total_value
+FROM lakeshore_context.documented.ord_hdr h
+JOIN lakeshore_context.documented.ord_ln l ON h.ord_id = l.ord_id
+WHERE h.sts = 'H'
+  AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'",
+examples,value_not_settled-2,value_not_settled,DONE,GOOD,,true,false,"SELECT SUM(l.qty * l.prc * (1 - try_divide(l.dsc,100))) AS cancelled_gross_revenue
+FROM lakeshore_context.documented.ord_ln l
+JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+WHERE h.sts = 'C'
+  AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-03'",
+expressions,customers_over_amount-1,customers_over_amount,DONE,GOOD,,true,false,"WITH gross_rev AS (
+  SELECT 
+    cst.cst_id,
+    SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS gross_revenue
+  FROM `lakeshore_context`.`documented`.`cst` AS cst
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr ON cst.cst_id = ord_hdr.cst_id
+  JOIN `lakeshore_context`.`documented`.`ord_ln` AS ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+  WHERE cst.stt = 'CO' AND ord_hdr.sts = 'S'
+  GROUP BY cst.cst_id
+), refunds AS (
+  SELECT 
+    cst.cst_id,
+    try_divide(SUM(rfd.rf_amt),100) AS refunded_dollars
+  FROM `lakeshore_context`.`documented`.`cst` AS cst
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr ON cst.cst_id = ord_hdr.cst_id
+  JOIN `lakeshore_context`.`documented`.`rfd` AS rfd ON ord_hdr.ord_id = rfd.ord_id
+  WHERE cst.stt = 'CO' AND ord_hdr.sts = 'S'
+  GROUP BY cst.cst_id
+)
+SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT 
+    gross_rev.cst_id,
+    COALESCE(gross_rev.gross_revenue, 0) - COALESCE(refunds.refunded_dollars, 0) AS net_revenue
+  FROM gross_rev
+  LEFT JOIN refunds ON gross_rev.cst_id = refunds.cst_id
+) t
+WHERE net_revenue > 3000",
+expressions,customers_over_amount-2,customers_over_amount,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT COUNT(*) AS customer_count
+FROM (
+  SELECT cst.cst_id
+  FROM `lakeshore_context`.`documented`.`cst` AS cst
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr ON cst.cst_id = ord_hdr.cst_id
+  JOIN `lakeshore_context`.`documented`.`ord_ln` AS ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+  WHERE cst.stt = 'OR' AND ord_hdr.sts = 'S'
+  GROUP BY cst.cst_id
+  HAVING SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) > 3000
+) AS t",
+expressions,customers_with_tickets-1,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT tkt.cst_id) AS num_customers
+FROM `lakeshore_context`.`documented`.`tkt` tkt
+JOIN `lakeshore_context`.`documented`.`cst` cst ON tkt.cst_id = cst.cst_id
+WHERE cst.stt = 'CO' AND tkt.cst_id IS NOT NULL",
+expressions,customers_with_tickets-2,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT tkt.cst_id) AS distinct_customers
+FROM `lakeshore_context`.`documented`.`tkt` AS tkt
+JOIN `lakeshore_context`.`documented`.`cst` AS cst ON tkt.cst_id = cst.cst_id
+WHERE cst.stt = 'OR' AND tkt.cst_id IS NOT NULL AND cst.stt IS NOT NULL",
+expressions,discounts_given-1,discounts_given,DONE,GOOD,,true,false,"SELECT SUM(try_divide(`ord_ln`.`qty` * `ord_ln`.`prc` * `ord_ln`.`dsc`,100)) AS discount_dollars
+FROM `lakeshore_context`.`documented`.`ord_ln`
+JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'S'
+  AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) >= '2026-06-01'
+  AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) < '2026-07-01'
+  AND `ord_ln`.`dsc` IS NOT NULL
+  AND `ord_ln`.`prc` IS NOT NULL
+  AND `ord_ln`.`qty` IS NOT NULL;",
+expressions,discounts_given-2,discounts_given,DONE,GOOD,,true,false,"SELECT SUM(try_divide(`ord_ln`.`qty` * `ord_ln`.`prc` * `ord_ln`.`dsc`,100)) AS total_discount_dollars
+FROM `lakeshore_context`.`documented`.`ord_ln`
+JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'S'
+  AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) >= '2026-03-01'
+  AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) < '2026-04-01'
+  AND `ord_ln`.`dsc` IS NOT NULL
+  AND `ord_ln`.`prc` IS NOT NULL
+  AND `ord_ln`.`qty` IS NOT NULL",
+expressions,low_reviews-1,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_reviews
+FROM `lakeshore_context`.`documented`.`rvw`
+JOIN `lakeshore_context`.`documented`.`prd` ON `rvw`.`prd_id` = `prd`.`prd_id`
+WHERE `prd`.`cat` = 'Camping' AND `rvw`.`rtg` <= 2;",
+expressions,low_reviews-2,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS review_count
+FROM `lakeshore_context`.`documented`.`rvw` AS rvw
+JOIN `lakeshore_context`.`documented`.`prd` AS prd
+  ON rvw.prd_id = prd.prd_id
+WHERE prd.cat = 'Apparel'
+  AND rvw.rtg IN (1, 2)",
+expressions,net_revenue_month-1,net_revenue_month,DONE,GOOD,,true,false,"WITH gross AS (
+  SELECT SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS gross_rev
+  FROM `lakeshore_context`.`documented`.`ord_ln` ord_ln
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_hdr.ord_ts IS NOT NULL
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) >= '2026-06-01'
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) < '2026-07-01'
+),
+refunds AS (
+  SELECT try_divide(SUM(rfd.rf_amt),100) AS refund_amt
+  FROM `lakeshore_context`.`documented`.`rfd` rfd
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` ord_hdr ON rfd.ord_id = ord_hdr.ord_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_hdr.ord_ts IS NOT NULL
+    AND rfd.rf_amt IS NOT NULL
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) >= '2026-06-01'
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) < '2026-07-01'
+)
+SELECT gross.gross_rev - COALESCE(refunds.refund_amt, 0) AS net_revenue
+FROM gross, refunds",
+expressions,net_revenue_month-2,net_revenue_month,DONE,GOOD,,true,false,"WITH gross AS (
+  SELECT SUM(`ord_ln`.`qty` * `ord_ln`.`prc` * (1 - try_divide(`ord_ln`.`dsc`,100))) AS gross_rev
+  FROM `lakeshore_context`.`documented`.`ord_ln`
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+  WHERE `ord_hdr`.`sts` = 'S'
+    AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) >= '2026-03-01'
+    AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) < '2026-04-01'
+),
+refunds AS (
+  SELECT try_divide(SUM(`rfd`.`rf_amt`),100) AS refund_amt
+  FROM `lakeshore_context`.`documented`.`rfd`
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `rfd`.`ord_id` = `ord_hdr`.`ord_id`
+  WHERE `ord_hdr`.`sts` = 'S'
+    AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) >= '2026-03-01'
+    AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) < '2026-04-01'
+)
+SELECT gross.gross_rev - refunds.refund_amt AS net_revenue
+FROM gross, refunds;",
+expressions,orders_by_customer-1,orders_by_customer,DONE,GOOD,,true,false,SELECT COUNT(`ord_id`) AS order_count FROM `lakeshore_context`.`documented`.`ord_hdr` WHERE `cst_id` = 'C00012',
+expressions,orders_by_customer-2,orders_by_customer,DONE,GOOD,,true,false,SELECT COUNT(*) AS order_count FROM `lakeshore_context`.`documented`.`ord_hdr` WHERE `cst_id` = 'C00057',
+expressions,orders_many_categories-1,orders_many_categories,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"SELECT COUNT(*) AS num_orders
+FROM (
+  SELECT ord_hdr.ord_id
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  JOIN `lakeshore_context`.`documented`.`ord_ln` ON ord_hdr.ord_id = ord_ln.ord_id
+  JOIN `lakeshore_context`.`documented`.`prd` ON ord_ln.prd_id = prd.prd_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_hdr.ord_ts >= '2026-06-01' AND ord_hdr.ord_ts < '2026-07-01'
+    AND prd.cat IS NOT NULL
+  GROUP BY ord_hdr.ord_id
+  HAVING COUNT(DISTINCT prd.cat) >= 3
+)",
+expressions,orders_many_categories-2,orders_many_categories,DONE,GOOD,,true,false,"SELECT COUNT(*) AS settled_order_count
+FROM (
+  SELECT ord_hdr.ord_id
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  JOIN `lakeshore_context`.`documented`.`ord_ln` ON ord_hdr.ord_id = ord_ln.ord_id
+  JOIN `lakeshore_context`.`documented`.`prd` ON ord_ln.prd_id = prd.prd_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_hdr.ord_ts IS NOT NULL
+    AND from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver') >= TIMESTAMP('2026-03-01')
+    AND from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver') < TIMESTAMP('2026-04-01')
+  GROUP BY ord_hdr.ord_id
+  HAVING COUNT(DISTINCT prd.cat) >= 2
+) t",
+expressions,orders_on_day-1,orders_on_day,DONE,GOOD,,true,false,"SELECT COUNT(*) AS order_count
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) = '2026-02-21'",
+expressions,orders_on_day-3,orders_on_day,DONE,GOOD,,true,false,"SELECT COUNT(`ord_id`) AS order_count
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) = '2026-04-18'",
+expressions,orders_with_status-1,orders_with_status,DONE,GOOD,,true,false,SELECT COUNT(*) AS cancelled_orders FROM `lakeshore_context`.`documented`.`ord_hdr` WHERE `sts` = 'C';,
+expressions,orders_with_status-2,orders_with_status,DONE,GOOD,,true,false,SELECT COUNT(*) AS on_hold_order_count FROM `lakeshore_context`.`documented`.`ord_hdr` WHERE `sts` = 'H',
+expressions,refunds_issued_in_month-1,refunds_issued_in_month,DONE,GOOD,,true,false,"SELECT COUNT(*) AS refunds_issued
+FROM `lakeshore_context`.`documented`.`rfd`
+WHERE to_date(from_utc_timestamp(`rfd_ts`, 'America/Denver')) BETWEEN '2026-06-01' AND '2026-06-30'
+AND `rfd_ts` IS NOT NULL",
+expressions,refunds_issued_in_month-2,refunds_issued_in_month,DONE,GOOD,,true,false,"SELECT COUNT(*) AS refund_count
+FROM `lakeshore_context`.`documented`.`rfd`
+WHERE to_date(from_utc_timestamp(`rfd_ts`, 'America/Denver')) >= '2026-03-01'
+  AND to_date(from_utc_timestamp(`rfd_ts`, 'America/Denver')) <= '2026-03-31'",
+expressions,refunds_of_earlier_orders-1,refunds_of_earlier_orders,DONE,GOOD,,true,false,"SELECT try_divide(SUM(`rfd`.`rf_amt`),100) AS refunded_dollars
+FROM `lakeshore_context`.`documented`.`rfd` AS rfd
+JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+  ON `rfd`.`ord_id` = `ord_hdr`.`ord_id`
+WHERE to_date(from_utc_timestamp(`rfd`.`rfd_ts`, 'America/Denver')) >= DATE('2026-06-01')
+  AND to_date(from_utc_timestamp(`rfd`.`rfd_ts`, 'America/Denver')) < DATE('2026-07-01')
+  AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) < DATE('2026-06-01')
+  AND `rfd`.`rf_amt` IS NOT NULL
+  AND `rfd`.`rfd_ts` IS NOT NULL
+  AND `ord_hdr`.`ord_ts` IS NOT NULL",
+expressions,refunds_of_earlier_orders-2,refunds_of_earlier_orders,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT try_divide(SUM(`rfd`.`rf_amt`),100) AS refunded_dollars
+FROM `lakeshore_context`.`documented`.`rfd` AS rfd
+JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+  ON `rfd`.`ord_id` = `ord_hdr`.`ord_id`
+WHERE `rfd`.`rfd_ts` >= '2026-05-01' AND `rfd`.`rfd_ts` < '2026-06-01'
+  AND `ord_hdr`.`ord_ts` < '2026-05-01'",
+expressions,repeat_buyer_share-1,repeat_buyer_share,DONE,GOOD,,true,false,"WITH june_orders AS (SELECT `ord_hdr`.`cst_id`, COUNT(*) AS settled_orders FROM `lakeshore_context`.`documented`.`ord_hdr` WHERE `ord_hdr`.`sts` = 'S' AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) >= '2026-06-01' AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) < '2026-07-01' GROUP BY `ord_hdr`.`cst_id`) SELECT ROUND(try_divide(100.0 * SUM(CASE WHEN settled_orders >= 2 THEN 1 ELSE 0 END),COUNT(*)), 1) AS pct_two_or_more FROM june_orders",
+expressions,repeat_buyer_share-2,repeat_buyer_share,DONE,GOOD,,true,false,"WITH buyers AS (SELECT `ord_hdr`.`cst_id`, COUNT(*) AS order_count FROM `lakeshore_context`.`documented`.`ord_hdr` WHERE `ord_hdr`.`sts` = 'S' AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31' AND `ord_hdr`.`cst_id` IS NOT NULL GROUP BY `ord_hdr`.`cst_id`) SELECT ROUND(try_divide(100.0 * SUM(CASE WHEN order_count >= 2 THEN 1 ELSE 0 END),COUNT(*)), 1) AS pct_buyers_at_least_twice FROM buyers",
+expressions,revenue_channel_month-1,revenue_channel_month,DONE,GOOD,,true,false,"WITH gross AS (
+  SELECT 
+    ord_hdr.ord_id,
+    SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100.0))) AS gross_revenue
+  FROM `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+  JOIN `lakeshore_context`.`documented`.`ord_ln` AS ord_ln
+    ON ord_hdr.ord_id = ord_ln.ord_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_hdr.chn = 'P'
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) >= '2026-06-01'
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) < '2026-07-01'
+  GROUP BY ord_hdr.ord_id
+)
+SELECT 
+  SUM(gross.gross_revenue - try_divide(COALESCE(rfd.rf_amt, 0),100.0)) AS net_revenue_dollars
+FROM gross
+LEFT JOIN `lakeshore_context`.`documented`.`rfd` AS rfd
+  ON gross.ord_id = rfd.ord_id;",
+expressions,revenue_channel_month-2,revenue_channel_month,DONE,GOOD,,true,false,"WITH gross AS (
+  SELECT 
+    ord_hdr.ord_id,
+    SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS gross_revenue
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  JOIN `lakeshore_context`.`documented`.`ord_ln` ON ord_hdr.ord_id = ord_ln.ord_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_hdr.chn = 'W'
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'
+  GROUP BY ord_hdr.ord_id
+)
+SELECT 
+  SUM(gross.gross_revenue) - COALESCE(try_divide(SUM(rfd.rf_amt),100), 0) AS net_revenue_dollars
+FROM gross
+LEFT JOIN `lakeshore_context`.`documented`.`rfd` ON gross.ord_id = rfd.ord_id;",
+expressions,revenue_new_customers-1,revenue_new_customers,DONE,GOOD,,true,false,"WITH march_signups AS (
+  SELECT `cst_id`
+  FROM `lakeshore_context`.`documented`.`cst`
+  WHERE to_date(CAST(`sgn_dt` AS STRING), 'yyyyMMdd') >= '2026-03-01'
+    AND to_date(CAST(`sgn_dt` AS STRING), 'yyyyMMdd') < '2026-04-01'
+)
+, march_orders AS (
+  SELECT `ord_hdr`.`ord_id`, `ord_hdr`.`cst_id`
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  WHERE `ord_hdr`.`sts` = 'S'
+    AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) >= '2026-03-01'
+    AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) < '2026-04-01'
+)
+, gross_rev AS (
+  SELECT `ord_ln`.`ord_id`, SUM(`ord_ln`.`qty` * `ord_ln`.`prc` * (1 - try_divide(`ord_ln`.`dsc`,100))) AS gross_revenue
+  FROM `lakeshore_context`.`documented`.`ord_ln`
+  WHERE `ord_ln`.`ord_id` IN (SELECT `ord_id` FROM march_orders)
+  GROUP BY `ord_ln`.`ord_id`
+)
+, refunds AS (
+  SELECT `rfd`.`ord_id`, try_divide(SUM(`rfd`.`rf_amt`),100) AS refunded_dollars
+  FROM `lakeshore_context`.`documented`.`rfd`
+  WHERE `rfd`.`ord_id` IN (SELECT `ord_id` FROM march_orders)
+  GROUP BY `rfd`.`ord_id`
+)
+SELECT SUM(gross_rev.gross_revenue - COALESCE(refunds.refunded_dollars, 0)) AS net_revenue_dollars
+FROM march_orders
+JOIN march_signups ON march_orders.cst_id = march_signups.cst_id
+JOIN gross_rev ON march_orders.ord_id = gross_rev.ord_id
+LEFT JOIN refunds ON march_orders.ord_id = refunds.ord_id;",
+expressions,revenue_new_customers-2,revenue_new_customers,DONE,GOOD,,true,false,"WITH may_customers AS (
+  SELECT `cst_id`
+  FROM `lakeshore_context`.`documented`.`cst`
+  WHERE to_date(CAST(`sgn_dt` AS STRING), 'yyyyMMdd') >= '2026-05-01'
+    AND to_date(CAST(`sgn_dt` AS STRING), 'yyyyMMdd') < '2026-06-01'
+)
+, may_orders AS (
+  SELECT `ord_hdr`.`ord_id`, `ord_hdr`.`cst_id`
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  WHERE `ord_hdr`.`sts` = 'S'
+    AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) >= '2026-05-01'
+    AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) < '2026-06-01'
+)
+, gross AS (
+  SELECT `may_orders`.`ord_id`, SUM(`ord_ln`.`qty` * `ord_ln`.`prc` * (1 - try_divide(`ord_ln`.`dsc`,100))) AS gross_rev
+  FROM `lakeshore_context`.`documented`.`ord_ln`
+  JOIN may_orders ON `ord_ln`.`ord_id` = `may_orders`.`ord_id`
+  GROUP BY `may_orders`.`ord_id`
+)
+SELECT SUM(COALESCE(`gross`.`gross_rev`, 0) - try_divide(COALESCE(`rfd`.`rf_amt`, 0),100)) AS net_revenue_dollars
+FROM gross
+LEFT JOIN `lakeshore_context`.`documented`.`rfd` AS rfd ON `gross`.`ord_id` = `rfd`.`ord_id`
+JOIN may_orders ON `gross`.`ord_id` = `may_orders`.`ord_id`
+JOIN may_customers ON `may_orders`.`cst_id` = `may_customers`.`cst_id`",
+expressions,second_purchase-1,second_purchase,DONE,GOOD,,true,false,"WITH ranked_orders AS (
+  SELECT 
+    `ord_hdr`.`cst_id`,
+    `ord_hdr`.`ord_id`,
+    to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) AS `order_day`,
+    ROW_NUMBER() OVER (PARTITION BY `ord_hdr`.`cst_id` ORDER BY `ord_hdr`.`ord_ts`) AS `order_rank`
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  WHERE `ord_hdr`.`sts` = 'S'
+)
+SELECT COUNT(DISTINCT `cst_id`) AS `num_customers`
+FROM ranked_orders
+WHERE `order_rank` = 2
+  AND `order_day` >= DATE('2026-03-01')
+  AND `order_day` < DATE('2026-04-01')",
+expressions,second_purchase-2,second_purchase,DONE,GOOD,,true,false,"WITH ranked_orders AS (
+  SELECT 
+    ord_hdr.cst_id,
+    ord_hdr.ord_id,
+    to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) AS order_day,
+    ROW_NUMBER() OVER (PARTITION BY ord_hdr.cst_id ORDER BY ord_hdr.ord_ts) AS rn
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  WHERE ord_hdr.sts = 'S'
+)
+SELECT COUNT(DISTINCT cst_id) AS num_customers
+FROM ranked_orders
+WHERE rn = 2
+  AND order_day >= '2026-05-01' AND order_day <= '2026-05-31'",
+expressions,signups_between-1,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_customers
+FROM `lakeshore_context`.`documented`.`cst`
+WHERE to_date(CAST(`sgn_dt` AS STRING), 'yyyyMMdd') BETWEEN '2026-01-10' AND '2026-02-09'",
+expressions,signups_between-2,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(*) AS sign_up_count
+FROM `lakeshore_context`.`documented`.`cst`
+WHERE to_date(CAST(`sgn_dt` AS STRING), 'yyyyMMdd') BETWEEN '2026-02-15' AND '2026-03-15'",
+expressions,signups_with_orders-1,signups_with_orders,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT cst.cst_id
+  FROM `lakeshore_context`.`documented`.`cst` AS cst
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+    ON cst.cst_id = ord_hdr.cst_id
+  WHERE cst.sgn_dt BETWEEN 20260301 AND 20260331
+    AND ord_hdr.sts = 'S'
+  GROUP BY cst.cst_id
+  HAVING COUNT(ord_hdr.ord_id) >= 6
+) AS eligible_customers",
+expressions,signups_with_orders-2,signups_with_orders,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT cst.cst_id
+  FROM `lakeshore_context`.`documented`.`cst` AS cst
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+    ON cst.cst_id = ord_hdr.cst_id
+  WHERE to_date(CAST(cst.sgn_dt AS STRING), 'yyyyMMdd') BETWEEN '2026-05-01' AND '2026-05-31'
+    AND ord_hdr.sts = 'S'
+  GROUP BY cst.cst_id
+  HAVING COUNT(ord_hdr.ord_id) >= 4
+) AS eligible_customers",
+expressions,status_in_state-1,status_in_state,DONE,GOOD,,true,false,"SELECT COUNT(*) AS cancelled_orders_co
+FROM `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+JOIN `lakeshore_context`.`documented`.`cst` AS cst
+  ON ord_hdr.cst_id = cst.cst_id
+WHERE cst.stt = 'CO' AND ord_hdr.sts = 'C'",
+expressions,status_in_state-2,status_in_state,DONE,GOOD,,true,false,"SELECT COUNT(*) AS orders_on_hold
+FROM `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+JOIN `lakeshore_context`.`documented`.`cst` AS cst
+  ON ord_hdr.cst_id = cst.cst_id
+WHERE cst.stt = 'OR' AND ord_hdr.sts = 'H'",
+expressions,top_cities_with_revenue-1,top_cities_with_revenue,DONE,GOOD,,true,false,"WITH city_revenue AS (
+  SELECT
+    `cst`.`cty` AS city,
+    SUM(`ord_ln`.`qty` * `ord_ln`.`prc` * (1 - try_divide(`ord_ln`.`dsc`,100))) AS gross_revenue
+  FROM `lakeshore_context`.`documented`.`ord_ln`
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+  JOIN `lakeshore_context`.`documented`.`cst` ON `ord_hdr`.`cst_id` = `cst`.`cst_id`
+  WHERE `ord_hdr`.`sts` = 'S'
+    AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) BETWEEN '2026-06-01' AND '2026-06-30'
+    AND `cst`.`cty` IS NOT NULL
+  GROUP BY `cst`.`cty`
+)
+SELECT city, gross_revenue
+FROM (
+  SELECT city, gross_revenue, RANK() OVER (ORDER BY gross_revenue DESC) AS rnk
+  FROM city_revenue
+)
+WHERE rnk <= 3
+ORDER BY gross_revenue DESC",
+expressions,top_cities_with_revenue-2,top_cities_with_revenue,DONE,GOOD,,true,false,"WITH city_revenue AS (
+  SELECT
+    `cst`.`cty` AS city,
+    SUM(`ord_ln`.`qty` * `ord_ln`.`prc` * (1 - try_divide(`ord_ln`.`dsc`,100))) AS gross_revenue
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  JOIN `lakeshore_context`.`documented`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+  JOIN `lakeshore_context`.`documented`.`cst` ON `ord_hdr`.`cst_id` = `cst`.`cst_id`
+  WHERE `ord_hdr`.`sts` = 'S'
+    AND `cst`.`cty` IS NOT NULL
+    AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) >= DATE('2026-03-01')
+    AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) < DATE('2026-04-01')
+  GROUP BY `cst`.`cty`
+)
+SELECT city, gross_revenue
+FROM (
+  SELECT city, gross_revenue, RANK() OVER (ORDER BY gross_revenue DESC) AS rnk
+  FROM city_revenue
+)
+WHERE rnk <= 3
+ORDER BY gross_revenue DESC",
+expressions,top_product_with_units-1,top_product_with_units,DONE,GOOD,,true,false,"WITH units_by_product AS (
+  SELECT 
+    prd.prd_nm,
+    SUM(ord_ln.qty) AS units_sold
+  FROM `lakeshore_context`.`documented`.`ord_ln` ord_ln
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+  JOIN `lakeshore_context`.`documented`.`prd` prd ON ord_ln.prd_id = prd.prd_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_ln.qty IS NOT NULL
+    AND prd.prd_nm IS NOT NULL
+    AND ord_hdr.ord_ts IS NOT NULL
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) >= '2026-06-01'
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) <= '2026-06-30'
+  GROUP BY prd.prd_nm
+)
+SELECT prd_nm, units_sold
+FROM (
+  SELECT prd_nm, units_sold, RANK() OVER (ORDER BY units_sold DESC) AS rnk
+  FROM units_by_product
+)
+WHERE rnk = 1",
+expressions,top_product_with_units-2,top_product_with_units,DONE,GOOD,,true,false,"WITH product_units AS (
+  SELECT 
+    `prd`.`prd_nm`,
+    SUM(`ord_ln`.`qty`) AS units_sold
+  FROM `lakeshore_context`.`documented`.`ord_ln`
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+  JOIN `lakeshore_context`.`documented`.`prd` ON `ord_ln`.`prd_id` = `prd`.`prd_id`
+  WHERE `ord_hdr`.`sts` = 'S'
+    AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'
+    AND `prd`.`prd_nm` IS NOT NULL
+    AND `ord_ln`.`qty` IS NOT NULL
+  GROUP BY `prd`.`prd_nm`
+)
+SELECT 
+  `prd_nm`,
+  units_sold
+FROM (
+  SELECT 
+    `prd_nm`,
+    units_sold,
+    RANK() OVER (ORDER BY units_sold DESC) AS rnk
+  FROM product_units
+)
+WHERE rnk = 1;",
+expressions,value_not_settled-1,value_not_settled,DONE,GOOD,,true,false,"SELECT SUM(`ord_ln`.`qty` * `ord_ln`.`prc` * (1 - try_divide(`ord_ln`.`dsc`,100))) AS total_value_after_discounts
+FROM `lakeshore_context`.`documented`.`ord_ln`
+JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'H'
+  AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) >= '2026-06-01'
+  AND to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) < '2026-07-01'",
+expressions,value_not_settled-2,value_not_settled,DONE,GOOD,,true,false,"SELECT SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS total_cancelled_value_after_discounts
+FROM `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+JOIN `lakeshore_context`.`documented`.`ord_ln` AS ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+WHERE ord_hdr.sts = 'C'
+  AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) >= DATE('2026-03-01')
+  AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) < DATE('2026-04-01')
+  AND ord_ln.prc IS NOT NULL
+  AND ord_ln.qty IS NOT NULL
+  AND ord_ln.dsc IS NOT NULL;",
+metadata,customers_over_amount-1,customers_over_amount,DONE,GOOD,,true,false,"WITH gross_revenue AS (
+  SELECT 
+    cst.cst_id,
+    SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS gross_rev
+  FROM `lakeshore_context`.`documented`.`cst` AS cst
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr ON cst.cst_id = ord_hdr.cst_id
+  JOIN `lakeshore_context`.`documented`.`ord_ln` AS ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+  WHERE cst.stt = 'CO' AND ord_hdr.sts = 'S'
+  GROUP BY cst.cst_id
+), refunds AS (
+  SELECT 
+    cst.cst_id,
+    SUM(try_divide(rfd.rf_amt,100.0)) AS refund_amt
+  FROM `lakeshore_context`.`documented`.`cst` AS cst
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr ON cst.cst_id = ord_hdr.cst_id
+  JOIN `lakeshore_context`.`documented`.`rfd` AS rfd ON ord_hdr.ord_id = rfd.ord_id
+  WHERE cst.stt = 'CO' AND ord_hdr.sts = 'S'
+  GROUP BY cst.cst_id
+)
+SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT 
+    gr.cst_id,
+    COALESCE(gr.gross_rev, 0) - COALESCE(rf.refund_amt, 0) AS net_rev
+  FROM gross_revenue gr
+  LEFT JOIN refunds rf ON gr.cst_id = rf.cst_id
+) AS revenue_per_cst
+WHERE net_rev > 3000",
+metadata,customers_over_amount-2,customers_over_amount,DONE,GOOD,,true,false,"WITH gross_revenue AS (
+  SELECT 
+    ord_hdr.`cst_id`,
+    SUM(ord_ln.`qty` * ord_ln.`prc` * (1 - try_divide(ord_ln.`dsc`,100))) AS gross_rev
+  FROM `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+  JOIN `lakeshore_context`.`documented`.`ord_ln` AS ord_ln
+    ON ord_hdr.`ord_id` = ord_ln.`ord_id`
+  WHERE ord_hdr.`sts` = 'S'
+  GROUP BY ord_hdr.`cst_id`
+),
+refunds AS (
+  SELECT 
+    ord_hdr.`cst_id`,
+    SUM(try_divide(rfd.`rf_amt`,100.0)) AS total_refund
+  FROM `lakeshore_context`.`documented`.`rfd` AS rfd
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+    ON rfd.`ord_id` = ord_hdr.`ord_id`
+  WHERE ord_hdr.`sts` = 'S'
+  GROUP BY ord_hdr.`cst_id`
+)
+SELECT COUNT(*) AS customer_count
+FROM `lakeshore_context`.`documented`.`cst` AS cst
+LEFT JOIN gross_revenue ON cst.`cst_id` = gross_revenue.`cst_id`
+LEFT JOIN refunds ON cst.`cst_id` = refunds.`cst_id`
+WHERE cst.`stt` = 'OR'
+  AND gross_revenue.gross_rev IS NOT NULL
+  AND (gross_revenue.gross_rev - COALESCE(refunds.total_refund, 0)) > 3000",
+metadata,customers_with_tickets-1,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT `cst_2`.`cst_id`) AS num_customers
+FROM `lakeshore_context`.`documented`.`tkt` AS tkt
+JOIN `lakeshore_context`.`documented`.`cst` AS cst_2
+  ON tkt.`cst_id` = cst_2.`cst_id`
+WHERE cst_2.`stt` ILIKE '%CO%'
+  AND cst_2.`cst_id` IS NOT NULL
+  AND cst_2.`stt` IS NOT NULL",
+metadata,customers_with_tickets-2,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT `cst_2`.`cst_id`) AS distinct_customers_or_support
+FROM `lakeshore_context`.`documented`.`tkt` AS tkt
+JOIN `lakeshore_context`.`documented`.`cst` AS cst_2
+  ON tkt.`cst_id` = cst_2.`cst_id`
+WHERE cst_2.`stt` = 'OR'",
+metadata,discounts_given-1,discounts_given,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT SUM(try_divide(`ord_ln`.`qty` * `ord_ln`.`prc` * `ord_ln`.`dsc`,100)) AS total_discount_dollars
+FROM `lakeshore_context`.`documented`.`ord_ln`
+JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'S'
+  AND `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'
+  AND `ord_ln`.`qty` IS NOT NULL
+  AND `ord_ln`.`prc` IS NOT NULL
+  AND `ord_ln`.`dsc` IS NOT NULL",
+metadata,discounts_given-2,discounts_given,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT SUM(ord_ln.qty * ord_ln.prc * (try_divide(ord_ln.dsc,100.0))) AS total_discount_dollars
+FROM lakeshore_context.documented.ord_ln AS ord_ln
+JOIN lakeshore_context.documented.ord_hdr AS ord_hdr
+  ON ord_ln.ord_id = ord_hdr.ord_id
+WHERE ord_hdr.sts = 'S'
+  AND ord_hdr.ord_ts >= '2026-03-01' AND ord_hdr.ord_ts < '2026-04-01'
+  AND ord_ln.dsc IS NOT NULL
+  AND ord_ln.prc IS NOT NULL
+  AND ord_ln.qty IS NOT NULL;",
+metadata,low_reviews-1,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_reviews
+FROM `lakeshore_context`.`documented`.`rvw` AS rvw
+JOIN `lakeshore_context`.`documented`.`prd` AS prd_2
+  ON rvw.`prd_id` = prd_2.`prd_id`
+WHERE prd_2.`cat` = 'Camping'
+  AND rvw.`rtg` <= 2",
+metadata,low_reviews-2,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS review_count
+FROM `lakeshore_context`.`documented`.`rvw` AS rvw
+JOIN `lakeshore_context`.`documented`.`prd` AS prd_2
+  ON rvw.`prd_id` = prd_2.`prd_id`
+WHERE rvw.`rtg` IN (1, 2)
+  AND prd_2.`cat` = 'Apparel'",
+metadata,net_revenue_month-1,net_revenue_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH gross AS (
+  SELECT SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS gross_revenue
+  FROM lakeshore_context.documented.ord_hdr AS ord_hdr
+  JOIN lakeshore_context.documented.ord_ln AS ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_hdr.ord_ts >= '2026-06-01' AND ord_hdr.ord_ts < '2026-07-01'
+    AND ord_ln.qty IS NOT NULL
+    AND ord_ln.prc IS NOT NULL
+    AND ord_ln.dsc IS NOT NULL
+), refunds AS (
+  SELECT try_divide(SUM(rfd.rf_amt),100) AS refund_dollars
+  FROM lakeshore_context.documented.rfd AS rfd
+  JOIN lakeshore_context.documented.ord_hdr AS ord_hdr ON rfd.ord_id = ord_hdr.ord_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_hdr.ord_ts >= '2026-06-01' AND ord_hdr.ord_ts < '2026-07-01'
+    AND rfd.rf_amt IS NOT NULL
+)
+SELECT gross.gross_revenue - COALESCE(refunds.refund_dollars, 0) AS net_revenue_dollars
+FROM gross, refunds",
+metadata,net_revenue_month-2,net_revenue_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH gross AS (
+  SELECT SUM(ol.qty * ol.prc * (1 - try_divide(ol.dsc,100.0))) AS gross_rev
+  FROM `lakeshore_context`.`documented`.`ord_hdr` oh
+  JOIN `lakeshore_context`.`documented`.`ord_ln` ol ON oh.ord_id = ol.ord_id
+  WHERE oh.sts = 'S'
+    AND oh.ord_ts >= '2026-03-01' AND oh.ord_ts < '2026-04-01'
+),
+refunds AS (
+  SELECT try_divide(SUM(r.rf_amt),100.0) AS refund_amt
+  FROM `lakeshore_context`.`documented`.`rfd` r
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` oh ON r.ord_id = oh.ord_id
+  WHERE oh.sts = 'S'
+    AND oh.ord_ts >= '2026-03-01' AND oh.ord_ts < '2026-04-01'
+)
+SELECT gross.gross_rev - COALESCE(refunds.refund_amt, 0) AS net_revenue
+FROM gross, refunds;",
+metadata,orders_by_customer-1,orders_by_customer,DONE,GOOD,,true,false,"SELECT COUNT(*) AS order_count
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE `cst_id` = 'C00012'",
+metadata,orders_by_customer-2,orders_by_customer,DONE,GOOD,,true,false,SELECT COUNT(*) AS num_orders FROM `lakeshore_context`.`documented`.`ord_hdr` WHERE `cst_id` = 'C00057',
+metadata,orders_many_categories-1,orders_many_categories,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"SELECT COUNT(*) AS num_orders
+FROM (
+  SELECT `ord_ln`.`ord_id`
+  FROM `lakeshore_context`.`documented`.`ord_ln`
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+  JOIN `lakeshore_context`.`documented`.`prd` ON `ord_ln`.`prd_id` = `prd`.`prd_id`
+  WHERE `ord_hdr`.`sts` = 'S'
+    AND `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'
+    AND `prd`.`cat` IS NOT NULL
+  GROUP BY `ord_ln`.`ord_id`
+  HAVING COUNT(DISTINCT `prd`.`cat`) >= 3
+) AS filtered_orders;",
+metadata,orders_many_categories-2,orders_many_categories,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH multi_cat_orders AS (
+  SELECT `ord_hdr`.`ord_id`
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  JOIN `lakeshore_context`.`documented`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+  JOIN `lakeshore_context`.`documented`.`prd` ON `ord_ln`.`prd_id` = `prd`.`prd_id`
+  WHERE `ord_hdr`.`sts` = 'S'
+    AND `ord_hdr`.`ord_ts` >= '2026-03-01' AND `ord_hdr`.`ord_ts` < '2026-04-01'
+  GROUP BY `ord_hdr`.`ord_id`
+  HAVING COUNT(DISTINCT `prd`.`cat`) >= 2
+)
+SELECT COUNT(*) AS settled_order_count
+FROM multi_cat_orders;",
+metadata,orders_on_day-1,orders_on_day,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT COUNT(*) AS order_count
+FROM lakeshore_context.documented.ord_hdr
+WHERE DATE_TRUNC('DAY', ord_hdr.ord_ts) = DATE('2026-02-21') AND ord_hdr.ord_ts IS NOT NULL;",
+metadata,orders_on_day-3,orders_on_day,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT COUNT(*) AS order_count
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE DATE_TRUNC('DAY', `ord_ts`) = DATE('2026-04-18')",
+metadata,orders_with_status-1,orders_with_status,DONE,GOOD,,true,false,SELECT COUNT(*) AS cancelled_orders_count FROM `lakeshore_context`.`documented`.`ord_hdr` WHERE `sts` = 'C';,
+metadata,orders_with_status-2,orders_with_status,DONE,GOOD,,true,false,SELECT COUNT(*) AS on_hold_order_count FROM `lakeshore_context`.`documented`.`ord_hdr` WHERE `sts` = 'H',
+metadata,refunds_issued_in_month-1,refunds_issued_in_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT COUNT(*) AS refund_count
+FROM `lakeshore_context`.`documented`.`rfd`
+WHERE `rfd_ts` >= '2026-06-01' AND `rfd_ts` < '2026-07-01'
+AND `rfd_ts` IS NOT NULL;",
+metadata,refunds_issued_in_month-2,refunds_issued_in_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT COUNT(*) AS refund_count
+FROM `lakeshore_context`.`documented`.`rfd`
+WHERE rfd_ts IS NOT NULL
+  AND YEAR(rfd_ts) = 2026
+  AND MONTH(rfd_ts) = 3;",
+metadata,refunds_of_earlier_orders-1,refunds_of_earlier_orders,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT try_divide(SUM(`rfd`.`rf_amt`),100) AS refunded_dollars
+FROM `lakeshore_context`.`documented`.`rfd` AS rfd
+JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr_2
+  ON `rfd`.`ord_id` = `ord_hdr_2`.`ord_id`
+WHERE `rfd`.`rfd_ts` >= '2026-06-01' AND `rfd`.`rfd_ts` < '2026-07-01'
+  AND `ord_hdr_2`.`ord_ts` < '2026-06-01'
+  AND `rfd`.`rf_amt` IS NOT NULL
+  AND `ord_hdr_2`.`ord_ts` IS NOT NULL
+  AND `rfd`.`rfd_ts` IS NOT NULL",
+metadata,refunds_of_earlier_orders-2,refunds_of_earlier_orders,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT try_divide(SUM(`rfd`.`rf_amt`),100) AS total_refunded_dollars
+FROM `lakeshore_context`.`documented`.`rfd` AS rfd
+JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr_2
+  ON `rfd`.`ord_id` = `ord_hdr_2`.`ord_id`
+WHERE `rfd`.`rfd_ts` >= '2026-05-01' AND `rfd`.`rfd_ts` < '2026-06-01'
+  AND `ord_hdr_2`.`ord_ts` < '2026-05-01'
+  AND `rfd`.`rf_amt` IS NOT NULL
+  AND `rfd`.`rfd_ts` IS NOT NULL
+  AND `ord_hdr_2`.`ord_ts` IS NOT NULL;",
+metadata,repeat_buyer_share-1,repeat_buyer_share,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH settled_june AS (SELECT `cst_id`, COUNT(*) AS settled_count FROM `lakeshore_context`.`documented`.`ord_hdr` WHERE `sts` = 'S' AND `ord_ts` >= '2026-06-01' AND `ord_ts` < '2026-07-01' GROUP BY `cst_id`) SELECT ROUND(try_divide(100.0 * SUM(CASE WHEN settled_count >= 2 THEN 1 ELSE 0 END),COUNT(*)), 1) AS pct_two_or_more FROM settled_june",
+metadata,repeat_buyer_share-2,repeat_buyer_share,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"WITH march_orders AS (
+  SELECT `cst_id`, `ord_id`
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  WHERE `sts` = 'S'
+    AND `ord_ts` >= '2026-03-01' AND `ord_ts` < '2026-04-01'
+    AND `cst_id` IS NOT NULL
+    AND `ord_id` IS NOT NULL
+)
+, buyer_counts AS (
+  SELECT `cst_id`, COUNT(`ord_id`) AS order_count
+  FROM march_orders
+  GROUP BY `cst_id`
+  HAVING COUNT(`ord_id`) >= 2
+)
+SELECT ROUND(try_divide(100.0 * COUNT(DISTINCT buyer_counts.cst_id),COUNT(DISTINCT march_orders.cst_id)), 1) AS pct_buyers_at_least_twice
+FROM march_orders
+LEFT JOIN buyer_counts ON march_orders.cst_id = buyer_counts.cst_id;",
+metadata,revenue_channel_month-1,revenue_channel_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"WITH gross AS (
+  SELECT 
+    `ord_hdr`.`ord_id`,
+    SUM(`ord_ln`.`qty` * `ord_ln`.`prc` * (1 - try_divide(`ord_ln`.`dsc`,100))) AS gross_revenue
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  JOIN `lakeshore_context`.`documented`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+  WHERE `ord_hdr`.`chn` ILIKE '%P%'
+    AND `ord_hdr`.`sts` = 'S'
+    AND `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'
+  GROUP BY `ord_hdr`.`ord_id`
+), refunds AS (
+  SELECT 
+    `ord_hdr`.`ord_id`,
+    COALESCE(try_divide(SUM(`rfd`.`rf_amt`),100), 0) AS refund_amt
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  LEFT JOIN `lakeshore_context`.`documented`.`rfd` ON `ord_hdr`.`ord_id` = `rfd`.`ord_id`
+  WHERE `ord_hdr`.`chn` ILIKE '%P%'
+    AND `ord_hdr`.`sts` = 'S'
+    AND `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'
+  GROUP BY `ord_hdr`.`ord_id`
+)
+SELECT SUM(gross.gross_revenue - refunds.refund_amt) AS net_revenue_dollars
+FROM gross
+JOIN refunds ON gross.ord_id = refunds.ord_id;",
+metadata,revenue_channel_month-2,revenue_channel_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT 
+  SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100.0))) - COALESCE(try_divide(SUM(rfd.rf_amt),100.0), 0) AS net_revenue_dollars
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+JOIN `lakeshore_context`.`documented`.`ord_ln` ON ord_hdr.ord_id = ord_ln.ord_id
+LEFT JOIN `lakeshore_context`.`documented`.`rfd` ON ord_hdr.ord_id = rfd.ord_id
+WHERE ord_hdr.chn = 'W'
+  AND ord_hdr.sts = 'S'
+  AND ord_hdr.ord_ts >= '2026-03-01' AND ord_hdr.ord_ts < '2026-04-01';",
+metadata,revenue_new_customers-1,revenue_new_customers,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH march_customers AS (SELECT `cst_id` FROM `lakeshore_context`.`documented`.`cst` WHERE `sgn_dt` BETWEEN 20260301 AND 20260331), settled_orders AS (SELECT `ord_id` FROM `lakeshore_context`.`documented`.`ord_hdr` WHERE `cst_id` IN (SELECT `cst_id` FROM march_customers) AND `sts` = 'S' AND YEAR(`ord_ts`) = 2026 AND MONTH(`ord_ts`) = 3), gross_revenue AS (SELECT SUM(`qty` * `prc` * (1 - try_divide(`dsc`,100))) AS gross FROM `lakeshore_context`.`documented`.`ord_ln` WHERE `ord_id` IN (SELECT `ord_id` FROM settled_orders)), refunds AS (SELECT COALESCE(try_divide(SUM(`rf_amt`),100),0) AS refund FROM `lakeshore_context`.`documented`.`rfd` WHERE `ord_id` IN (SELECT `ord_id` FROM settled_orders)) SELECT COALESCE(gross_revenue.gross,0) - COALESCE(refunds.refund,0) AS net_revenue_dollars FROM gross_revenue CROSS JOIN refunds;",
+metadata,revenue_new_customers-2,revenue_new_customers,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"WITH may_customers AS (
+  SELECT cst_id
+  FROM lakeshore_context.documented.cst
+  WHERE sgn_dt BETWEEN 20260501 AND 20260531
+),
+may_orders AS (
+  SELECT ord_id
+  FROM lakeshore_context.documented.ord_hdr
+  WHERE cst_id IN (SELECT cst_id FROM may_customers)
+    AND ord_ts >= '2026-05-01' AND ord_ts < '2026-06-01'
+    AND sts = 'S'
+)
+SELECT 
+  COALESCE(SUM(ol.qty * ol.prc * (1 - try_divide(ol.dsc,100.0))), 0) - COALESCE(try_divide(SUM(rf.rf_amt),100.0), 0) AS net_revenue_dollars
+FROM lakeshore_context.documented.ord_ln ol
+JOIN may_orders mo ON ol.ord_id = mo.ord_id
+LEFT JOIN lakeshore_context.documented.rfd rf ON ol.ord_id = rf.ord_id
+WHERE ol.qty IS NOT NULL AND ol.prc IS NOT NULL AND ol.dsc IS NOT NULL",
+metadata,second_purchase-1,second_purchase,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"WITH ranked_orders AS (
+  SELECT 
+    `ord_hdr`.`cst_id`,
+    `ord_hdr`.`ord_ts`,
+    ROW_NUMBER() OVER (PARTITION BY `ord_hdr`.`cst_id` ORDER BY `ord_hdr`.`ord_ts`) AS rn
+  FROM `lakeshore_context`.`documented`.`ord_hdr`
+  WHERE `ord_hdr`.`sts` = 'S'
+)
+SELECT COUNT(DISTINCT `cst_id`) AS num_customers
+FROM ranked_orders
+WHERE rn = 2
+  AND `ord_ts` >= '2026-03-01' AND `ord_ts` < '2026-04-01';",
+metadata,second_purchase-2,second_purchase,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH ranked_orders AS (
+  SELECT 
+    ord_hdr.cst_id,
+    ord_hdr.ord_ts,
+    ROW_NUMBER() OVER (PARTITION BY ord_hdr.cst_id ORDER BY ord_hdr.ord_ts ASC) AS rn
+  FROM lakeshore_context.documented.ord_hdr
+  WHERE ord_hdr.sts = 'S'
+)
+SELECT COUNT(*) AS num_customers
+FROM ranked_orders
+WHERE rn = 2
+  AND YEAR(ord_ts) = 2026
+  AND MONTH(ord_ts) = 5",
+metadata,signups_between-1,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_customers
+FROM `lakeshore_context`.`documented`.`cst`
+WHERE `sgn_dt` BETWEEN 20260110 AND 20260209;",
+metadata,signups_between-2,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(*) AS sign_up_count
+FROM `lakeshore_context`.`documented`.`cst`
+WHERE `sgn_dt` BETWEEN 20260215 AND 20260315;",
+metadata,signups_with_orders-1,signups_with_orders,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT cst.cst_id
+  FROM `lakeshore_context`.`documented`.`cst` AS cst
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+    ON cst.cst_id = ord_hdr.cst_id
+  WHERE cst.sgn_dt BETWEEN 20260301 AND 20260331
+    AND ord_hdr.sts = 'S'
+  GROUP BY cst.cst_id
+  HAVING COUNT(ord_hdr.ord_id) >= 6
+) AS eligible_customers",
+metadata,signups_with_orders-2,signups_with_orders,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT cst.cst_id
+  FROM `lakeshore_context`.`documented`.`cst` AS cst
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+    ON cst.cst_id = ord_hdr.cst_id
+  WHERE cst.sgn_dt BETWEEN 20260501 AND 20260531
+    AND ord_hdr.sts = 'S'
+  GROUP BY cst.cst_id
+  HAVING COUNT(ord_hdr.ord_id) >= 4
+) AS eligible_customers",
+metadata,status_in_state-1,status_in_state,DONE,GOOD,,true,false,"SELECT COUNT(*) AS cancelled_orders_in_colorado
+FROM `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+JOIN `lakeshore_context`.`documented`.`cst` AS cst_2
+  ON ord_hdr.`cst_id` = cst_2.`cst_id`
+WHERE ord_hdr.`sts` = 'C'
+  AND cst_2.`stt` = 'CO'",
+metadata,status_in_state-2,status_in_state,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_orders_on_hold
+FROM `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+JOIN `lakeshore_context`.`documented`.`cst` AS cst
+  ON ord_hdr.`cst_id` = cst.`cst_id`
+WHERE cst.`stt` = 'OR'
+  AND ord_hdr.`sts` = 'H'",
+metadata,top_cities_with_revenue-1,top_cities_with_revenue,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"WITH city_revenue AS (
+  SELECT 
+    cst.cty AS city,
+    SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS gross_revenue
+  FROM `lakeshore_context`.`documented`.`ord_ln` ord_ln
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+  JOIN `lakeshore_context`.`documented`.`cst` cst ON ord_hdr.cst_id = cst.cst_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_hdr.ord_ts >= '2026-06-01' AND ord_hdr.ord_ts < '2026-07-01'
+    AND cst.cty IS NOT NULL
+  GROUP BY cst.cty
+)
+SELECT city, gross_revenue
+FROM (
+  SELECT city, gross_revenue, RANK() OVER (ORDER BY gross_revenue DESC) AS rk
+  FROM city_revenue
+)
+WHERE rk <= 3
+ORDER BY gross_revenue DESC",
+metadata,top_cities_with_revenue-2,top_cities_with_revenue,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH city_revenue AS (
+  SELECT
+    cst.cty AS city,
+    SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS gross_revenue
+  FROM `lakeshore_context`.`documented`.`ord_hdr` ord_hdr
+  JOIN `lakeshore_context`.`documented`.`cst` cst ON ord_hdr.cst_id = cst.cst_id
+  JOIN `lakeshore_context`.`documented`.`ord_ln` ord_ln ON ord_ln.ord_id = ord_hdr.ord_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_hdr.ord_ts >= '2026-03-01' AND ord_hdr.ord_ts < '2026-04-01'
+    AND cst.cty IS NOT NULL
+  GROUP BY cst.cty
+)
+SELECT city, gross_revenue
+FROM (
+  SELECT city, gross_revenue, RANK() OVER (ORDER BY gross_revenue DESC) AS rnk
+  FROM city_revenue
+)
+WHERE rnk <= 3
+ORDER BY gross_revenue DESC",
+metadata,top_product_with_units-1,top_product_with_units,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"WITH ranked_products AS (
+  SELECT 
+    prd.prd_nm,
+    SUM(ord_ln.qty) AS units_sold,
+    RANK() OVER (ORDER BY SUM(ord_ln.qty) DESC) AS rank
+  FROM 
+    `lakeshore_context`.`documented`.`ord_ln` ord_ln
+    JOIN `lakeshore_context`.`documented`.`ord_hdr` ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+    JOIN `lakeshore_context`.`documented`.`prd` prd ON ord_ln.prd_id = prd.prd_id
+  WHERE 
+    ord_hdr.sts = 'S'
+    AND ord_hdr.ord_ts >= '2026-06-01' AND ord_hdr.ord_ts < '2026-07-01'
+    AND prd.prd_nm IS NOT NULL
+    AND ord_ln.qty IS NOT NULL
+  GROUP BY prd.prd_nm
+)
+SELECT prd_nm, units_sold
+FROM ranked_products
+WHERE rank = 1;",
+metadata,top_product_with_units-2,top_product_with_units,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"WITH product_units AS (
+  SELECT 
+    prd.prd_nm,
+    SUM(ord_ln.qty) AS units_sold
+  FROM `lakeshore_context`.`documented`.`ord_ln` ord_ln
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+  JOIN `lakeshore_context`.`documented`.`prd` prd ON ord_ln.prd_id = prd.prd_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_hdr.ord_ts >= TIMESTAMP('2026-03-01 00:00:00')
+    AND ord_hdr.ord_ts < TIMESTAMP('2026-04-01 00:00:00')
+    AND ord_ln.prd_id IS NOT NULL
+  GROUP BY prd.prd_nm
+  HAVING units_sold IS NOT NULL
+)
+SELECT prd_nm, units_sold
+FROM (
+  SELECT prd_nm, units_sold, RANK() OVER (ORDER BY units_sold DESC) AS rank
+  FROM product_units
+)
+WHERE rank = 1;",
+metadata,value_not_settled-1,value_not_settled,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT SUM(`ord_ln`.`qty` * `ord_ln`.`prc` * (1 - try_divide(`ord_ln`.`dsc`,100))) AS total_value_after_discounts
+FROM `lakeshore_context`.`documented`.`ord_ln`
+JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'H'
+  AND `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'
+  AND `ord_ln`.`qty` IS NOT NULL
+  AND `ord_ln`.`prc` IS NOT NULL
+  AND `ord_ln`.`dsc` IS NOT NULL",
+metadata,value_not_settled-2,value_not_settled,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100.0))) AS total_cancelled_value_after_discounts
+FROM lakeshore_context.documented.ord_ln
+JOIN lakeshore_context.documented.ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+WHERE ord_hdr.sts = 'C'
+  AND ord_hdr.ord_ts >= TIMESTAMP('2026-03-01')
+  AND ord_hdr.ord_ts < TIMESTAMP('2026-04-01')
+  AND ord_ln.qty IS NOT NULL
+  AND ord_ln.prc IS NOT NULL
+  AND ord_ln.dsc IS NOT NULL;",
+metric views,customers_over_amount-1,customers_over_amount,DONE,GOOD,,true,false,"SELECT COUNT(*) AS `num_customers`
+FROM (
+  SELECT `customer_id`, MEASURE(`net_revenue`) AS `total_revenue`
+  FROM `lakeshore_context`.`documented`.`sales_metrics`
+  WHERE `state` = 'CO' AND `customer_id` IS NOT NULL AND `state` IS NOT NULL
+  GROUP BY ALL
+  HAVING MEASURE(`net_revenue`) > 3000
+)",
+metric views,customers_over_amount-2,customers_over_amount,DONE,GOOD,,true,false,"SELECT COUNT(*) AS `oregon_customers_above_3000`
+FROM (
+  SELECT `customer_id`
+  FROM `lakeshore_context`.`documented`.`sales_metrics`
+  WHERE `state` = 'OR' AND `customer_id` IS NOT NULL AND `state` IS NOT NULL
+  GROUP BY ALL
+  HAVING MEASURE(`net_revenue`) > 3000
+)",
+metric views,customers_with_tickets-1,customers_with_tickets,DONE,GOOD,,true,false,SELECT COUNT(DISTINCT `tkt`.`cst_id`) AS `distinct_customers` FROM `lakeshore_context`.`documented`.`tkt` JOIN `lakeshore_context`.`documented`.`cst` ON `tkt`.`cst_id` = `cst`.`cst_id` WHERE `cst`.`stt` = 'CO' AND `tkt`.`cst_id` IS NOT NULL,
+metric views,customers_with_tickets-2,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT `tkt`.`cst_id`) AS `distinct_customers_in_oregon_with_support_ticket`
+FROM `lakeshore_context`.`documented`.`tkt`
+JOIN `lakeshore_context`.`documented`.`cst` ON `tkt`.`cst_id` = `cst`.`cst_id`
+WHERE `cst`.`stt` = 'OR'",
+metric views,discounts_given-1,discounts_given,DONE,GOOD,,true,false,SELECT MEASURE(`discount_given`) AS `total_discount_given` FROM `lakeshore_context`.`documented`.`sales_metrics` WHERE `order_date` >= '2026-06-01' AND `order_date` < '2026-07-01' GROUP BY ALL,
+metric views,discounts_given-2,discounts_given,DONE,GOOD,,true,false,"SELECT MEASURE(`discount_given`) AS `total_discount_dollars` 
+FROM `lakeshore_context`.`documented`.`sales_metrics` 
+WHERE `order_date` >= '2026-03-01' AND `order_date` <= '2026-03-31' AND `status` = 'settled' 
+GROUP BY ALL",
+metric views,low_reviews-1,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS reviews_2_or_fewer
+FROM `lakeshore_context`.`documented`.`rvw` AS rvw
+JOIN `lakeshore_context`.`documented`.`prd` AS prd
+  ON rvw.`prd_id` = prd.`prd_id`
+WHERE prd.`cat` = 'Camping' AND rvw.`rtg` <= 2",
+metric views,low_reviews-2,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS review_count
+FROM `lakeshore_context`.`documented`.`rvw` AS r
+JOIN `lakeshore_context`.`documented`.`prd` AS p ON r.`prd_id` = p.`prd_id`
+WHERE p.`cat` = 'Apparel' AND r.`rtg` IN (1, 2)",
+metric views,net_revenue_month-1,net_revenue_month,DONE,GOOD,,true,false,"SELECT MEASURE(`net_revenue`) AS `net_revenue`
+FROM `lakeshore_context`.`documented`.`sales_metrics`
+WHERE `order_month` >= '2026-06-01' AND `order_month` < '2026-07-01'
+GROUP BY ALL",
+metric views,net_revenue_month-2,net_revenue_month,DONE,GOOD,,true,false,"SELECT MEASURE(`net_revenue`) AS `net_revenue`
+FROM `lakeshore_context`.`documented`.`sales_metrics`
+WHERE `order_month` >= '2026-03-01' AND `order_month` < '2026-04-01'
+GROUP BY ALL",
+metric views,orders_by_customer-1,orders_by_customer,DONE,GOOD,,true,false,"SELECT `customer_id`, MEASURE(`orders`) AS `orders_placed`
+FROM `lakeshore_context`.`documented`.`sales_metrics`
+WHERE `customer_id` = 'C00012'
+GROUP BY ALL",
+metric views,orders_by_customer-2,orders_by_customer,DONE,GOOD,,true,false,SELECT MEASURE(`orders`) AS `total_orders` FROM `lakeshore_context`.`documented`.`sales_metrics` WHERE `customer_id` = 'C00057' GROUP BY ALL,
+metric views,orders_many_categories-1,orders_many_categories,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"SELECT COUNT(*) AS num_orders
+FROM (
+  SELECT ord_hdr.ord_id
+  FROM lakeshore_context.documented.ord_hdr
+  JOIN lakeshore_context.documented.ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+  JOIN lakeshore_context.documented.prd ON ord_ln.prd_id = prd.prd_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_hdr.ord_ts >= '2026-06-01' AND ord_hdr.ord_ts < '2026-07-01'
+    AND prd.cat IS NOT NULL
+  GROUP BY ord_hdr.ord_id
+  HAVING COUNT(DISTINCT prd.cat) >= 3
+) AS filtered_orders",
+metric views,orders_many_categories-2,orders_many_categories,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH order_category_counts AS (SELECT `customer_id`, `order_date`, COUNT(DISTINCT `category`) AS `category_count` FROM `lakeshore_context`.`documented`.`product_metrics` WHERE `order_date` >= '2026-03-01' AND `order_date` < '2026-04-01' AND `status` = 'settled' GROUP BY `customer_id`, `order_date`) SELECT COUNT(*) AS `settled_orders_with_2_or_more_categories` FROM order_category_counts WHERE `category_count` >= 2",
+metric views,orders_on_day-1,orders_on_day,DONE,GOOD,,true,false,"SELECT MEASURE(`orders`) AS `orders_placed`
+FROM `lakeshore_context`.`documented`.`sales_metrics`
+WHERE `order_date` = '2026-02-21'
+GROUP BY ALL",
+metric views,orders_on_day-3,orders_on_day,DONE,GOOD,,true,false,"SELECT MEASURE(`orders`) AS `orders_placed`
+FROM `lakeshore_context`.`documented`.`sales_metrics`
+WHERE `order_date` = '2026-04-18'
+GROUP BY ALL",
+metric views,orders_with_status-1,orders_with_status,DONE,GOOD,,true,false,"SELECT MEASURE(`orders`) AS `cancelled_orders`
+FROM `lakeshore_context`.`documented`.`sales_metrics`
+WHERE `status` = 'cancelled'
+GROUP BY ALL",
+metric views,orders_with_status-2,orders_with_status,DONE,GOOD,,true,false,"SELECT COUNT(*) AS on_hold_orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE `sts` = 'H'",
+metric views,refunds_issued_in_month-1,refunds_issued_in_month,DONE,GOOD,,true,false,"SELECT MEASURE(`refunds_issued`) AS `refunds_issued`
+FROM `lakeshore_context`.`documented`.`refund_metrics`
+WHERE `refund_date` >= '2026-06-01' AND `refund_date` <= '2026-06-30' AND `refund_date` IS NOT NULL
+GROUP BY ALL",
+metric views,refunds_issued_in_month-2,refunds_issued_in_month,DONE,GOOD,,true,false,SELECT MEASURE(`refunds_issued`) AS `refunds_issued` FROM `lakeshore_context`.`documented`.`refund_metrics` WHERE `refund_date` >= '2026-03-01' AND `refund_date` <= '2026-03-31' AND `refund_date` IS NOT NULL GROUP BY ALL,
+metric views,refunds_of_earlier_orders-1,refunds_of_earlier_orders,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT try_divide(SUM(`rfd`.`rf_amt`),100.0) AS `refunds_on_prior_orders` FROM `lakeshore_context`.`documented`.`rfd` AS `rfd` JOIN `lakeshore_context`.`documented`.`ord_hdr` AS `ord` ON `rfd`.`ord_id` = `ord`.`ord_id` WHERE `rfd`.`rfd_ts` >= '2026-06-01' AND `rfd`.`rfd_ts` < '2026-07-01' AND `ord`.`ord_ts` < '2026-06-01'",
+metric views,refunds_of_earlier_orders-2,refunds_of_earlier_orders,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT try_divide(SUM(`r`.`rf_amt`),100) AS `total_refund_amount` FROM `lakeshore_context`.`documented`.`rfd` AS `r` JOIN `lakeshore_context`.`documented`.`ord_hdr` AS `o` ON `r`.`ord_id` = `o`.`ord_id` WHERE `r`.`rfd_ts` >= '2026-05-01' AND `r`.`rfd_ts` < '2026-06-01' AND `o`.`ord_ts` < '2026-05-01'",
+metric views,repeat_buyer_share-1,repeat_buyer_share,DONE,GOOD,,true,false,"WITH june_customers AS (SELECT `customer_id`, MEASURE(`settled_orders`) AS `settled_orders_count` FROM `lakeshore_context`.`documented`.`sales_metrics` WHERE `order_month` = '2026-06-01' AND `status` = 'settled' GROUP BY `customer_id`) SELECT ROUND(try_divide(100.0 * SUM(CASE WHEN `settled_orders_count` >= 2 THEN 1 ELSE 0 END),COUNT(*)), 1) AS `percentage_with_2_or_more_settled_orders` FROM june_customers",
+metric views,repeat_buyer_share-2,repeat_buyer_share,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH buyer_orders AS (SELECT `customer_id`, MEASURE(`settled_orders`) AS `orders_in_month` FROM `lakeshore_context`.`documented`.`sales_metrics` WHERE `order_month` = '2026-03-01' GROUP BY ALL) SELECT ROUND(try_divide(100.0 * SUM(CASE WHEN `orders_in_month` >= 2 THEN 1 ELSE 0 END),COUNT(*)), 1) AS `pct_buyers_at_least_twice` FROM buyer_orders",
+metric views,revenue_channel_month-1,revenue_channel_month,DONE,GOOD,,true,false,SELECT MEASURE(`net_revenue`) AS `phone_revenue_june_2026` FROM `lakeshore_context`.`documented`.`sales_metrics` WHERE `channel` = 'phone' AND `order_date` >= '2026-06-01' AND `order_date` <= '2026-06-30' GROUP BY ALL,
+metric views,revenue_channel_month-2,revenue_channel_month,DONE,GOOD,,true,false,"SELECT MEASURE(`net_revenue`) AS `revenue_dollars`
+FROM `lakeshore_context`.`documented`.`sales_metrics`
+WHERE `order_date` >= '2026-03-01' AND `order_date` < '2026-04-01' AND `channel` = 'web'
+GROUP BY ALL",
+metric views,revenue_new_customers-1,revenue_new_customers,DONE,GOOD,,true,false,"SELECT MEASURE(`net_revenue`) AS `net_revenue_march_2026_same_month_signup`
+FROM `lakeshore_context`.`documented`.`sales_metrics`
+WHERE `order_date` >= '2026-03-01' AND `order_date` <= '2026-03-31'
+  AND `signup_date` >= '2026-03-01' AND `signup_date` <= '2026-03-31'
+GROUP BY ALL",
+metric views,revenue_new_customers-2,revenue_new_customers,DONE,GOOD,,true,false,"SELECT MEASURE(`net_revenue`) AS `net_revenue_may_2026_customers_signed_up_may_2026` 
+FROM `lakeshore_context`.`documented`.`sales_metrics` 
+WHERE `order_date` >= '2026-05-01' AND `order_date` <= '2026-05-31' 
+  AND `signup_date` >= '2026-05-01' AND `signup_date` <= '2026-05-31' 
+GROUP BY ALL",
+metric views,second_purchase-1,second_purchase,DONE,GOOD,,true,false,"WITH ranked_orders AS (
+  SELECT
+    `customer_id`,
+    `order_date`,
+    ROW_NUMBER() OVER (PARTITION BY `customer_id` ORDER BY `order_date` ASC) AS `order_rank`
+  FROM `lakeshore_context`.`documented`.`sales_metrics`
+  WHERE `status` = 'settled' AND `order_date` IS NOT NULL
+)
+SELECT COUNT(DISTINCT `customer_id`) AS `customers_with_second_order_in_march_2026`
+FROM ranked_orders
+WHERE `order_rank` = 2
+  AND `order_date` >= '2026-03-01' AND `order_date` <= '2026-03-31'",
+metric views,second_purchase-2,second_purchase,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH ranked_orders AS (
+  SELECT 
+    ord_hdr.cst_id, 
+    ord_hdr.ord_id, 
+    ord_hdr.ord_ts, 
+    ROW_NUMBER() OVER (PARTITION BY ord_hdr.cst_id ORDER BY ord_hdr.ord_ts ASC) AS order_rank
+  FROM lakeshore_context.documented.ord_hdr
+  WHERE ord_hdr.sts = 'S' AND ord_hdr.ord_ts IS NOT NULL AND ord_hdr.cst_id IS NOT NULL
+)
+SELECT COUNT(DISTINCT ranked_orders.cst_id) AS customers_with_second_order_in_may_2026
+FROM ranked_orders
+WHERE order_rank = 2
+  AND ranked_orders.ord_ts >= '2026-05-01' AND ranked_orders.ord_ts < '2026-06-01'",
+metric views,signups_between-1,signups_between,DONE,GOOD,,true,false,"SELECT MEASURE(`customers`) AS `customers_signed_up`
+FROM `lakeshore_context`.`documented`.`customer_metrics`
+WHERE `signup_date` BETWEEN '2026-01-10' AND '2026-02-09'
+GROUP BY ALL",
+metric views,signups_between-2,signups_between,DONE,GOOD,,true,false,"SELECT MEASURE(`customers`) AS `signups`
+FROM `lakeshore_context`.`documented`.`customer_metrics`
+WHERE `signup_date` BETWEEN '2026-02-15' AND '2026-03-15'
+GROUP BY ALL",
+metric views,signups_with_orders-1,signups_with_orders,DONE,GOOD,,true,false,"SELECT COUNT(*) AS customers_with_6_or_more_settled_orders
+FROM (
+  SELECT `customer_id`, MEASURE(`settled_orders`) AS settled_orders
+  FROM `lakeshore_context`.`documented`.`sales_metrics`
+  WHERE `signup_date` >= '2026-03-01' AND `signup_date` <= '2026-03-31'
+  GROUP BY ALL
+  HAVING settled_orders >= 6
+)",
+metric views,signups_with_orders-2,signups_with_orders,DONE,GOOD,,true,false,"SELECT COUNT(*) AS customers_with_4_or_more_settled_orders
+FROM (
+  SELECT `customer_id`
+  FROM `lakeshore_context`.`documented`.`sales_metrics`
+  WHERE `signup_date` >= '2026-05-01' AND `signup_date` <= '2026-05-31'
+    AND `customer_id` IS NOT NULL AND `signup_date` IS NOT NULL
+  GROUP BY ALL
+  HAVING MEASURE(`settled_orders`) >= 4
+)",
+metric views,status_in_state-1,status_in_state,DONE,GOOD,,true,false,"SELECT MEASURE(`orders`) AS `cancelled_orders_in_CO`
+FROM `lakeshore_context`.`documented`.`sales_metrics`
+WHERE `state` = 'CO' AND `status` = 'cancelled'
+GROUP BY ALL",
+metric views,status_in_state-2,status_in_state,DONE,GOOD,,true,false,"SELECT COUNT(*) AS orders_on_hold
+FROM `lakeshore_context`.`documented`.`ord_hdr` AS o
+JOIN `lakeshore_context`.`documented`.`cst` AS c
+  ON o.`cst_id` = c.`cst_id`
+WHERE c.`stt` = 'OR' AND o.`sts` = 'H'",
+metric views,top_cities_with_revenue-1,top_cities_with_revenue,DONE,GOOD,,true,false,"WITH ranked_cities AS (
+  SELECT
+    `city`,
+    MEASURE(`gross_revenue`) AS `gross_revenue`,
+    RANK() OVER (ORDER BY MEASURE(`gross_revenue`) DESC) AS `revenue_rank`
+  FROM `lakeshore_context`.`documented`.`sales_metrics`
+  WHERE `order_month` >= '2026-06-01' AND `order_month` < '2026-07-01' AND `city` IS NOT NULL
+  GROUP BY ALL
+)
+SELECT `city`, `gross_revenue`
+FROM ranked_cities
+WHERE `revenue_rank` <= 3
+ORDER BY `gross_revenue` DESC",
+metric views,top_cities_with_revenue-2,top_cities_with_revenue,DONE,GOOD,,true,false,"WITH ranked AS (
+  SELECT
+    `city`,
+    MEASURE(`gross_revenue`) AS `gross_revenue`,
+    RANK() OVER (ORDER BY MEASURE(`gross_revenue`) DESC) AS `rank`
+  FROM `lakeshore_context`.`documented`.`sales_metrics`
+  WHERE `order_date` >= '2026-03-01' AND `order_date` < '2026-04-01'
+    AND `city` IS NOT NULL
+  GROUP BY ALL
+)
+SELECT `city`, `gross_revenue`
+FROM ranked
+WHERE `rank` <= 3
+ORDER BY `gross_revenue` DESC",
+metric views,top_product_with_units-1,top_product_with_units,DONE,GOOD,,true,false,"WITH ranked_products AS (
+  SELECT
+    `product_name`,
+    MEASURE(`units_sold`) AS `units_sold`,
+    RANK() OVER (ORDER BY MEASURE(`units_sold`) DESC) AS `rank`
+  FROM `lakeshore_context`.`documented`.`product_metrics`
+  WHERE `order_date` >= '2026-06-01' AND `order_date` < '2026-07-01' AND `product_name` IS NOT NULL
+  GROUP BY ALL
+)
+SELECT `product_name`, `units_sold`
+FROM ranked_products
+WHERE `rank` = 1",
+metric views,top_product_with_units-2,top_product_with_units,DONE,GOOD,,true,false,"WITH ranked_products AS (
+  SELECT
+    `product_name`,
+    MEASURE(`units_sold`) AS `units_sold`,
+    RANK() OVER (ORDER BY MEASURE(`units_sold`) DESC) AS `rank_units_sold`
+  FROM `lakeshore_context`.`documented`.`product_metrics`
+  WHERE `order_date` >= '2026-03-01' AND `order_date` < '2026-04-01' AND `product_name` IS NOT NULL
+  GROUP BY ALL
+)
+SELECT `product_name`, `units_sold`
+FROM ranked_products
+WHERE `rank_units_sold` = 1;",
+metric views,value_not_settled-1,value_not_settled,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT SUM(`ord_ln`.`qty` * `ord_ln`.`prc` * (1 - try_divide(`ord_ln`.`dsc`,100))) AS `total_gross_revenue_on_hold_june_2026` FROM `lakeshore_context`.`documented`.`ord_hdr` JOIN `lakeshore_context`.`documented`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id` WHERE `ord_hdr`.`sts` = 'H' AND `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'",
+metric views,value_not_settled-2,value_not_settled,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT SUM(`ord_ln`.`qty` * `ord_ln`.`prc` * (1 - try_divide(`ord_ln`.`dsc`,100))) AS `cancelled_gross_revenue_march_2026` FROM `lakeshore_context`.`documented`.`ord_hdr` JOIN `lakeshore_context`.`documented`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id` WHERE `ord_hdr`.`sts` = 'C' AND `ord_hdr`.`ord_ts` >= '2026-03-01' AND `ord_hdr`.`ord_ts` < '2026-04-01'",
+names,customers_over_amount-1,customers_over_amount,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INSTRUCTION_COMPLIANCE_OR_MISSING_BUSINESS_LOGIC",false,false,"SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT cst.cst_id, SUM(ord_ln.prc * ord_ln.qty) AS total_revenue
+  FROM lakeshore_context.bare.cst
+  JOIN lakeshore_context.bare.ord_hdr ON cst.cst_id = ord_hdr.cst_id
+  JOIN lakeshore_context.bare.ord_ln ON ord_hdr.ord_id = ord_ln.ord_id
+  WHERE cst.stt = 'CO'
+    AND ord_ln.prc IS NOT NULL
+    AND ord_ln.qty IS NOT NULL
+  GROUP BY cst.cst_id
+  HAVING SUM(ord_ln.prc * ord_ln.qty) > 3000
+) AS high_value_customers;",
+names,customers_over_amount-2,customers_over_amount,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INSTRUCTION_COMPLIANCE_OR_MISSING_BUSINESS_LOGIC",false,false,"SELECT COUNT(*) AS customer_count
+FROM (
+  SELECT `cst`.`cst_id`, SUM(`ord_ln`.`qty` * `ord_ln`.`prc`) AS total_revenue
+  FROM `lakeshore_context`.`bare`.`cst`
+  JOIN `lakeshore_context`.`bare`.`ord_hdr` ON `cst`.`cst_id` = `ord_hdr`.`cst_id`
+  JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+  WHERE `cst`.`stt` = 'OR'
+    AND `ord_ln`.`prc` IS NOT NULL
+    AND `cst`.`stt` IS NOT NULL
+  GROUP BY `cst`.`cst_id`
+  HAVING SUM(`ord_ln`.`qty` * `ord_ln`.`prc`) > 3000
+) AS filtered_customers;",
+names,customers_with_tickets-1,customers_with_tickets,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"SELECT COUNT(DISTINCT `cst`.`cst_id`) AS num_customers
+FROM `lakeshore_context`.`bare`.`cst`
+JOIN `lakeshore_context`.`bare`.`tkt` ON `cst`.`cst_id` = `tkt`.`cst_id`
+WHERE `cst`.`stt` ILIKE '%Colorado%'
+  AND `cst`.`cst_id` IS NOT NULL
+  AND `cst`.`stt` IS NOT NULL",
+names,customers_with_tickets-2,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT c.`cst_id`) AS distinct_customers_or_support
+FROM `lakeshore_context`.`bare`.`cst` c
+JOIN `lakeshore_context`.`bare`.`tkt` t
+  ON c.`cst_id` = t.`cst_id`
+WHERE c.`stt` = 'OR'
+  AND c.`cst_id` IS NOT NULL
+  AND c.`stt` IS NOT NULL",
+names,discounts_given-1,discounts_given,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT SUM(`ord_ln`.`dsc`) AS total_discount
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'S'
+  AND `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'
+  AND `ord_ln`.`dsc` IS NOT NULL",
+names,discounts_given-2,discounts_given,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT SUM(`ord_ln`.`dsc` * `ord_ln`.`qty`) AS total_discount_dollars
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'S'
+  AND `ord_hdr`.`ord_ts` >= '2026-03-01' AND `ord_hdr`.`ord_ts` < '2026-04-01'
+  AND `ord_ln`.`dsc` IS NOT NULL
+  AND `ord_ln`.`qty` IS NOT NULL;",
+names,low_reviews-1,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_reviews
+FROM `lakeshore_context`.`bare`.`rvw` r
+JOIN `lakeshore_context`.`bare`.`prd` p ON r.`prd_id` = p.`prd_id`
+WHERE p.`cat` = 'Camping' AND r.`rtg` <= 2;",
+names,low_reviews-2,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS review_count
+FROM `lakeshore_context`.`bare`.`rvw` r
+JOIN `lakeshore_context`.`bare`.`prd` p ON r.`prd_id` = p.`prd_id`
+WHERE p.`cat` = 'Apparel'
+  AND r.`rtg` IN (1, 2)
+  AND r.`rtg` IS NOT NULL
+  AND p.`cat` IS NOT NULL",
+names,net_revenue_month-1,net_revenue_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH sales AS (
+  SELECT SUM(ol.qty * ol.prc) AS total_sales
+  FROM `lakeshore_context`.`bare`.`ord_hdr` oh
+  JOIN `lakeshore_context`.`bare`.`ord_ln` ol ON oh.ord_id = ol.ord_id
+  WHERE oh.ord_ts IS NOT NULL
+    AND DATE_TRUNC('MONTH', oh.ord_ts) = DATE_TRUNC('MONTH', CAST('2026-06-01' AS DATE))
+),
+refunds AS (
+  SELECT SUM(rf.rf_amt) AS total_refunds
+  FROM `lakeshore_context`.`bare`.`rfd` rf
+  WHERE rf.rfd_ts IS NOT NULL
+    AND DATE_TRUNC('MONTH', rf.rfd_ts) = DATE_TRUNC('MONTH', CAST('2026-06-01' AS DATE))
+)
+SELECT COALESCE(s.total_sales, 0) - COALESCE(r.total_refunds, 0) AS net_revenue
+FROM sales s, refunds r;",
+names,net_revenue_month-2,net_revenue_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH sales AS (
+  SELECT SUM(`total_amount`) AS total_sales
+  FROM `lakeshore_context`.`bare`.`sales_export`
+  WHERE `order_date` >= DATE('2026-03-01') AND `order_date` <= DATE('2026-03-31')
+),
+refunds AS (
+  SELECT SUM(`rf_amt`) AS total_refunds
+  FROM `lakeshore_context`.`bare`.`rfd`
+  WHERE `rfd_ts` >= TIMESTAMP('2026-03-01') AND `rfd_ts` <= TIMESTAMP('2026-03-31')
+)
+SELECT COALESCE(s.total_sales,0) - COALESCE(r.total_refunds,0) AS net_revenue
+FROM sales s, refunds r;",
+names,orders_by_customer-1,orders_by_customer,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT `ord_id`) AS order_count
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+WHERE `cst_id` = 'C00012'",
+names,orders_by_customer-2,orders_by_customer,DONE,GOOD,,true,false,SELECT COUNT(*) AS total_orders FROM `lakeshore_context`.`bare`.`ord_hdr` WHERE `cst_id` = 'C00057',
+names,orders_many_categories-1,orders_many_categories,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"SELECT COUNT(*) AS num_orders
+FROM (
+  SELECT `ord_hdr`.`ord_id`
+  FROM `lakeshore_context`.`bare`.`ord_hdr`
+  JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+  JOIN `lakeshore_context`.`bare`.`prd` ON `ord_ln`.`prd_id` = `prd`.`prd_id`
+  WHERE `ord_hdr`.`sts` = 'S'
+    AND `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'
+    AND `prd`.`cat` IS NOT NULL
+  GROUP BY `ord_hdr`.`ord_id`
+  HAVING COUNT(DISTINCT `prd`.`cat`) >= 3
+) AS filtered_orders;",
+names,orders_many_categories-2,orders_many_categories,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT COUNT(*) AS settled_order_count
+FROM (
+  SELECT oh.ord_id
+  FROM `lakeshore_context`.`bare`.`ord_hdr` oh
+  JOIN `lakeshore_context`.`bare`.`ord_ln` ol ON oh.ord_id = ol.ord_id
+  JOIN `lakeshore_context`.`bare`.`prd` p ON ol.prd_id = p.prd_id
+  WHERE oh.sts = 'S'
+    AND oh.ord_ts >= '2026-03-01' AND oh.ord_ts < '2026-04-01'
+  GROUP BY oh.ord_id
+  HAVING COUNT(DISTINCT p.cat) >= 2
+)",
+names,orders_on_day-1,orders_on_day,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT COUNT(*) AS order_count
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+WHERE ord_hdr.ord_ts IS NOT NULL
+  AND DATE(ord_hdr.ord_ts) = '2026-02-21';",
+names,orders_on_day-3,orders_on_day,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT COUNT(*) AS order_count
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+WHERE DATE_TRUNC('DAY', `ord_ts`) = DATE('2026-04-18')",
+names,orders_with_status-1,orders_with_status,DONE,GOOD,,true,false,SELECT COUNT(*) AS cancelled_orders_count FROM `lakeshore_context`.`bare`.`ord_hdr` WHERE `sts` = 'C' AND `sts` IS NOT NULL;,
+names,orders_with_status-2,orders_with_status,DONE,GOOD,,true,false,SELECT COUNT(*) AS on_hold_order_count FROM `lakeshore_context`.`bare`.`ord_hdr` WHERE `sts` = 'H' AND `sts` IS NOT NULL,
+names,refunds_issued_in_month-1,refunds_issued_in_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,SELECT COUNT(*) AS refund_count FROM `lakeshore_context`.`bare`.`rfd` WHERE `rfd_ts` >= '2026-06-01' AND `rfd_ts` < '2026-07-01' AND `rfd_ts` IS NOT NULL;,
+names,refunds_issued_in_month-2,refunds_issued_in_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT COUNT(*) AS refund_count
+FROM `lakeshore_context`.`bare`.`rfd`
+WHERE rfd.rfd_ts >= CAST('2026-03-01' AS TIMESTAMP)
+  AND rfd.rfd_ts < CAST('2026-04-01' AS TIMESTAMP)",
+names,refunds_of_earlier_orders-1,refunds_of_earlier_orders,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_OTHER",false,false,"SELECT SUM(`rf_amt`) AS refunded_amount_prior_months
+FROM `lakeshore_context`.`bare`.`rfd` r
+JOIN `lakeshore_context`.`bare`.`ord_hdr` o ON r.`ord_id` = o.`ord_id`
+WHERE r.`rfd_ts` >= '2026-06-01' AND r.`rfd_ts` < '2026-07-01'
+  AND o.`ord_ts` < '2026-06-01'",
+names,refunds_of_earlier_orders-2,refunds_of_earlier_orders,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"SELECT SUM(`rfd`.`rf_amt`) AS total_refunded_dollars
+FROM `lakeshore_context`.`bare`.`rfd` AS rfd
+JOIN `lakeshore_context`.`bare`.`ord_hdr` AS ord_hdr ON rfd.`ord_id` = ord_hdr.`ord_id`
+WHERE rfd.`rfd_ts` >= '2026-05-01' AND rfd.`rfd_ts` < '2026-06-01'
+  AND ord_hdr.`ord_ts` < '2026-05-01'
+  AND rfd.`rf_amt` IS NOT NULL
+  AND ord_hdr.`ord_ts` IS NOT NULL;",
+names,repeat_buyer_share-1,repeat_buyer_share,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH settled_orders AS (SELECT `cst_id`, COUNT(*) AS order_count FROM `lakeshore_context`.`bare`.`ord_hdr` WHERE `sts` = 'S' AND `ord_ts` >= '2026-06-01' AND `ord_ts` < '2026-07-01' AND `cst_id` IS NOT NULL GROUP BY `cst_id`) SELECT ROUND(try_divide(100.0 * SUM(CASE WHEN order_count >= 2 THEN 1 ELSE 0 END),COUNT(*)), 1) AS pct_two_or_more_settled_orders FROM settled_orders",
+names,repeat_buyer_share-2,repeat_buyer_share,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"WITH march_orders AS (SELECT `cst_id`, COUNT(`ord_id`) AS order_count FROM `lakeshore_context`.`bare`.`ord_hdr` WHERE `ord_ts` >= '2026-03-01' AND `ord_ts` < '2026-04-01' AND `cst_id` IS NOT NULL GROUP BY `cst_id`) SELECT ROUND(try_divide(100.0 * SUM(CASE WHEN order_count >= 2 THEN 1 ELSE 0 END),COUNT(*)), 1) AS pct_buyers_at_least_twice FROM march_orders;",
+names,revenue_channel_month-1,revenue_channel_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"SELECT COALESCE(SUM(`ord_ln`.`prc` * `ord_ln`.`qty`), 0) AS revenue FROM `lakeshore_context`.`bare`.`ord_hdr` JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id` WHERE LOWER(`ord_hdr`.`chn`) LIKE '%phone%' AND `ord_hdr`.`ord_ts` >= CAST('2026-06-01' AS TIMESTAMP) AND `ord_hdr`.`ord_ts` < CAST('2026-07-01' AS TIMESTAMP)",
+names,revenue_channel_month-2,revenue_channel_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INSTRUCTION_COMPLIANCE_OR_MISSING_BUSINESS_LOGIC",false,false,"SELECT SUM(`ord_ln`.`qty` * `ord_ln`.`prc`) AS revenue_dollars
+FROM `lakeshore_context`.`bare`.`ord_ln`
+JOIN `lakeshore_context`.`bare`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+WHERE `ord_hdr`.`chn` = 'W'
+  AND `ord_hdr`.`ord_ts` >= '2026-03-01' AND `ord_hdr`.`ord_ts` < '2026-04-01'
+  AND `ord_ln`.`prc` IS NOT NULL
+  AND `ord_ln`.`qty` IS NOT NULL",
+names,revenue_new_customers-1,revenue_new_customers,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"WITH march_signups AS (
+  SELECT `cst_id`
+  FROM `lakeshore_context`.`bare`.`cst`
+  WHERE DATE_TRUNC('MONTH', TO_DATE(CAST(`sgn_dt` AS STRING), 'yyyyMMdd')) = DATE('2026-03-01')
+),
+march_orders AS (
+  SELECT `ord_hdr`.`ord_id`, `ord_hdr`.`cst_id`, `ord_hdr`.`ord_ts`
+  FROM `lakeshore_context`.`bare`.`ord_hdr`
+  JOIN march_signups ON `ord_hdr`.`cst_id` = march_signups.`cst_id`
+  WHERE DATE_TRUNC('MONTH', `ord_hdr`.`ord_ts`) = DATE('2026-03-01')
+),
+sales AS (
+  SELECT `march_orders`.`ord_id`, SUM(`ord_ln`.`prc` * `ord_ln`.`qty` - COALESCE(`ord_ln`.`dsc`,0)) AS total_sales
+  FROM `march_orders`
+  JOIN `lakeshore_context`.`bare`.`ord_ln` ON `march_orders`.`ord_id` = `ord_ln`.`ord_id`
+  GROUP BY `march_orders`.`ord_id`
+),
+refunds AS (
+  SELECT `rfd`.`ord_id`, SUM(`rfd`.`rf_amt`) AS total_refunds
+  FROM `lakeshore_context`.`bare`.`rfd`
+  WHERE DATE_TRUNC('MONTH', `rfd`.`rfd_ts`) = DATE('2026-03-01')
+  GROUP BY `rfd`.`ord_id`
+)
+SELECT SUM(sales.total_sales - COALESCE(refunds.total_refunds,0)) AS net_revenue
+FROM sales
+LEFT JOIN refunds ON sales.`ord_id` = refunds.`ord_id`;",
+names,revenue_new_customers-2,revenue_new_customers,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"WITH may_customers AS (
+  SELECT `cst_id`
+  FROM `lakeshore_context`.`bare`.`cst`
+  WHERE DATE_TRUNC('MONTH', TO_DATE(CAST(`sgn_dt` AS STRING), 'yyyyMMdd')) = DATE_TRUNC('MONTH', DATE('2026-05-01'))
+),
+may_orders AS (
+  SELECT `ord_id`
+  FROM `lakeshore_context`.`bare`.`ord_hdr`
+  WHERE DATE_TRUNC('MONTH', `ord_ts`) = DATE_TRUNC('MONTH', DATE('2026-05-01'))
+    AND `cst_id` IN (SELECT `cst_id` FROM may_customers)
+)
+SELECT 
+  COALESCE(SUM(ol.`qty` * ol.`prc` - ol.`dsc`), 0) - COALESCE(SUM(r.`rf_amt`), 0) AS net_revenue_dollars
+FROM `lakeshore_context`.`bare`.`ord_ln` ol
+LEFT JOIN `lakeshore_context`.`bare`.`rfd` r ON ol.`ord_id` = r.`ord_id` AND DATE_TRUNC('MONTH', r.`rfd_ts`) = DATE_TRUNC('MONTH', DATE('2026-05-01'))
+WHERE ol.`ord_id` IN (SELECT `ord_id` FROM may_orders)",
+names,second_purchase-1,second_purchase,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"WITH ranked_orders AS (
+  SELECT 
+    `cst_id`,
+    `ord_id`,
+    `ord_ts`,
+    ROW_NUMBER() OVER (PARTITION BY `cst_id` ORDER BY `ord_ts`) AS rn
+  FROM `lakeshore_context`.`bare`.`ord_hdr`
+  WHERE `sts` = 'C'
+)
+SELECT COUNT(DISTINCT `cst_id`) AS num_customers
+FROM ranked_orders
+WHERE rn = 2
+  AND DATE_TRUNC('MONTH', `ord_ts`) = DATE('2026-03-01')",
+names,second_purchase-2,second_purchase,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH ranked_orders AS (
+  SELECT 
+    `cst_id`,
+    `ord_id`,
+    `ord_ts`,
+    ROW_NUMBER() OVER (PARTITION BY `cst_id` ORDER BY `ord_ts`) AS rn
+  FROM `lakeshore_context`.`bare`.`ord_hdr`
+  WHERE `sts` = 'C'
+)
+SELECT COUNT(DISTINCT `cst_id`) AS num_customers
+FROM ranked_orders
+WHERE rn = 2
+  AND `ord_ts` >= '2026-05-01' AND `ord_ts` < '2026-06-01'",
+names,signups_between-1,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_customers
+FROM `lakeshore_context`.`bare`.`cst`
+WHERE `sgn_dt` BETWEEN 20260110 AND 20260209;",
+names,signups_between-2,signups_between,DONE,GOOD,,true,false,SELECT COUNT(*) AS sign_up_count FROM `lakeshore_context`.`bare`.`cst` WHERE `sgn_dt` BETWEEN 20260215 AND 20260315;,
+names,signups_with_orders-1,signups_with_orders,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT c.`cst_id`
+  FROM `lakeshore_context`.`bare`.`cst` c
+  JOIN `lakeshore_context`.`bare`.`ord_hdr` o ON c.`cst_id` = o.`cst_id`
+  WHERE DATE_TRUNC('MONTH', TO_DATE(CAST(c.`sgn_dt` AS STRING), 'yyyyMMdd')) = DATE_TRUNC('MONTH', DATE('2026-03-01'))
+    AND o.`sts` = 'S'
+  GROUP BY c.`cst_id`
+  HAVING COUNT(o.`ord_id`) >= 6
+) subquery",
+names,signups_with_orders-2,signups_with_orders,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_customers
+FROM (
+  SELECT c.`cst_id`
+  FROM `lakeshore_context`.`bare`.`cst` c
+  JOIN `lakeshore_context`.`bare`.`ord_hdr` o ON c.`cst_id` = o.`cst_id`
+  WHERE c.`sgn_dt` >= 20260501 AND c.`sgn_dt` < 20260601
+    AND o.`sts` = 'S'
+  GROUP BY c.`cst_id`
+  HAVING COUNT(o.`ord_id`) >= 4
+) sub",
+names,status_in_state-1,status_in_state,DONE,GOOD,,true,false,"SELECT COUNT(*) AS cancelled_orders_co
+FROM `lakeshore_context`.`bare`.`ord_hdr` oh
+JOIN `lakeshore_context`.`bare`.`cst` c ON oh.`cst_id` = c.`cst_id`
+WHERE c.`stt` = 'CO' AND oh.`sts` = 'C'",
+names,status_in_state-2,status_in_state,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_orders_on_hold
+FROM `lakeshore_context`.`bare`.`cst`
+JOIN `lakeshore_context`.`bare`.`ord_hdr` ON `cst`.`cst_id` = `ord_hdr`.`cst_id`
+WHERE `cst`.`stt` = 'OR' AND `ord_hdr`.`sts` = 'H'",
+names,top_cities_with_revenue-1,top_cities_with_revenue,DONE,BAD,"EMPTY_RESULT, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,true,"WITH city_revenue AS (SELECT cst.cty AS city, SUM(sales_export.total_amount) AS gross_revenue FROM `lakeshore_context`.`bare`.`sales_export` AS sales_export JOIN `lakeshore_context`.`bare`.`cst` AS cst ON sales_export.customer_id = cst.cst_id WHERE YEAR(sales_export.order_date) = 2026 AND MONTH(sales_export.order_date) = 6 AND cst.cty IS NOT NULL AND sales_export.total_amount IS NOT NULL GROUP BY cst.cty) SELECT city, gross_revenue FROM (SELECT city, gross_revenue, RANK() OVER (ORDER BY gross_revenue DESC) AS rk FROM city_revenue) WHERE rk <= 3 ORDER BY gross_revenue DESC",
+names,top_cities_with_revenue-2,top_cities_with_revenue,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH city_revenue AS (
+  SELECT 
+    c.`cty` AS city,
+    SUM(s.`total_amount`) AS gross_revenue,
+    RANK() OVER (ORDER BY SUM(s.`total_amount`) DESC) AS revenue_rank
+  FROM `lakeshore_context`.`bare`.`sales_export` s
+  JOIN `lakeshore_context`.`bare`.`cst` c ON s.`customer_id` = c.`cst_id`
+  WHERE s.`order_date` >= DATE('2026-03-01') AND s.`order_date` < DATE('2026-04-01')
+    AND c.`cty` IS NOT NULL
+    AND s.`total_amount` IS NOT NULL
+  GROUP BY c.`cty`
+)
+SELECT city, gross_revenue
+FROM city_revenue
+WHERE revenue_rank <= 3
+ORDER BY gross_revenue DESC",
+names,top_product_with_units-1,top_product_with_units,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"WITH product_sales AS (
+  SELECT 
+    `prd`.`prd_nm`, 
+    SUM(`ord_ln`.`qty`) AS total_units
+  FROM `lakeshore_context`.`bare`.`ord_hdr`
+  JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+  JOIN `lakeshore_context`.`bare`.`prd` ON `ord_ln`.`prd_id` = `prd`.`prd_id`
+  WHERE `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'
+    AND `prd`.`prd_nm` IS NOT NULL
+    AND `ord_ln`.`qty` IS NOT NULL
+  GROUP BY `prd`.`prd_nm`
+)
+SELECT 
+  `prd_nm`, 
+  total_units,
+  RANK() OVER (ORDER BY total_units DESC) AS rnk
+FROM product_sales
+WHERE total_units IS NOT NULL
+QUALIFY rnk = 1;",
+names,top_product_with_units-2,top_product_with_units,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_MISSING_OR_INCORRECT_FILTER",false,false,"WITH product_sales AS (
+  SELECT 
+    `prd`.`prd_nm`, 
+    SUM(`ord_ln`.`qty`) AS units_sold
+  FROM `lakeshore_context`.`bare`.`ord_hdr`
+  JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+  JOIN `lakeshore_context`.`bare`.`prd` ON `ord_ln`.`prd_id` = `prd`.`prd_id`
+  WHERE DATE_TRUNC('MONTH', `ord_hdr`.`ord_ts`) = '2026-03-01'
+    AND `prd`.`prd_nm` IS NOT NULL
+    AND `ord_ln`.`qty` IS NOT NULL
+  GROUP BY `prd`.`prd_nm`
+)
+SELECT 
+  `prd_nm`, 
+  units_sold
+FROM (
+  SELECT 
+    `prd_nm`, 
+    units_sold, 
+    RANK() OVER (ORDER BY units_sold DESC) AS rank
+  FROM product_sales
+)
+WHERE rank = 1;",
+names,value_not_settled-1,value_not_settled,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT SUM((`ord_ln`.`prc` - `ord_ln`.`dsc`) * `ord_ln`.`qty`) AS total_value_after_discounts
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'H'
+  AND `ord_hdr`.`ord_ts` >= '2026-06-01' AND `ord_hdr`.`ord_ts` < '2026-07-01'
+  AND `ord_ln`.`prc` IS NOT NULL
+  AND `ord_ln`.`dsc` IS NOT NULL;",
+names,value_not_settled-2,value_not_settled,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"SELECT SUM((`ord_ln`.`prc` - `ord_ln`.`dsc`) * `ord_ln`.`qty`) AS total_cancelled_value
+FROM `lakeshore_context`.`bare`.`ord_hdr`
+JOIN `lakeshore_context`.`bare`.`ord_ln` ON `ord_hdr`.`ord_id` = `ord_ln`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'C'
+  AND `ord_hdr`.`ord_ts` >= '2026-03-01' AND `ord_hdr`.`ord_ts` < '2026-04-01'
+  AND `ord_ln`.`prc` IS NOT NULL
+  AND `ord_ln`.`dsc` IS NOT NULL
+  AND `ord_ln`.`qty` IS NOT NULL;",
+text,customers_over_amount-1,customers_over_amount,DONE,GOOD,,true,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT COUNT(*) AS customers
+FROM (
+  SELECT c.cst_id, SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+  FROM lakeshore_context.documented.cst c
+  JOIN lakeshore_context.documented.ord_hdr h ON c.cst_id = h.cst_id
+  JOIN per_order p ON h.ord_id = p.ord_id
+  LEFT JOIN lakeshore_context.documented.rfd r ON h.ord_id = r.ord_id
+  WHERE c.stt = 'CO' AND h.sts = 'S'
+  GROUP BY c.cst_id
+  HAVING net_revenue > 3000
+)",
+text,customers_over_amount-2,customers_over_amount,DONE,GOOD,,true,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT COUNT(*) AS customer_count
+FROM (
+  SELECT c.cst_id, SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+  FROM lakeshore_context.documented.ord_hdr h
+  JOIN per_order p ON p.ord_id = h.ord_id
+  JOIN lakeshore_context.documented.cst c ON c.cst_id = h.cst_id
+  LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+  WHERE h.sts = 'S' AND c.stt = 'OR'
+  GROUP BY c.cst_id
+  HAVING SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) > 3000
+)",
+text,customers_with_tickets-1,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT tkt.cst_id) AS colorado_customers_with_tickets
+FROM lakeshore_context.documented.tkt tkt
+JOIN lakeshore_context.documented.cst cst ON tkt.cst_id = cst.cst_id
+WHERE cst.stt = 'CO' AND tkt.cst_id IS NOT NULL",
+text,customers_with_tickets-2,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT tkt.cst_id) AS distinct_customers
+FROM lakeshore_context.documented.tkt tkt
+JOIN lakeshore_context.documented.cst cst ON tkt.cst_id = cst.cst_id
+WHERE cst.stt = 'OR'",
+text,discounts_given-1,discounts_given,DONE,GOOD,,true,false,"SELECT ROUND(SUM(try_divide(ord_ln.qty * ord_ln.prc * ord_ln.dsc,100)), 2) AS discount_dollars
+FROM lakeshore_context.documented.ord_ln
+JOIN lakeshore_context.documented.ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+WHERE ord_hdr.sts = 'S'
+  AND date_format(to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'",
+text,discounts_given-2,discounts_given,DONE,GOOD,,true,false,"SELECT ROUND(SUM(try_divide(`ord_ln`.`qty` * `ord_ln`.`prc` * `ord_ln`.`dsc`,100)), 2) AS total_discount_dollars
+FROM `lakeshore_context`.`documented`.`ord_ln`
+JOIN `lakeshore_context`.`documented`.`ord_hdr` ON `ord_ln`.`ord_id` = `ord_hdr`.`ord_id`
+WHERE `ord_hdr`.`sts` = 'S'
+  AND date_format(to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')), 'yyyy-MM') = '2026-03'",
+text,low_reviews-1,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS num_reviews
+FROM lakeshore_context.documented.rvw rvw
+JOIN lakeshore_context.documented.prd prd ON rvw.prd_id = prd.prd_id
+WHERE prd.cat = 'Camping' AND rvw.rtg <= 2",
+text,low_reviews-2,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS review_count
+FROM `lakeshore_context`.`documented`.`rvw` rvw
+JOIN `lakeshore_context`.`documented`.`prd` prd ON rvw.prd_id = prd.prd_id
+WHERE prd.cat = 'Apparel' AND rvw.rtg IN (1, 2)",
+text,net_revenue_month-1,net_revenue_month,DONE,BAD,"RESULT_EXTRA_ROWS, LLM_JUDGE_INCOMPLETE_OR_PARTIAL_OUTPUT",false,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT c.stt AS state,
+       SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+FROM lakeshore_context.documented.ord_hdr h
+JOIN per_order p ON p.ord_id = h.ord_id
+JOIN lakeshore_context.documented.cst c ON c.cst_id = h.cst_id
+LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver'))
+      BETWEEN :first_day AND :last_day
+GROUP BY c.stt
+ORDER BY net_revenue DESC",
+text,net_revenue_month-2,net_revenue_month,DONE,BAD,"RESULT_EXTRA_ROWS, LLM_JUDGE_INCOMPLETE_OR_PARTIAL_OUTPUT",false,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT c.stt AS state,
+       SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+FROM lakeshore_context.documented.ord_hdr h
+JOIN per_order p ON p.ord_id = h.ord_id
+JOIN lakeshore_context.documented.cst c ON c.cst_id = h.cst_id
+LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver'))
+      BETWEEN :first_day AND :last_day
+GROUP BY c.stt
+ORDER BY net_revenue DESC",
+text,orders_by_customer-1,orders_by_customer,DONE,GOOD,,true,false,"SELECT COUNT(*) AS orders_placed
+FROM lakeshore_context.documented.ord_hdr
+WHERE ord_hdr.cst_id = 'C00012'",
+text,orders_by_customer-2,orders_by_customer,DONE,GOOD,,true,false,"SELECT COUNT(*) AS total_orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE `cst_id` = 'C00057'",
+text,orders_many_categories-1,orders_many_categories,DONE,GOOD,,true,false,"SELECT COUNT(*) AS settled_orders_with_3_categories
+FROM (
+  SELECT h.ord_id
+  FROM lakeshore_context.documented.ord_ln l
+  JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+  JOIN lakeshore_context.documented.prd p ON p.prd_id = l.prd_id
+  WHERE h.sts = 'S'
+    AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'
+  GROUP BY h.ord_id
+  HAVING COUNT(DISTINCT p.cat) >= 3
+)",
+text,orders_many_categories-2,orders_many_categories,DONE,GOOD,,true,false,"SELECT COUNT(*) AS settled_orders_with_multiple_categories
+FROM (
+  SELECT h.ord_id
+  FROM lakeshore_context.documented.ord_ln l
+  JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+  JOIN lakeshore_context.documented.prd p ON p.prd_id = l.prd_id
+  WHERE h.sts = 'S'
+    AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'
+    AND p.cat IS NOT NULL
+  GROUP BY h.ord_id
+  HAVING COUNT(DISTINCT p.cat) >= 2
+) subquery",
+text,orders_on_day-1,orders_on_day,DONE,GOOD,,true,false,"SELECT COUNT(*) AS orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) = '2026-02-21'
+  AND `ord_hdr`.`ord_ts` IS NOT NULL",
+text,orders_on_day-3,orders_on_day,DONE,GOOD,,true,false,"SELECT COUNT(*) AS orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) = '2026-04-18'",
+text,orders_with_status-1,orders_with_status,DONE,GOOD,,true,false,"SELECT COUNT(*) AS cancelled_orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE `sts` = 'C'",
+text,orders_with_status-2,orders_with_status,DONE,GOOD,,true,false,"SELECT COUNT(*) AS on_hold_orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE `sts` = 'H'",
+text,refunds_issued_in_month-1,refunds_issued_in_month,DONE,GOOD,,true,false,"SELECT COUNT(*) AS refunds_issued
+FROM `lakeshore_context`.`documented`.`rfd`
+WHERE date_format(to_date(from_utc_timestamp(`rfd_ts`, 'America/Denver')), 'yyyy-MM') = '2026-06'",
+text,refunds_issued_in_month-2,refunds_issued_in_month,DONE,GOOD,,true,false,"SELECT COUNT(*) AS refunds_issued
+FROM lakeshore_context.documented.rfd
+WHERE to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'",
+text,refunds_of_earlier_orders-1,refunds_of_earlier_orders,DONE,GOOD,,true,false,"SELECT ROUND(try_divide(SUM(rfd.rf_amt),100), 2) AS dollars_refunded
+FROM `lakeshore_context`.`documented`.`rfd` rfd
+JOIN `lakeshore_context`.`documented`.`ord_hdr` ord_hdr ON rfd.ord_id = ord_hdr.ord_id
+WHERE to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) >= '2026-06-01'
+  AND to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) < '2026-07-01'
+  AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) < '2026-06-01'",
+text,refunds_of_earlier_orders-2,refunds_of_earlier_orders,DONE,GOOD,,true,false,"SELECT ROUND(try_divide(SUM(rfd.rf_amt),100), 2) AS refunded_dollars
+FROM lakeshore_context.documented.rfd rfd
+JOIN lakeshore_context.documented.ord_hdr ord_hdr ON rfd.ord_id = ord_hdr.ord_id
+WHERE to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) >= '2026-05-01'
+  AND to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) < '2026-06-01'
+  AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) < '2026-05-01'",
+text,repeat_buyer_share-1,repeat_buyer_share,DONE,GOOD,,true,false,"WITH june_orders AS (
+  SELECT h.cst_id, COUNT(*) AS settled_orders
+  FROM `lakeshore_context`.`documented`.`ord_hdr` h
+  WHERE h.sts = 'S'
+    AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'
+  GROUP BY h.cst_id
+)
+SELECT ROUND(try_divide(100.0 * COUNT_IF(settled_orders >= 2),COUNT(*)), 1) AS percent_with_two_or_more
+FROM june_orders",
+text,repeat_buyer_share-2,repeat_buyer_share,DONE,GOOD,,true,false,"WITH march_orders AS (
+  SELECT h.cst_id
+  FROM `lakeshore_context`.`documented`.`ord_hdr` h
+  WHERE h.sts = 'S'
+    AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-03'
+    AND h.cst_id IS NOT NULL
+)
+, buyer_counts AS (
+  SELECT cst_id, COUNT(*) AS order_count
+  FROM march_orders
+  GROUP BY cst_id
+)
+SELECT ROUND(try_divide(100.0 * COUNT_IF(order_count >= 2),COUNT(*)), 1) AS percent_twice_or_more
+FROM buyer_counts",
+text,revenue_channel_month-1,revenue_channel_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH per_order AS (SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross FROM lakeshore_context.documented.ord_ln GROUP BY ord_id) SELECT CONCAT('$', TO_CHAR(ROUND(SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)), 2), '99999990.00')) AS revenue FROM lakeshore_context.documented.ord_hdr h JOIN per_order p ON p.ord_id = h.ord_id LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id WHERE h.sts = 'S' AND h.chn = 'P' AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'",
+text,revenue_channel_month-2,revenue_channel_month,DONE,GOOD,,true,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT ROUND(SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)), 2) AS net_revenue_dollars
+FROM lakeshore_context.documented.ord_hdr h
+JOIN per_order p ON p.ord_id = h.ord_id
+LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND h.chn = 'W'
+  AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'",
+text,revenue_new_customers-1,revenue_new_customers,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH march_signups AS (
+  SELECT cst_id
+  FROM lakeshore_context.documented.cst
+  WHERE to_date(CAST(sgn_dt AS STRING), 'yyyyMMdd') BETWEEN '2026-03-01' AND '2026-03-31'
+),
+per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT CONCAT('$', LPAD(ROUND(COALESCE(SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)), 0), 2), 0)) AS net_revenue
+FROM lakeshore_context.documented.ord_hdr h
+JOIN per_order p ON p.ord_id = h.ord_id
+JOIN march_signups ms ON ms.cst_id = h.cst_id
+LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'",
+text,revenue_new_customers-2,revenue_new_customers,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH may_customers AS (
+  SELECT cst.cst_id
+  FROM lakeshore_context.documented.cst
+  WHERE date_format(to_date(CAST(cst.sgn_dt AS STRING), 'yyyyMMdd'), 'yyyy-MM') = '2026-05'
+), per_order AS (
+  SELECT ord_ln.ord_id, SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_ln.ord_id
+)
+SELECT CONCAT('$', lpad(CAST(ROUND(SUM(per_order.gross - try_divide(COALESCE(rfd.rf_amt, 0),100)), 2) AS STRING), 0, '')) AS net_revenue
+FROM lakeshore_context.documented.ord_hdr
+JOIN may_customers ON ord_hdr.cst_id = may_customers.cst_id
+JOIN per_order ON per_order.ord_id = ord_hdr.ord_id
+LEFT JOIN lakeshore_context.documented.rfd rfd ON rfd.ord_id = ord_hdr.ord_id
+WHERE ord_hdr.sts = 'S'
+  AND date_format(to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-05'",
+text,second_purchase-1,second_purchase,DONE,GOOD,,true,false,"WITH ranked_orders AS (
+  SELECT h.cst_id,
+         h.ord_id,
+         to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) AS ord_day,
+         ROW_NUMBER() OVER (PARTITION BY h.cst_id ORDER BY h.ord_ts) AS order_rank
+  FROM lakeshore_context.documented.ord_hdr h
+  WHERE h.sts = 'S' AND h.ord_ts IS NOT NULL
+)
+SELECT COUNT(DISTINCT cst_id) AS customers
+FROM ranked_orders
+WHERE order_rank = 2
+  AND ord_day >= '2026-03-01' AND ord_day <= '2026-03-31'",
+text,second_purchase-2,second_purchase,DONE,GOOD,,true,false,"WITH ranked_orders AS (
+  SELECT 
+    ord_hdr.cst_id,
+    ord_hdr.ord_id,
+    to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) AS order_day,
+    ROW_NUMBER() OVER (PARTITION BY ord_hdr.cst_id ORDER BY ord_hdr.ord_ts) AS order_rank
+  FROM lakeshore_context.documented.ord_hdr
+  WHERE ord_hdr.sts = 'S'
+)
+SELECT COUNT(DISTINCT cst_id) AS customers
+FROM ranked_orders
+WHERE order_rank = 2
+  AND date_format(order_day, 'yyyy-MM') = '2026-05'",
+text,signups_between-1,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(*) AS customers
+FROM `lakeshore_context`.`documented`.`cst`
+WHERE to_date(CAST(`sgn_dt` AS STRING), 'yyyyMMdd') BETWEEN '2026-01-10' AND '2026-02-09'",
+text,signups_between-2,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(*) AS signups
+FROM `lakeshore_context`.`documented`.`cst`
+WHERE to_date(CAST(`sgn_dt` AS STRING), 'yyyyMMdd') BETWEEN '2026-02-15' AND '2026-03-15'",
+text,signups_with_orders-1,signups_with_orders,DONE,GOOD,,true,false,"WITH march_customers AS (
+  SELECT cst_id
+  FROM lakeshore_context.documented.cst
+  WHERE date_format(to_date(CAST(sgn_dt AS STRING), 'yyyyMMdd'), 'yyyy-MM') = '2026-03'
+)
+SELECT COUNT(*) AS customers_with_6_or_more_settled_orders
+FROM (
+  SELECT h.cst_id, COUNT(*) AS settled_orders
+  FROM lakeshore_context.documented.ord_hdr h
+  JOIN march_customers mc ON h.cst_id = mc.cst_id
+  WHERE h.sts = 'S'
+  GROUP BY h.cst_id
+  HAVING COUNT(*) >= 6
+)",
+text,signups_with_orders-2,signups_with_orders,DONE,GOOD,,true,false,"WITH may_customers AS (
+  SELECT cst_id
+  FROM lakeshore_context.documented.cst
+  WHERE date_format(to_date(CAST(sgn_dt AS STRING), 'yyyyMMdd'), 'yyyy-MM') = '2026-05'
+)
+SELECT COUNT(*) AS customers
+FROM (
+  SELECT o.cst_id
+  FROM lakeshore_context.documented.ord_hdr o
+  JOIN may_customers c ON o.cst_id = c.cst_id
+  WHERE o.sts = 'S'
+  GROUP BY o.cst_id
+  HAVING COUNT(*) >= 4
+)",
+text,status_in_state-1,status_in_state,DONE,GOOD,,true,false,"SELECT COUNT(*) AS cancelled_orders
+FROM `lakeshore_context`.`documented`.`ord_hdr` h
+JOIN `lakeshore_context`.`documented`.`cst` c ON h.cst_id = c.cst_id
+WHERE h.sts = 'C' AND c.stt = 'CO'",
+text,status_in_state-2,status_in_state,DONE,BAD,"RESULT_EXTRA_ROWS, LLM_JUDGE_MISSING_OR_INCORRECT_AGGREGATION",false,false,"SELECT c.cst_id, COUNT(*) AS orders_on_hold
+FROM `lakeshore_context`.`documented`.`ord_hdr` h
+JOIN `lakeshore_context`.`documented`.`cst` c ON h.cst_id = c.cst_id
+WHERE c.stt = 'OR' AND h.sts = 'H'
+GROUP BY c.cst_id
+ORDER BY c.cst_id",
+text,top_cities_with_revenue-1,top_cities_with_revenue,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH gross_by_city AS (SELECT c.cty AS city, SUM(l.qty * l.prc * (1 - try_divide(l.dsc,100))) AS gross_revenue FROM lakeshore_context.documented.ord_ln l JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id JOIN lakeshore_context.documented.cst c ON c.cst_id = h.cst_id WHERE h.sts = 'S' AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-06-01' AND '2026-06-30' AND c.cty IS NOT NULL GROUP BY c.cty) SELECT city, TO_CHAR(ROUND(gross_revenue, 2), '$99999990.00') AS dollars FROM (SELECT city, gross_revenue, RANK() OVER (ORDER BY gross_revenue DESC) AS rk FROM gross_by_city) WHERE rk <= 3 ORDER BY gross_revenue DESC",
+text,top_cities_with_revenue-2,top_cities_with_revenue,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"WITH city_revenue AS (
+  SELECT cst.cty AS city,
+         SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS gross_revenue
+  FROM lakeshore_context.documented.ord_ln
+  JOIN lakeshore_context.documented.ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+  JOIN lakeshore_context.documented.cst ON ord_hdr.cst_id = cst.cst_id
+  WHERE ord_hdr.sts = 'S'
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'
+    AND cst.cty IS NOT NULL
+  GROUP BY cst.cty
+)
+SELECT city, CONCAT('$', TO_CHAR(ROUND(gross_revenue, 2), '99999990.00')) AS dollars
+FROM (
+  SELECT city, gross_revenue,
+         RANK() OVER (ORDER BY gross_revenue DESC) AS rank
+  FROM city_revenue
+)
+WHERE rank <= 3
+ORDER BY gross_revenue DESC",
+text,top_product_with_units-1,top_product_with_units,DONE,GOOD,,true,false,"WITH units_per_product AS (
+  SELECT p.prd_nm AS product,
+         SUM(l.qty) AS units
+  FROM lakeshore_context.documented.ord_ln l
+  JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+  JOIN lakeshore_context.documented.prd p ON p.prd_id = l.prd_id
+  WHERE h.sts = 'S'
+    AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-06-01' AND '2026-06-30'
+    AND l.qty IS NOT NULL
+    AND p.prd_nm IS NOT NULL
+  GROUP BY p.prd_nm
+)
+SELECT product, units
+FROM (
+  SELECT product, units, RANK() OVER (ORDER BY units DESC) AS rank
+  FROM units_per_product
+)
+WHERE rank = 1",
+text,top_product_with_units-2,top_product_with_units,DONE,GOOD,,true,false,"WITH product_units AS (
+  SELECT p.prd_nm AS product_name,
+         SUM(l.qty) AS units_sold
+  FROM lakeshore_context.documented.ord_ln l
+  JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+  JOIN lakeshore_context.documented.prd p ON p.prd_id = l.prd_id
+  WHERE h.sts = 'S'
+    AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'
+  GROUP BY p.prd_nm
+)
+SELECT product_name, units_sold
+FROM (
+  SELECT product_name, units_sold,
+         RANK() OVER (ORDER BY units_sold DESC) AS rank
+  FROM product_units
+) ranked
+WHERE rank = 1",
+text,value_not_settled-1,value_not_settled,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",true,false,"SELECT CONCAT('$', FORMAT_NUMBER(ROUND(SUM(l.qty * l.prc * (1 - try_divide(l.dsc,100))), 2), 2)) AS total_value
+FROM lakeshore_context.documented.ord_ln l
+JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+WHERE h.sts = 'H'
+  AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'",
+text,value_not_settled-2,value_not_settled,DONE,GOOD,,true,false,"SELECT ROUND(SUM(l.qty * l.prc * (1 - try_divide(l.dsc,100))), 2) AS total_cancelled_dollars
+FROM lakeshore_context.documented.ord_ln l
+JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+WHERE h.sts = 'C'
+  AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-03'",
+text again,customers_over_amount-1,customers_over_amount,DONE,GOOD,,true,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT COUNT(*) AS customers
+FROM (
+  SELECT c.cst_id, SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+  FROM lakeshore_context.documented.cst c
+  JOIN lakeshore_context.documented.ord_hdr h ON h.cst_id = c.cst_id
+  JOIN per_order p ON p.ord_id = h.ord_id
+  LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+  WHERE c.stt = 'CO' AND h.sts = 'S'
+  GROUP BY c.cst_id
+  HAVING net_revenue > 3000
+) sub",
+text again,customers_over_amount-2,customers_over_amount,DONE,GOOD,,true,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT COUNT(*) AS customer_count
+FROM (
+  SELECT c.cst_id, SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+  FROM lakeshore_context.documented.cst c
+  JOIN lakeshore_context.documented.ord_hdr h ON h.cst_id = c.cst_id
+  JOIN per_order p ON p.ord_id = h.ord_id
+  LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+  WHERE c.stt = 'OR' AND h.sts = 'S'
+  GROUP BY c.cst_id
+  HAVING net_revenue > 3000
+)",
+text again,customers_with_tickets-1,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT tkt.cst_id) AS colorado_customers_with_tickets
+FROM lakeshore_context.documented.tkt tkt
+JOIN lakeshore_context.documented.cst cst ON tkt.cst_id = cst.cst_id
+WHERE cst.stt = 'CO'",
+text again,customers_with_tickets-2,customers_with_tickets,DONE,GOOD,,true,false,"SELECT COUNT(DISTINCT tkt.cst_id) AS distinct_customers
+FROM lakeshore_context.documented.tkt tkt
+JOIN lakeshore_context.documented.cst cst ON tkt.cst_id = cst.cst_id
+WHERE cst.stt = 'OR'",
+text again,discounts_given-1,discounts_given,DONE,GOOD,,true,false,"SELECT ROUND(SUM(try_divide(ord_ln.qty * ord_ln.prc * ord_ln.dsc,100)), 2) AS discount_dollars
+FROM lakeshore_context.documented.ord_ln
+JOIN lakeshore_context.documented.ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+WHERE ord_hdr.sts = 'S'
+  AND date_format(to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'",
+text again,discounts_given-2,discounts_given,DONE,GOOD,,true,false,"SELECT ROUND(SUM(try_divide(ord_ln.qty * ord_ln.prc * ord_ln.dsc,100)), 2) AS total_discount_dollars
+FROM lakeshore_context.documented.ord_ln
+JOIN lakeshore_context.documented.ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id
+WHERE ord_hdr.sts = 'S'
+  AND date_format(to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-03'",
+text again,low_reviews-1,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS reviews
+FROM lakeshore_context.documented.rvw rvw
+JOIN lakeshore_context.documented.prd prd ON rvw.prd_id = prd.prd_id
+WHERE prd.cat = 'Camping' AND rvw.rtg <= 2",
+text again,low_reviews-2,low_reviews,DONE,GOOD,,true,false,"SELECT COUNT(*) AS review_count
+FROM lakeshore_context.documented.rvw rvw
+JOIN lakeshore_context.documented.prd prd ON rvw.prd_id = prd.prd_id
+WHERE prd.cat = 'Apparel'
+  AND rvw.rtg IN (1, 2)",
+text again,net_revenue_month-1,net_revenue_month,DONE,BAD,"RESULT_EXTRA_ROWS, LLM_JUDGE_INCOMPLETE_OR_PARTIAL_OUTPUT",false,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT c.stt AS state,
+       SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+FROM lakeshore_context.documented.ord_hdr h
+JOIN per_order p ON p.ord_id = h.ord_id
+JOIN lakeshore_context.documented.cst c ON c.cst_id = h.cst_id
+LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver'))
+      BETWEEN :first_day AND :last_day
+GROUP BY c.stt
+ORDER BY net_revenue DESC",
+text again,net_revenue_month-2,net_revenue_month,DONE,BAD,"RESULT_EXTRA_ROWS, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT c.stt AS state,
+       SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)) AS net_revenue
+FROM lakeshore_context.documented.ord_hdr h
+JOIN per_order p ON p.ord_id = h.ord_id
+JOIN lakeshore_context.documented.cst c ON c.cst_id = h.cst_id
+LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver'))
+      BETWEEN :first_day AND :last_day
+GROUP BY c.stt
+ORDER BY net_revenue DESC",
+text again,orders_by_customer-1,orders_by_customer,DONE,GOOD,,true,false,"SELECT COUNT(*) AS orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE `cst_id` = 'C00012'",
+text again,orders_by_customer-2,orders_by_customer,DONE,GOOD,,true,false,"SELECT COUNT(*) AS order_count
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE `cst_id` = 'C00057'",
+text again,orders_many_categories-1,orders_many_categories,DONE,GOOD,,true,false,"SELECT COUNT(*) AS settled_orders_with_3_categories
+FROM (
+  SELECT h.ord_id
+  FROM lakeshore_context.documented.ord_ln l
+  JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+  JOIN lakeshore_context.documented.prd p ON p.prd_id = l.prd_id
+  WHERE h.sts = 'S'
+    AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'
+  GROUP BY h.ord_id
+  HAVING COUNT(DISTINCT p.cat) >= 3
+)",
+text again,orders_many_categories-2,orders_many_categories,DONE,GOOD,,true,false,"SELECT COUNT(*) AS settled_orders_multi_cat
+FROM (
+  SELECT h.ord_id
+  FROM lakeshore_context.documented.ord_ln l
+  JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+  JOIN lakeshore_context.documented.prd p ON p.prd_id = l.prd_id
+  WHERE h.sts = 'S'
+    AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-03'
+  GROUP BY h.ord_id
+  HAVING COUNT(DISTINCT p.cat) >= 2
+)",
+text again,orders_on_day-1,orders_on_day,DONE,GOOD,,true,false,"SELECT COUNT(*) AS orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) = '2026-02-21'",
+text again,orders_on_day-3,orders_on_day,DONE,GOOD,,true,false,"SELECT COUNT(*) AS orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE to_date(from_utc_timestamp(`ord_hdr`.`ord_ts`, 'America/Denver')) = '2026-04-18'",
+text again,orders_with_status-1,orders_with_status,DONE,GOOD,,true,false,"SELECT COUNT(*) AS cancelled_orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE `sts` = 'C'",
+text again,orders_with_status-2,orders_with_status,DONE,GOOD,,true,false,"SELECT COUNT(*) AS on_hold_orders
+FROM `lakeshore_context`.`documented`.`ord_hdr`
+WHERE `sts` = 'H'",
+text again,refunds_issued_in_month-1,refunds_issued_in_month,DONE,GOOD,,true,false,"SELECT COUNT(*) AS refunds_issued
+FROM `lakeshore_context`.`documented`.`rfd`
+WHERE date_format(to_date(from_utc_timestamp(`rfd_ts`, 'America/Denver')), 'yyyy-MM') = '2026-06'",
+text again,refunds_issued_in_month-2,refunds_issued_in_month,DONE,GOOD,,true,false,"SELECT COUNT(*) AS refunds_issued
+FROM lakeshore_context.documented.rfd
+WHERE to_date(from_utc_timestamp(rfd_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'",
+text again,refunds_of_earlier_orders-1,refunds_of_earlier_orders,DONE,GOOD,,true,false,"SELECT ROUND(try_divide(SUM(rfd.rf_amt),100), 2) AS refunded_dollars
+FROM `lakeshore_context`.`documented`.`rfd` rfd
+JOIN `lakeshore_context`.`documented`.`ord_hdr` ord_hdr ON rfd.ord_id = ord_hdr.ord_id
+WHERE to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) >= '2026-06-01'
+  AND to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) < '2026-07-01'
+  AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) < '2026-06-01'",
+text again,refunds_of_earlier_orders-2,refunds_of_earlier_orders,DONE,GOOD,,true,false,"SELECT ROUND(try_divide(SUM(rfd.rf_amt),100), 2) AS refunded_dollars
+FROM lakeshore_context.documented.rfd rfd
+JOIN lakeshore_context.documented.ord_hdr ord_hdr ON rfd.ord_id = ord_hdr.ord_id
+WHERE to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) >= '2026-05-01'
+  AND to_date(from_utc_timestamp(rfd.rfd_ts, 'America/Denver')) < '2026-06-01'
+  AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) < '2026-05-01'",
+text again,repeat_buyer_share-1,repeat_buyer_share,DONE,GOOD,,true,false,"WITH june_orders AS (
+  SELECT h.cst_id, COUNT(*) AS settled_orders
+  FROM `lakeshore_context`.`documented`.`ord_hdr` h
+  WHERE h.sts = 'S'
+    AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'
+  GROUP BY h.cst_id
+)
+SELECT ROUND(try_divide(100.0 * COUNT_IF(settled_orders >= 2),COUNT(*)), 1) AS percent_with_2_or_more
+FROM june_orders",
+text again,repeat_buyer_share-2,repeat_buyer_share,DONE,GOOD,,true,false,"WITH buyers AS (
+  SELECT h.cst_id, COUNT(*) AS order_count
+  FROM `lakeshore_context`.`documented`.`ord_hdr` h
+  WHERE h.sts = 'S'
+    AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-03'
+  GROUP BY h.cst_id
+)
+SELECT ROUND(try_divide(100.0 * COUNT_IF(order_count >= 2),COUNT(*)), 1) AS percent_twice_or_more
+FROM buyers",
+text again,revenue_channel_month-1,revenue_channel_month,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_METRIC_CALCULATION",false,false,"WITH per_order AS (SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross FROM lakeshore_context.documented.ord_ln GROUP BY ord_id) SELECT TO_CHAR(ROUND(SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)), 2), '$99999990.00') AS revenue_dollars FROM lakeshore_context.documented.ord_hdr h JOIN per_order p ON p.ord_id = h.ord_id LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id WHERE h.sts = 'S' AND h.chn = 'P' AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'",
+text again,revenue_channel_month-2,revenue_channel_month,DONE,GOOD,,true,false,"WITH per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM `lakeshore_context`.`documented`.`ord_ln`
+  GROUP BY ord_id
+)
+SELECT ROUND(SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)), 2) AS net_revenue_dollars
+FROM `lakeshore_context`.`documented`.`ord_hdr` h
+JOIN per_order p ON p.ord_id = h.ord_id
+LEFT JOIN `lakeshore_context`.`documented`.`rfd` r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND h.chn = 'W'
+  AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'",
+text again,revenue_new_customers-1,revenue_new_customers,DONE,GOOD,,true,false,"WITH march_signups AS (
+  SELECT cst_id
+  FROM lakeshore_context.documented.cst
+  WHERE date_format(to_date(CAST(sgn_dt AS STRING), 'yyyyMMdd'), 'yyyy-MM') = '2026-03'
+)
+, per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT ROUND(SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)), 2) AS net_revenue_dollars
+FROM lakeshore_context.documented.ord_hdr h
+JOIN per_order p ON p.ord_id = h.ord_id
+JOIN march_signups ms ON ms.cst_id = h.cst_id
+LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-03'",
+text again,revenue_new_customers-2,revenue_new_customers,DONE,BAD,"SINGLE_CELL_DIFFERENCE, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH may_customers AS (
+  SELECT cst_id
+  FROM lakeshore_context.documented.cst
+  WHERE date_format(to_date(CAST(sgn_dt AS STRING), 'yyyyMMdd'), 'yyyy-MM') = '2026-05'
+), per_order AS (
+  SELECT ord_id, SUM(qty * prc * (1 - try_divide(dsc,100))) AS gross
+  FROM lakeshore_context.documented.ord_ln
+  GROUP BY ord_id
+)
+SELECT CONCAT('$', lpad(ROUND(SUM(p.gross - try_divide(COALESCE(r.rf_amt, 0),100)), 2), 0)) AS net_revenue
+FROM lakeshore_context.documented.ord_hdr h
+JOIN per_order p ON p.ord_id = h.ord_id
+JOIN may_customers c ON c.cst_id = h.cst_id
+LEFT JOIN lakeshore_context.documented.rfd r ON r.ord_id = h.ord_id
+WHERE h.sts = 'S'
+  AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-05'",
+text again,second_purchase-1,second_purchase,DONE,GOOD,,true,false,"WITH ranked_orders AS (
+  SELECT ord_hdr.cst_id,
+         ord_hdr.ord_id,
+         to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) AS order_day,
+         ROW_NUMBER() OVER (PARTITION BY ord_hdr.cst_id ORDER BY ord_hdr.ord_ts) AS order_rank
+  FROM lakeshore_context.documented.ord_hdr
+  WHERE ord_hdr.sts = 'S'
+)
+SELECT COUNT(*) AS customers
+FROM ranked_orders
+WHERE order_rank = 2
+  AND order_day >= '2026-03-01' AND order_day <= '2026-03-31'",
+text again,second_purchase-2,second_purchase,DONE,GOOD,,true,false,"WITH ranked_orders AS (
+  SELECT 
+    ord_hdr.cst_id,
+    ord_hdr.ord_id,
+    to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) AS order_day,
+    ROW_NUMBER() OVER (PARTITION BY ord_hdr.cst_id ORDER BY ord_hdr.ord_ts) AS order_rank
+  FROM lakeshore_context.documented.ord_hdr
+  WHERE ord_hdr.sts = 'S'
+)
+SELECT COUNT(DISTINCT cst_id) AS customers
+FROM ranked_orders
+WHERE order_rank = 2
+  AND date_format(order_day, 'yyyy-MM') = '2026-05'",
+text again,signups_between-1,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(*) AS customers
+FROM `lakeshore_context`.`documented`.`cst`
+WHERE to_date(CAST(`sgn_dt` AS STRING), 'yyyyMMdd') BETWEEN '2026-01-10' AND '2026-02-09'",
+text again,signups_between-2,signups_between,DONE,GOOD,,true,false,"SELECT COUNT(*) AS sign_ups
+FROM `lakeshore_context`.`documented`.`cst`
+WHERE to_date(CAST(sgn_dt AS STRING), 'yyyyMMdd') BETWEEN '2026-02-15' AND '2026-03-15'",
+text again,signups_with_orders-1,signups_with_orders,DONE,GOOD,,true,false,"WITH march_customers AS (
+  SELECT cst_id
+  FROM `lakeshore_context`.`documented`.`cst`
+  WHERE date_format(to_date(CAST(sgn_dt AS STRING), 'yyyyMMdd'), 'yyyy-MM') = '2026-03'
+)
+SELECT COUNT(*) AS customers_with_6_or_more_settled_orders
+FROM (
+  SELECT h.cst_id, COUNT(*) AS settled_orders
+  FROM march_customers mc
+  JOIN `lakeshore_context`.`documented`.`ord_hdr` h ON h.cst_id = mc.cst_id
+  WHERE h.sts = 'S'
+  GROUP BY h.cst_id
+  HAVING settled_orders >= 6
+)",
+text again,signups_with_orders-2,signups_with_orders,DONE,GOOD,,true,false,"WITH may_customers AS (
+  SELECT cst_id
+  FROM lakeshore_context.documented.cst
+  WHERE date_format(to_date(CAST(sgn_dt AS STRING), 'yyyyMMdd'), 'yyyy-MM') = '2026-05'
+)
+SELECT COUNT(*) AS customers
+FROM (
+  SELECT h.cst_id
+  FROM lakeshore_context.documented.ord_hdr h
+  JOIN may_customers mc ON h.cst_id = mc.cst_id
+  WHERE h.sts = 'S'
+  GROUP BY h.cst_id
+  HAVING COUNT(*) >= 4
+)",
+text again,status_in_state-1,status_in_state,DONE,GOOD,,true,false,"SELECT COUNT(*) AS cancelled_orders
+FROM `lakeshore_context`.`documented`.`ord_hdr` AS ord_hdr
+JOIN `lakeshore_context`.`documented`.`cst` AS cst ON ord_hdr.cst_id = cst.cst_id
+WHERE ord_hdr.sts = 'C' AND cst.stt = 'CO'",
+text again,status_in_state-2,status_in_state,DONE,BAD,"RESULT_EXTRA_ROWS, LLM_JUDGE_MISSING_OR_INCORRECT_AGGREGATION",false,false,"SELECT c.cst_id AS customer_id, COUNT(*) AS on_hold_orders
+FROM lakeshore_context.documented.ord_hdr h
+JOIN lakeshore_context.documented.cst c ON h.cst_id = c.cst_id
+WHERE c.stt = 'OR' AND h.sts = 'H'
+GROUP BY c.cst_id
+ORDER BY customer_id",
+text again,top_cities_with_revenue-1,top_cities_with_revenue,DONE,BAD,"RESULT_MISSING_COLUMNS, LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE",false,false,"WITH city_revenue AS (SELECT cst.cty AS city, SUM(ord_ln.qty * ord_ln.prc * (1 - try_divide(ord_ln.dsc,100))) AS gross_revenue FROM lakeshore_context.documented.ord_ln JOIN lakeshore_context.documented.ord_hdr ON ord_ln.ord_id = ord_hdr.ord_id JOIN lakeshore_context.documented.cst ON ord_hdr.cst_id = cst.cst_id WHERE ord_hdr.sts = 'S' AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) BETWEEN '2026-06-01' AND '2026-06-30' AND cst.cty IS NOT NULL GROUP BY cst.cty) SELECT city, CONCAT('$', TO_CHAR(gross_revenue, '999,999,990.00')) AS dollars FROM (SELECT city, gross_revenue, RANK() OVER (ORDER BY gross_revenue DESC) AS rank FROM city_revenue) WHERE rank <= 3 ORDER BY gross_revenue DESC",
+text again,top_cities_with_revenue-2,top_cities_with_revenue,DONE,GOOD,,true,false,"WITH city_revenue AS (
+  SELECT c.cty AS city,
+         SUM(l.qty * l.prc * (1 - try_divide(l.dsc,100))) AS gross_revenue
+  FROM lakeshore_context.documented.ord_ln l
+  JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+  JOIN lakeshore_context.documented.cst c ON c.cst_id = h.cst_id
+  WHERE h.sts = 'S'
+    AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'
+    AND c.cty IS NOT NULL
+  GROUP BY c.cty
+)
+SELECT city, ROUND(gross_revenue, 2) AS dollars
+FROM (
+  SELECT city, gross_revenue,
+         RANK() OVER (ORDER BY gross_revenue DESC) AS rank
+  FROM city_revenue
+)
+WHERE rank <= 3
+ORDER BY dollars DESC",
+text again,top_product_with_units-1,top_product_with_units,DONE,GOOD,,true,false,"WITH product_units AS (
+  SELECT p.prd_nm AS product,
+         SUM(l.qty) AS units
+  FROM lakeshore_context.documented.ord_ln l
+  JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+  JOIN lakeshore_context.documented.prd p ON p.prd_id = l.prd_id
+  WHERE h.sts = 'S'
+    AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'
+  GROUP BY p.prd_nm
+)
+SELECT product, units
+FROM (
+  SELECT product, units, RANK() OVER (ORDER BY units DESC) AS rank
+  FROM product_units
+)
+WHERE rank = 1",
+text again,top_product_with_units-2,top_product_with_units,DONE,GOOD,,true,false,"WITH product_units AS (
+  SELECT prd.prd_nm AS product, SUM(ord_ln.qty) AS units
+  FROM lakeshore_context.documented.ord_ln ord_ln
+  JOIN lakeshore_context.documented.ord_hdr ord_hdr ON ord_hdr.ord_id = ord_ln.ord_id
+  JOIN lakeshore_context.documented.prd prd ON prd.prd_id = ord_ln.prd_id
+  WHERE ord_hdr.sts = 'S'
+    AND ord_ln.qty IS NOT NULL
+    AND prd.prd_nm IS NOT NULL
+    AND to_date(from_utc_timestamp(ord_hdr.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'
+  GROUP BY prd.prd_nm
+)
+SELECT product, units
+FROM (
+  SELECT product, units, RANK() OVER (ORDER BY units DESC) AS rank
+  FROM product_units
+) ranked
+WHERE rank = 1",
+text again,value_not_settled-1,value_not_settled,DONE,GOOD,,true,false,"SELECT ROUND(SUM(l.qty * l.prc * (1 - try_divide(l.dsc,100))), 2) AS total_value_dollars
+FROM lakeshore_context.documented.ord_ln l
+JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+WHERE h.sts = 'H'
+  AND date_format(to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')), 'yyyy-MM') = '2026-06'",
+text again,value_not_settled-2,value_not_settled,DONE,GOOD,,true,false,"SELECT ROUND(SUM(l.qty * l.prc * (1 - try_divide(l.dsc,100))), 2) AS cancelled_order_value
+FROM lakeshore_context.documented.ord_ln l
+JOIN lakeshore_context.documented.ord_hdr h ON h.ord_id = l.ord_id
+WHERE h.sts = 'C'
+  AND to_date(from_utc_timestamp(h.ord_ts, 'America/Denver')) BETWEEN '2026-03-01' AND '2026-03-31'",
