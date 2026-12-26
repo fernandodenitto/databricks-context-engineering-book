@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+import types
 from datetime import date, datetime, timedelta
 
 import local_shop  # noqa: F401  (puts the folders on the path)
@@ -13,7 +14,10 @@ sys.path.insert(0, str(ROOT / "chapters" / "04-budget-order-and-degradation"))
 
 import ch04_design  # noqa: E402
 import partner_terms  # noqa: E402
-from ctxlab import text_experiment  # noqa: E402
+import requests  # noqa: E402
+import test_agent  # noqa: E402
+import token_budget  # noqa: E402
+from ctxlab import models, text_experiment  # noqa: E402
 from ctxlab.models import ModelUnavailable  # noqa: E402
 
 NOTEBOOK = ROOT / "chapters" / "04-budget-order-and-degradation" / "04-budget-order-and-degradation.py"
@@ -36,7 +40,8 @@ def solve(messages):
         if not re.search(r"goods may be returned|[Rr]eturn window|restocking fee|Restocking fee|elivery fee", line):
             continue
         value = re.search(r"\$(\d+)|(\d+) days", line)
-        topic = "restocking fee" if "estocking" in line else "delivery fee" if "elivery fee" in line else "return window"
+        topic = ("restocking fee" if "estocking" in line else "delivery fee" if "elivery fee" in line
+                 else "return window")
         key = (re.search(PARTNER, line)[0], re.search(CATEGORY, re.sub(PARTNER, "", line))[0], topic)
         terms.setdefault(key, []).append((to_date(re.search(DATE, line)[0]), int(value[1] or value[2])))
 
@@ -67,7 +72,7 @@ def solve(messages):
 @pytest.mark.parametrize("level", partner_terms.LEVELS)
 def test_every_arm_holds_the_whole_truth(level):
     """All pilot and full sheets, all arms: the prompt alone gives exactly the stored answers."""
-    numbers = ch04_design.PILOT_SHEETS + (ch04_design.FULL_SHEETS if level == "standard" else [101])
+    numbers = ch04_design.CEILING_SHEETS + (ch04_design.FULL_SHEETS if level != "easier" else [101])
     for task in partner_terms.make_tasks(numbers, level):
         truth = [q["truth"] for q in task["questions"]]
         for arm, messages in task["prompts"].items():
@@ -96,7 +101,18 @@ def test_filler_never_speaks_about_an_asked_key():
     sheet = partner_terms.make_sheet(5)
     asked = {k for q in sheet["questions"] for k in q["keys"]}
     assert not asked & set(sheet["free_keys"])
-    assert not [x for x in partner_terms.unrelated_filler(sheet) if re.search(PARTNER, x)]
+    other = partner_terms.unrelated_filler(sheet)
+    assert not [x for x in other if re.search(PARTNER + "|return window|restocking fee|delivery fee", x, re.IGNORECASE)]
+
+
+def test_both_fillers_have_the_same_form():
+    """Same length, a date in every line, as many different lines. Only the subject changes."""
+    lines = {arm: TASKS[0]["prompts"][arm][1]["content"].split("\n\nQUESTIONS\n")[0].splitlines()[1:]
+             for arm in ("unrelated_long", "similar_long")}
+    for text in lines.values():
+        assert all(re.search(DATE, line) and re.search(r"\$\d|\d days", line) for line in text)
+        assert len(set(text)) == len(text)
+    assert abs(len(lines["unrelated_long"]) / len(lines["similar_long"]) - 1) < 0.05
 
 
 def test_places():
@@ -116,15 +132,59 @@ def test_places():
 
 
 def test_by_position():
-    rows = [{"arm": a, "position": p} for a in ("similar_long", "similar_long_moved", "short") for p in ("start", "middle")]
+    rows = [{"arm": a, "position": p}
+            for a in ("similar_long", "similar_long_moved", "short") for p in ("start", "middle")]
     assert [r["arm"] for r in partner_terms.by_position(rows)] == ["edge", "middle", "middle", "edge"]
 
 
-def test_the_plan_fits_the_budget():
-    cost = sum((t + ch04_design.OUTPUT_TOKENS) * len(sheets)
-               for sheets in (ch04_design.PILOT_SHEETS, ch04_design.FULL_SHEETS)
-               for t in ch04_design.tokens_per_arm(sheets).values())
-    assert cost <= ch04_design.TOKEN_BUDGET
+# --------------------------------------------------------------------------------------- design
+def pilot_rows(answer, level="standard", arms=ch04_design.ARMS, sheets=ch04_design.PILOT_SHEETS):
+    return [{"task_id": f"{level}-{n:02d}", "arm": a, "completion_tokens": answer,
+             "prompt_tokens": ch04_design.tokens_per_arm([n], level)[a]} for n in sheets for a in arms]
+
+
+@pytest.mark.parametrize("answer", [500, 3000, 6000])
+def test_the_full_run_fits_the_budget_even_if_its_last_sheet_is_the_worst(answer):
+    spent = sum(r["prompt_tokens"] + answer for r in pilot_rows(answer))
+    plan = ch04_design.plan_full(pilot_rows(answer), spent)
+    prompts = sum(ch04_design.tokens_per_arm(ch04_design.FULL_SHEETS).values())
+    before_last = spent + (plan["sheets"] - 1) * (prompts + 5 * answer)
+    assert before_last + prompts + 5 * ch04_design.MAX_TOKENS <= ch04_design.TOKEN_BUDGET
+    assert ch04_design.FEWEST_SHEETS <= plan["sheets"] <= 14
+
+
+def test_longer_answers_buy_fewer_sheets():
+    sheets = [ch04_design.affordable_sheets(1_300_000, n) for n in (1000, 3000, 8000)]
+    assert sheets == sorted(sheets, reverse=True) and sheets[0] > sheets[-1]
+    assert ch04_design.affordable_sheets(0, 1000) == 0 and ch04_design.plan_full([], 0) is None
+
+
+def test_the_fast_p_value_is_the_same_test():
+    for totals in ([1, 2, 3, 0, -1, 4], [0] * 5, [-3, -2, -5, 1, -1, -4, -2]):
+        assert ch04_design.p_value(totals) == pytest.approx(text_experiment.sign_flip(totals, range(len(totals))))
+
+
+def test_highest_error():
+    assert ch04_design.highest_error(0, 24) == pytest.approx(1 - 0.05 ** (1 / 24), abs=1e-6)
+    assert ch04_design.highest_error(0, 72) == pytest.approx(0.0408, abs=0.0005)
+    assert ch04_design.highest_error(5, 5) == 1.0
+    independent, together = ch04_design.error_bounds(2, 72)
+    assert independent < together
+
+
+def test_the_rule_of_the_pilot():
+    def say(short, long, sheets=2, level="standard"):
+        return ch04_design.advice({"short": short, "similar_long": long}, sheets, level)
+    assert "'easier'" in say(60, 50) and "'full'" in say(90, 80) and "'harder'" in say(100, 100)
+    assert "'ceiling'" in say(100, 100, 2, "harder") and "no loss seen" in say(100, 100, 6, "harder")
+    assert "'full'" in say(100, 90, 6, "harder")
+
+
+def test_place_is_an_estimate():
+    assert ("edge", "middle") not in ch04_design.PRIMARY
+    say = lambda low, high: ch04_design.place_verdict({"low": low, "high": high})                     # noqa: E731
+    assert say(-0.1, 0.12).startswith("no difference") and say(-0.2, 0.05).startswith("not decided")
+    assert say(-0.3, -0.05).startswith("a difference")
 
 
 # ------------------------------------------------------------------------------- reading answers
@@ -162,10 +222,10 @@ class FakeModel:
 
     calls, limit = 0, None
 
-    def __init__(self, name):
+    def __init__(self, name, post=None):
         self.name = name
 
-    def ask(self, messages, max_tokens):
+    def ask(self, messages, max_tokens, **options):
         if FakeModel.limit is not None and FakeModel.calls >= FakeModel.limit:
             raise ModelUnavailable("the free daily limit is used up")
         FakeModel.calls += 1
@@ -185,7 +245,7 @@ def fake():
 def test_the_notebook_stops_at_the_daily_limit_and_resumes(fake, monkeypatch):
     FakeModel.limit = 7
     out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel))
-    assert out["new_calls"] == 7 and out["answers"] == 84
+    assert out["new_calls"] == 7 and out["answers"] == 60       # the second sheet is not complete
     FakeModel.limit = None
     out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel))
     assert out["new_calls"] == 3 and out["answers"] == 120
@@ -193,13 +253,129 @@ def test_the_notebook_stops_at_the_daily_limit_and_resumes(fake, monkeypatch):
     assert accuracy["short"] == 100.0 and accuracy["similar_long"] == pytest.approx(91.7)
     pair = next(p for p in out["pairs"] if (p["A"], p["B"]) == ("short", "unrelated_long"))
     assert pair["questions"] == 24 and pair["difference"] == pytest.approx(-1 / 12, abs=0.001)
-    assert any((p["A"], p["B"]) == ("edge", "middle") for p in out["pairs"])
+    place = next(p for p in out["pairs"] if (p["A"], p["B"]) == ("edge", "middle"))
+    assert "p_holm" in pair and "p_holm" not in place
+    assert "'full'" in out["advice"] and out["bounds"]["short"][0] == pytest.approx(0.117, abs=0.001)
     out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel, max_calls="0"))
     assert out["new_calls"] == 0 and out["answers"] == 120
 
 
 def test_an_empty_table_is_no_error(fake, monkeypatch):
     assert json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel, max_calls="0"))["answers"] == 0
+
+
+def test_only_whole_sheets_are_compared(fake, monkeypatch):
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel, max_calls="7"))
+    assert (out["new_calls"], out["sheets"], out["answers"], out["advice"]) == (7, 1, 60, None)
+
+
+def test_the_full_run_gets_its_size_from_the_pilot_and_hides_early_results(fake, monkeypatch):
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel, stage="full"))
+    assert "pilot" in out["advice"] and FakeModel.calls == 0
+    run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel)
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel, stage="full", max_calls="12"))
+    assert out["sheets"] == 2 and out["pairs"] == [] and out["arms"] == [] and out["bounds"] == {}
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel, stage="full"))
+    assert out["sheets"] == 14 and out["pairs"]                             # short answers: the largest size
+    assert text_experiment.tokens_spent(fake, "lakeshore_context.lab.text_answers", "ch04-") <= ch04_design.TOKEN_BUDGET
+
+
+def test_the_ceiling_stage_continues_the_harder_pilot(fake, monkeypatch):
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel, level="harder"))
+    assert out["new_calls"] == 4
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel, level="harder", stage="ceiling"))
+    assert (out["new_calls"], out["sheets"]) == (8, 6)
+
+
+def test_another_limit_or_effort_asks_again_and_rows_never_mix(fake):
+    table, model = "lakeshore_context.main.t", {"m": FakeModel("m")}
+
+    def ask(**settings):
+        return text_experiment.run(fake, table, "x", TASKS[:1], model, ["short"], **settings)
+    low, high = {"reasoning_effort": "low"}, {"reasoning_effort": "high"}
+    assert [ask(max_tokens=8000, options=low), ask(max_tokens=8000, options=low)] == [1, 0]
+    assert [ask(max_tokens=16000, options=low), ask(max_tokens=8000, options=high)] == [1, 1]
+    rows = text_experiment.read(fake, table, "x", 8000, low)
+    assert len(rows) == 12 and rows[0]["finish_reason"] == "stop" and rows[0]["max_tokens"] == 8000
+    assert json.loads(rows[0]["options"]) == low
+
+
+def test_an_older_table_gets_the_new_columns(fake):
+    table, old = "lakeshore_context.main.t", text_experiment.COLUMNS.split(", max_tokens")[0]
+    row = ["x", "m", "short", "standard-01", "q", "count", "start", 1, "hash", "3", "3", "answered", True, "1 = 3", 12,
+           100, 20, 1.0, 1, datetime(2026, 12, 1)]
+    fake.createDataFrame([tuple(row)], old).write.mode("append").saveAsTable(table)
+    assert text_experiment.run(fake, table, "x", TASKS[:1], {"m": FakeModel("m")}, ["short"]) == 1
+    rows = [r.asDict() for r in fake.sql(f"SELECT * FROM {table}").collect()]
+    assert len(rows) == 13 and rows[0]["max_tokens"] is None and rows[0]["answer"] == "3"
+    assert text_experiment.per_arm(rows)[0]["answers"] == 13
+    assert len(text_experiment.read(fake, table, "x", 8000)) == 12          # the old row is kept, not mixed in
+
+
+# ------------------------------------------------------------------------------------ timeouts
+def model_with(*events):
+    """A real Model whose server times out or answers, in this order. Returns it with its guard."""
+    waiting = list(events)
+
+    def post(url, **request):
+        if waiting.pop(0) == "timeout":
+            raise requests.Timeout()
+        usage = {"prompt_tokens": 2500, "completion_tokens": 900,
+                 "completion_tokens_details": {"reasoning_tokens": 800}, "cache_read_input_tokens": 64}
+        return types.SimpleNamespace(status_code=200, headers={}, text="", json=lambda: {
+            "choices": [{"message": {"content": "1 = 5"}, "finish_reason": "stop"}], "usage": usage})
+    guard = text_experiment.TimeoutGuard(post)
+    client = types.SimpleNamespace(config=types.SimpleNamespace(host="https://example.com", authenticate=dict))
+    return {"m": models.Model("m", client=client, post=guard, sleep=lambda s: None)}, guard, waiting
+
+
+def test_one_timeout_is_repeated_and_paid(fake):
+    model, guard, _ = model_with("timeout", "answer")
+    table = "lakeshore_context.main.t"
+    assert text_experiment.run(fake, table, "x", TASKS[:1], model, ["short"], guard=guard) == 1
+    row = text_experiment.read(fake, table, "x", 8000)[0]
+    assert (row["reasoning_tokens"], row["cached_tokens"], row["attempts"]) == (800, 64, 2)
+    assert 10_000 < row["lost_tokens"] < 11_000                             # the prompt and the largest answer
+    assert text_experiment.tokens_spent(fake, table, "x") == 3400 + row["lost_tokens"]
+
+
+def test_two_timeouts_stop_the_run_and_count(fake):
+    model, guard, waiting = model_with("timeout", "timeout", "answer")
+    table = "lakeshore_context.main.t"
+    assert text_experiment.run(fake, table, "x", TASKS[:1], model, ["short"], guard=guard) == 0
+    assert len(waiting) == 1 and text_experiment.tokens_spent(fake, table, "x") > 20_000
+    assert text_experiment.read(fake, table, "x", 8000) == []
+    assert text_experiment.run(fake, table, "x", TASKS[:1], model, ["short"], guard=guard) == 1
+
+
+# ------------------------------------------------------------------------------- the token budget
+class ShopSpark(test_agent.FakeSpark):
+    """The tables of the shop and the documents, for the notebook on the budget."""
+    conf = types.SimpleNamespace(set=lambda *_: None)
+
+    def sql(self, text):
+        return test_agent.Frame([("lakeshore_context",)]) if text == "SHOW CATALOGS" else super().sql(text)
+
+
+def test_the_budget_notebook(monkeypatch, capsys):
+    """The outputs that Chapter 4 prints: the element over its budget, and the answers a limit would cut."""
+    shop = ShopSpark(local_shop.connect(), test_agent.texts.chunk_rows())
+    path = NOTEBOOK.with_name("04-token-budget.py")
+    assert "free half" in run_notebook(path, shop, monkeypatch, FakeModel)
+    out = capsys.readouterr().out
+    assert re.findall(r"(.+?)  .*OVER", out) == ["tool results"]
+    assert "cap   200: 129 of 251 answers cut, 51%" in out and "largest 938" in out
+    assert run_notebook(path, shop, monkeypatch, FakeModel, call_models="yes") == "Done."
+    assert capsys.readouterr().out.count("12 of 12  stop") == 3
+
+
+def test_every_element_of_the_staged_run_has_a_budget():
+    shop = ShopSpark(local_shop.connect(), test_agent.texts.chunk_rows())
+    places = types.SimpleNamespace(name=lambda schema: f"lakeshore_context.{schema}")
+    messages, specs = token_budget.staged_run(
+        shop, places, lambda query: [{"chunk_id": "D01-04", "text": "x", "score": 1}], token_budget.DETOUR)
+    assert set(token_budget.anatomy.estimate(messages[:-1], specs)) == set(token_budget.BUDGET)
+    assert "Only the first 100 rows." in messages[3]["content"] and "2026-06-27" in messages[5]["content"]
 
 
 def test_token_budget_and_pairs(fake):
@@ -210,6 +386,15 @@ def test_token_budget_and_pairs(fake):
     text_experiment.run(fake, "lakeshore_context.main.t", "x", TASKS, model, ARMS, max_calls=5 - new)
     rows = fake.sql("SELECT DISTINCT task_id, arm FROM lakeshore_context.main.t").collect()
     assert len(rows) == 5 and len({r[0] for r in rows}) == 1               # one whole sheet before the next
+
+
+def test_no_sheet_starts_that_cannot_be_finished(fake):
+    model = {"m": FakeModel("m")}
+    new = text_experiment.run(fake, "lakeshore_context.main.t", "x", TASKS, model, ARMS, token_budget=200_000,
+                              whole_tasks=True)
+    assert new == 5
+    assert text_experiment.run(fake, "lakeshore_context.main.t", "y", TASKS, model, ARMS, token_budget=100_000,
+                               whole_tasks=True) == 0
 
 
 def test_lost_answers_are_counted():

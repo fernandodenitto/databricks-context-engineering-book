@@ -95,3 +95,68 @@ Simulated with the test above, one comparison at 5%; in brackets at 5%/3, the ha
 | 20 points | 100% (100%) | 99% (95%) | 100% (100%) |
 
 So the run sees 15 to 20 points. It cannot rule out a loss of 10 points or less.
+
+## Changes before the first run
+
+Written later on 26 December 2026, after a review of the design. Still no model has seen a sheet. The text above is
+the first version and stays as it was. Where the two differ, this section counts.
+
+**Filler.** `unrelated_long` now holds notices of invented campgrounds: cancellation period, site fee, parking fee.
+They have the same form as the notices of the shops, with a date and a number in each line. No question speaks about a
+campground. The two long arms now differ in subject and no longer in form. Lines are slightly longer, so there are
+about 5% fewer of them for the same number of tokens. All arms hold a sheet's needed notices as before.
+
+**Evidence against hypothesis 2.** Levy and others (2024, "Same Task, More Tokens") found the opposite in most of
+their cases: passages on other subjects lowered accuracy more than passages like the relevant ones. We keep the
+hypothesis as written. The test is two-sided, so it can also find the opposite.
+
+**Hypothesis 3 is an estimate.** It claims a small difference, and a test for a difference cannot confirm that. It
+leaves the Holm family. We report edge against middle with its interval, and say "no difference that matters" only if
+the whole clustered interval lies within 15 points of zero. Holm's method now corrects for two tests, hypotheses 1 and
+2, and its harder step is 2.5%.
+
+**Size.** The pilot measures how long the answers are. The notebook then computes how many sheets the rest of the
+budget pays for, in all five arms, and takes that number: at most 14, at least 8, otherwise there is no full run. It
+takes the arm with the longest answers and adds 10%. If answers have 3,000 tokens, that is 12 sheets after the pilot,
+11 after a second pilot at the harder level. A sheet starts only if all its calls fit. Only sheets with an answer in
+every arm are analyzed. The notebook shows no result of the full run before its last sheet. If the budget ends first,
+we report the number of complete sheets and what that number detects.
+
+**Ceiling.** Two sheets are too few to say "no loss". If `similar_long` is still above 95% at the harder level, four
+more sheets follow there, in `short` and `similar_long` (stage `ceiling`, 8 calls, about 136,000 tokens). At 95% or
+less on the six sheets, the full run is made. Above 95%, it is not, and the result is "no loss seen up to about 24,000
+tokens on this task, with this error still possible". The error is a one-sided 95% bound, printed twice: for
+independent questions, and for half as many, because the questions of a sheet partly go wrong together. The six sheets
+include the two of the harder pilot, which were chosen because they looked good, so the bound is a little too kind.
+
+| Right in 72 | Error still possible, independent | Partly together |
+|---|---|---|
+| 72 | 4.1% | 8.0% |
+| 71 | 6.4% | 12.5% |
+| 70 | 8.5% | 12.5% |
+| 69 | 10.4% | 16.5% |
+
+**Settings.** `reasoning_effort` medium and `temperature` 0.7, fixed, sent with each call and saved with each answer.
+The effort is not an arm: this experiment says nothing about it. Also saved: `max_tokens`, `finish_reason`, and
+reasoning and cached tokens if the model reports them. An answer is used again only if prompt, `max_tokens` and
+settings are the same. If the pilot has cut answers and the limit is raised, the pilot is asked again with the new
+limit.
+
+**Timeouts.** A call that times out is sent once more, then the run stops. Each lost attempt counts in the budget with
+its prompt and the largest possible answer.
+
+**Budget.** The notebook stops at 1,480,000 tokens for everything together. The remaining 20,000 are for the estimate
+being wrong.
+
+**What the full run can detect.** Simulated for 12 sheets, one test at 5%; in brackets at 2.5%, the harder step of
+Holm's method. The last column is the chance that the interval confirms equal places if they are equal.
+
+| Questions that change | 10 points | 15 points | 20 points | Equal places confirmed |
+|---|---|---|---|---|
+| 20%, independent | 63% (48%) | 97% (92%) | 100% (100%) | 96% |
+| 30%, independent | 45% (32%) | 83% (71%) | 98% (95%) | 82% |
+| 20%, 30% of a sheet moving together | 41% (30%) | 82% (72%) | 100% (100%) | 64% |
+| 30%, 30% of a sheet moving together | 28% (20%) | 57% (45%) | 85% (75%) | 36% |
+
+The last row is the worst case, and the first table left it out. There the run finds a loss of 15 points about half
+the time. With 8 sheets the same row has 16% (8%), 35% (19%), 62% (42%) and 24%.

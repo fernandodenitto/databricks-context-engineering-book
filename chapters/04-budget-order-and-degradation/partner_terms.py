@@ -10,11 +10,7 @@ Standard library only. Same seed, same text.
 """
 
 import random
-import re
 from datetime import date, timedelta
-
-import shop
-import texts
 
 PARTNERS = ["Birch & Pine", "Birchwood Supply", "Pine Street Outdoors", "Granite Peak Gear", "Granite Lake Sports",
             "High Lake Outfitters", "Highline Outdoors", "Silver Creek Supply", "Silver Fox Sports",
@@ -40,6 +36,30 @@ TOPICS = {                       # name in a question: (possible values, wording
         "Delivery fee for {c} at {p}: ${v} per order, for orders from {d}."]),
 }
 KEYS = [(p, c, t) for p in PARTNERS for c in CATEGORIES for t in TOPICS]
+
+# The other subject: fees of campgrounds. The same three wordings, dates and kinds of value.
+CAMPGROUNDS = [f"{name} Campground" for name in (
+    "Juniper Flat", "Marmot Meadow", "Elk Hollow", "Quartz Bend", "Osprey Point", "Badger Gulch", "Larkspur",
+    "Cottonwood Cove", "Heron Marsh", "Sage Mesa", "Coyote Wash", "Thistle Hill", "Beaver Dam", "Moss Landing",
+    "Sunset Ridge", "Wild Plum", "Otter Slough", "Crescent Bar", "Dry Fork", "Hidden Springs", "Kestrel Bluff",
+    "Mule Deer Flats", "Painted Rock", "Raven Butte", "Rosehip", "Sandy Neck", "Sparrow Glen", "Tamarack",
+    "Windy Gap", "Yarrow Field")]
+STAYS = ["Tent", "Cabin", "Trailer", "Group", "Winter", "Bicycle"]
+STAY_TOPICS = {
+    "cancellation period": (list(range(10, 61)), [
+        "{p}, {c}: for stays booked from {d}, a stay may be cancelled up to {v} days before arrival.",
+        "From {d} the cancellation period at {p} for {c} stays is {v} days before arrival.",
+        "Cancellation period for {c} at {p}: {v} days before arrival, for stays from {d}."]),
+    "site fee": (list(range(3, 40)), [
+        "{p}, {c}: for stays booked from {d}, the site fee is ${v} per night.",
+        "From {d} {p} keeps a site fee of ${v} on each {c} stay.",
+        "Site fee for {c} at {p}: ${v} per night, for stays from {d}."]),
+    "parking fee": (list(range(3, 40)), [
+        "{p}, {c}: for stays booked from {d}, the parking fee is ${v} per night.",
+        "From {d} {p} charges a parking fee of ${v} on each {c} stay.",
+        "Parking fee for {c} at {p}: ${v} per night, for stays from {d}."]),
+}
+STAY_KEYS = [(p, c, t) for p in CAMPGROUNDS for c in STAYS for t in STAY_TOPICS]
 LEVELS = {"easier": (2, 3), "standard": (3, 5), "harder": (5, 7)}      # notices per key, from and to
 FIRST_DAY, DAYS = date(2024, 1, 1), 900                                # notices start in these days
 QUESTIONS = 12                                                         # per sheet: each kind twice
@@ -59,11 +79,11 @@ def day(d):
 
 
 # ----------------------------------------------------------------------------------- notices
-def history(rng, topic, level):
+def history(rng, values, level):
     """[(start date, value)] in order of time. No value comes twice, so a wrong notice shows."""
     n = rng.randint(*LEVELS[level])
     starts = sorted(rng.sample(range(0, DAYS, 7), n))
-    return list(zip([FIRST_DAY + timedelta(s) for s in starts], rng.sample(TOPICS[topic][0], n)))
+    return list(zip([FIRST_DAY + timedelta(s) for s in starts], rng.sample(values, n)))
 
 
 def in_force(notices, on):
@@ -71,10 +91,10 @@ def in_force(notices, on):
     return [value for start, value in notices if start <= on][-1]
 
 
-def write(rng, key, notices):
+def write(rng, key, notices, topics=TOPICS):
     """The notices of one key as sentences, one per notice."""
     partner, category, topic = key
-    return [rng.choice(TOPICS[topic][1]).format(p=partner, c=category, d=day(start), v=value)
+    return [rng.choice(topics[topic][1]).format(p=partner, c=category, d=day(start), v=value)
             for start, value in notices]
 
 
@@ -107,7 +127,7 @@ def make_question(rng, kind, free_keys, level):
     for _ in range({"difference": 1, "cheapest": 2}.get(kind, 0)):
         keys.append(take(lambda k: k[1:] == (category, topic)))
     while True:
-        notices = {k: history(rng, k[2], level) for k in keys}
+        notices = {k: history(rng, TOPICS[k[2]][0], level) for k in keys}
         on = _order_day(rng, list(notices.values()))
         values = [in_force(n, on) for n in notices.values()]
         if len(set(values)) == len(values):                       # no tie, no difference of zero
@@ -154,30 +174,25 @@ def make_sheet(number, level="standard", seed=2026):
 
 
 # ------------------------------------------------------------------------------------ filler
+def filler(sheet, name, keys, topics):
+    """Notices for all these keys, in random order, with as many notices per key as the sheet has."""
+    rng, keys = random.Random(name + sheet["seed"]), list(keys)
+    rng.shuffle(keys)
+    return [s for k in keys for s in write(rng, k, history(rng, topics[k[2]][0], sheet["level"]), topics)]
+
+
 def similar_filler(sheet):
     """Notices for keys no question uses: same words, other partner, category or term."""
-    rng, keys = random.Random("similar" + sheet["seed"]), list(sheet["free_keys"])
-    rng.shuffle(keys)
-    lines = [s for k in keys for s in write(rng, k, history(rng, k[2], sheet["level"]))]
-    return lines
+    return filler(sheet, "similar", sheet["free_keys"], TOPICS)
 
 
 def unrelated_filler(sheet):
-    """Reviews, tickets, product descriptions and guides, without lines about returns or fees."""
-    lines = [p for d in texts.document_rows() if d["doc_type"] == "guide" for p in d["content"].split("\n\n")
-             if not p.startswith("#")]
-    lines += list(texts.PRODUCT_DESCRIPTIONS.values())
-    for seed in (2026, 2027, 2028, 2029):
-        data = shop.generate_shop(seed)
-        lines += [r["review_text"] for r in data["reviews"]] + [t["body"] for t in data["tickets"]]
-    about_terms = re.compile(r"\b(return\w*|refund\w*|fees?|sent? .*back|deliver\w*)\b", re.IGNORECASE)
-    lines = sorted({line.strip() for line in lines if not about_terms.search(line)})
-    random.Random("unrelated" + sheet["seed"]).shuffle(lines)
-    return lines
+    """Notices in the same form about campgrounds. No question mentions one."""
+    return filler(sheet, "unrelated", STAY_KEYS, STAY_TOPICS)
 
 
 # ---------------------------------------------------------------------------------- contexts
-CHARS_PER_TOKEN = {"similar": 3.95, "unrelated": 4.35}        # measured with o200k_base, see README
+CHARS_PER_TOKEN = {"similar": 3.95, "unrelated": 3.85}        # measured with o200k_base, see README
 ZONES = {"start": 0.10, "gap1": 0.30, "middle": 0.20, "gap2": 0.30, "end": 0.10}
 
 

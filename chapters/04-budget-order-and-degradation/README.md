@@ -4,18 +4,22 @@
 
 | File | Content |
 |---|---|
-| `HYPOTHESIS.md` | what we expect and how we will judge it, written before the first run |
+| `HYPOTHESIS.md` | what we expect and how we will judge it, with the changes made before the first run |
+| `04-token-budget.py` | the budget per element, a limit for the answer, three efforts; its first half calls no model |
+| `token_budget.py` | the functions of that notebook |
 | `04-budget-order-and-degradation.py` | Experiment 1: five contexts, same questions |
 | `partner_terms.py` | makes the sheets: notices, questions, truth, filler |
-| `ch04_design.py` | token estimate and power, without a model |
+| `ch04_design.py` | cost, number of sheets, power and error bounds, without a model |
 
 ## Run it
 
-1. Run `setup/00-setup`, or at least have the right to create the schema `lab`. The notebook reads no table of the setup.
-2. Run the notebook with its defaults: the pilot. Read the advice it prints.
-3. Set `stage` to `full` and run it again. When the daily limit stops it, run it again the next day.
+1. `04-token-budget.py` needs the tables of `setup/00-setup`. The experiment reads none of them, only the schema `lab`.
+2. Run `04-budget-order-and-degradation.py` with its defaults: the pilot. Read the advice it prints.
+3. Follow the advice. `stage` = `full` computes its number of sheets from the pilot. When the daily limit stops it, run it
+   again the next day.
 
-Answers go in `lab.text_answers`, twelve rows per call.
+Answers go in `lab.text_answers`, twelve rows per call. A call lost to a timeout leaves one row with status `timeout`.
+An older table gets the new columns the first time a notebook runs.
 
 ## Token estimate
 
@@ -25,21 +29,32 @@ From `python chapters/04-budget-order-and-degradation/ch04_design.py`, with 3,00
 |---|---|---|---|
 | `short` | 2,487 | 11,024 | 65,844 |
 | `similar_mid` | 8,617 | 23,196 | 139,404 |
-| `unrelated_long` | 24,587 | 55,178 | 331,044 |
+| `unrelated_long` | 24,630 | 55,276 | 331,560 |
 | `similar_long` | 24,615 | 55,214 | 331,380 |
 | `similar_long_moved` | 24,615 | 55,214 | 331,380 |
-| **All** | | **199,826** | **1,199,052** |
+| **All** | | **199,924** | **1,199,568** |
 
-Together 1,398,878 tokens. The cap is 1,500,000, and the notebook stops before it. The rest pays for a second pilot
-with two arms, if the first one leaves no room.
+Together 1,399,492 tokens. The cap is 1,480,000 for everything. The size of an answer is an assumption until the pilot
+measures it. It decides the number of sheets:
 
-The prompt sizes come from characters: 3.95 per token for notices, 4.35 for the other text. We measured both ratios with
-the public tokenizer `o200k_base`; the model may count a little differently. The answer size is an assumption. The
-pilot measures it.
+| Tokens per answer | Sheets after the pilot | After a harder pilot | After 6 harder sheets |
+|---|---|---|---|
+| 1,000 | 13 | 13 | 11 |
+| 2,000 | 13 | 12 | 11 |
+| 3,000 | 12 | 11 | 10 |
+| 4,000 | 11 | 10 | 9 |
+| 5,000 | 11 | 10 | 8 |
+| 6,000 | 10 | 9 | 8 |
+
+Below 8 sheets there is no full run. A second pilot at the harder level takes about 68,000 tokens, four more sheets there
+136,000.
+
+The prompt sizes come from characters: 3.95 per token for shop notices, 3.85 for campground notices. We measured both ratios
+with the public tokenizer `o200k_base`; the model may count a little differently. The plan uses the measured size.
 
 ## Limits
 
-- One model, invented notices, one style of text. Twelve questions share a call.
+- One model, one effort, invented notices, one style of text. Twelve questions share a call.
 - The longest context has about 24,600 tokens. The experiment says nothing about longer ones.
-- `similar_long` differs from `unrelated_long` in topic and also in format: notices look alike, reviews do not.
-- Reviews and tickets are made from a limited set of sentences, so `unrelated_long` repeats itself.
+- `similar_long` and `unrelated_long` have the same form, but campgrounds are only one unrelated subject. Reviews or code
+  could act differently.

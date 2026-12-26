@@ -20,6 +20,15 @@ def text_of(content):
     return content or ""
 
 
+def details_of(usage):
+    """Reasoning and cached tokens, only if this model reports them. Both are parts of the totals."""
+    inside = {"reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+              "cached_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens")}
+    direct = {"reasoning_tokens": usage.get("reasoning_tokens"), "cached_tokens": usage.get("cache_read_input_tokens")}
+    found = {k: inside[k] if direct[k] is None else direct[k] for k in direct}
+    return {k: v for k, v in found.items() if v is not None}
+
+
 class Model:
     """One model behind Unity Gateway.
 
@@ -38,7 +47,8 @@ class Model:
 
     def ask(self, messages, max_tokens=4000, temperature=0.7, **options):
         """Send the messages. Returns text, tool_calls, finish_reason, prompt_tokens, completion_tokens,
-        seconds, attempts. Pass `tools=[...]` to let the model ask for a tool."""
+        seconds, attempts, and reasoning_tokens and cached_tokens if the model reports them.
+        Pass `tools=[...]` to let the model ask for a tool."""
         reply = self._call("/chat/completions", {"messages": messages, "max_tokens": max_tokens,
                                                  "temperature": temperature, **options})
         choice, usage = reply["choices"][0], reply["usage"]
@@ -46,7 +56,8 @@ class Model:
                 "tool_calls": choice["message"].get("tool_calls") or [],
                 "finish_reason": choice.get("finish_reason"),
                 "prompt_tokens": usage["prompt_tokens"], "completion_tokens": usage["completion_tokens"],
-                "seconds": reply["seconds"], "attempts": reply["attempts"]}
+                "seconds": reply["seconds"], "attempts": reply["attempts"],
+                **details_of(usage)}
 
     def embed(self, texts):
         """One vector per text, in the same order. Send at most 8: Free Edition refused a batch of 16."""

@@ -17,13 +17,17 @@ from datetime import date, datetime, timezone
 from itertools import product
 from statistics import mean, median
 
+import requests
+
 from . import stats
 from .models import ModelUnavailable
 
 COLUMNS = ("experiment STRING, model STRING, arm STRING, task_id STRING, question_id STRING, kind STRING, "
            "position STRING, repetition INT, prompt_hash STRING, answer STRING, truth STRING, "
            "status STRING, is_correct BOOLEAN, reply STRING, questions_in_call INT, prompt_tokens INT, "
-           "completion_tokens INT, seconds DOUBLE, attempts INT, answered_at TIMESTAMP")
+           "completion_tokens INT, seconds DOUBLE, attempts INT, answered_at TIMESTAMP, "
+           "max_tokens INT, options STRING, finish_reason STRING, reasoning_tokens INT, cached_tokens INT, "
+           "lost_tokens INT")
 NAMES = [c.split(" ")[0] for c in COLUMNS.split(", ")]
 
 
@@ -79,24 +83,74 @@ def plan(tasks, models, arms, repetitions=1, seed=1):
 
 
 def tokens_spent(spark, table, prefix):
-    """Tokens of every saved call of the experiments whose name starts with `prefix`."""
-    row = spark.sql(f"SELECT SUM((prompt_tokens + completion_tokens) / questions_in_call) FROM {table} "
-                    f"WHERE startswith(experiment, '{prefix}')").collect()[0]
+    """Tokens of every saved call of the experiments whose name starts with `prefix`, with the estimate
+    for calls that timed out."""
+    row = spark.sql(f"SELECT SUM((prompt_tokens + completion_tokens + COALESCE(lost_tokens, 0)) / questions_in_call) "
+                    f"FROM {table} WHERE startswith(experiment, '{prefix}')").collect()[0]
     return round(row[0] or 0)
 
 
+def create_table(spark, table):
+    """The table of answers. One made by an older version gets the new columns, empty for the old rows."""
+    spark.sql(f"CREATE TABLE IF NOT EXISTS {table} ({COLUMNS})")
+    present = {row[0] for row in spark.sql(f"DESCRIBE TABLE {table}").collect()}
+    for column in COLUMNS.split(", "):
+        if column.split(" ")[0] not in present:
+            spark.sql(f"ALTER TABLE {table} ADD COLUMN {column}")
+
+
+class TimeoutGuard:
+    """Send requests, but give up at the second timeout in a row: a lost attempt may still cost tokens.
+
+        guard = TimeoutGuard()
+        model = Model(name, post=guard)              and pass `guard` to run()"""
+
+    def __init__(self, post=requests.post):
+        self.post, self.in_a_row, self.lost = post, 0, 0
+
+    def __call__(self, url, **request):
+        try:
+            reply = self.post(url, **request)
+        except requests.Timeout:
+            self.in_a_row, self.lost = self.in_a_row + 1, self.lost + 1
+            if self.in_a_row < 2:
+                raise                                          # the model sends it once more
+            self.in_a_row = 0
+            raise ModelUnavailable("two timeouts in a row")
+        self.in_a_row = 0
+        return reply
+
+    def take_lost(self):
+        """How many attempts timed out since the last look."""
+        lost, self.lost = self.lost, 0
+        return lost
+
+
 def run(spark, table, name, tasks, models, arms, repetitions=1, max_calls=None, token_budget=None,
-        budget_prefix=None, max_tokens=8000, chars_per_token=4.0, save_every=5):
+        budget_prefix=None, max_tokens=8000, chars_per_token=4.0, save_every=5, options=None, whole_tasks=False,
+        guard=None):
     """Ask what is still missing, score it, save it. Returns the number of new calls.
 
-    It stops cleanly at the daily limit, at `max_calls`, and before a call that could take the
-    experiments whose name starts with `budget_prefix` over `token_budget`. Run it again to continue."""
-    spark.sql(f"CREATE TABLE IF NOT EXISTS {table} ({COLUMNS})")
+    It stops cleanly at the daily limit, at `max_calls`, and before a call that could take the experiments
+    whose name starts with `budget_prefix` over `token_budget`. With `whole_tasks` it stops before a task
+    whose missing calls could do that, so no task is left half done. Run it again to continue.
+
+    `options` go to the model with every call. An answer is used again only if the prompt, `max_tokens` and
+    the options are the same. With a `guard`, timed-out attempts are counted at their largest size."""
+    options = options or {}
+    settings = json.dumps(options, sort_keys=True)
+    create_table(spark, table)
     done = {tuple(r) for r in spark.sql(
-        f"SELECT DISTINCT model, arm, task_id, repetition, prompt_hash FROM {table} "
-        f"WHERE experiment = '{name}'").collect()}
+        f"SELECT DISTINCT model, arm, task_id, repetition, prompt_hash, max_tokens, options FROM {table} "
+        f"WHERE experiment = '{name}' AND status <> 'timeout'").collect()}
     spent = tokens_spent(spark, table, budget_prefix or name)
     waiting, calls = [], 0
+
+    def is_done(task, model, arm, repetition):
+        return (model, arm, task["task_id"], repetition, hash_of(task["prompts"][arm]), max_tokens, settings) in done
+
+    def largest(task, arm):
+        return sum(len(m["content"]) for m in task["prompts"][arm]) / chars_per_token + max_tokens
 
     def save():
         nonlocal waiting
@@ -104,26 +158,42 @@ def run(spark, table, name, tasks, models, arms, repetitions=1, max_calls=None, 
             spark.createDataFrame(waiting, COLUMNS).write.mode("append").saveAsTable(table)
             waiting = []
 
+    todo, started = [c for c in plan(tasks, models, arms, repetitions) if not is_done(*c)], None
     try:
-        for task, model, arm, repetition in plan(tasks, models, arms, repetitions):
-            messages = task["prompts"][arm]
-            if (model, arm, task["task_id"], repetition, hash_of(messages)) in done:
-                continue
+        for task, model, arm, repetition in todo:
             if max_calls is not None and calls >= max_calls:
                 break
-            size = sum(len(m["content"]) for m in messages) / chars_per_token + max_tokens
-            if token_budget is not None and spent + size > token_budget:
-                print(f"Stopped: {spent:,} tokens spent, the next call could pass {token_budget:,}.")
+            size, block = largest(task, arm), (task["task_id"], repetition)
+            if whole_tasks:
+                if block != started:
+                    needed = sum(largest(t, a) for t, _, a, r in todo if (t["task_id"], r) == block)
+                started = block
+            else:
+                needed = size
+            if token_budget is not None and spent + needed > token_budget:
+                print(f"Stopped: {spent:,} tokens spent, the next {'task' if whole_tasks else 'call'} could pass "
+                      f"{token_budget:,}.")
                 break
-            reply = models[model].ask(messages, max_tokens=max_tokens)
-            calls, spent = calls + 1, spent + reply["prompt_tokens"] + reply["completion_tokens"]
-            now = datetime.now(timezone.utc).replace(tzinfo=None)
+            messages = task["prompts"][arm]
+            common = {"experiment": name, "model": model, "arm": arm, "task_id": task["task_id"],
+                      "repetition": repetition, "prompt_hash": hash_of(messages), "max_tokens": max_tokens,
+                      "options": settings, "answered_at": datetime.now(timezone.utc).replace(tzinfo=None)}
+            try:
+                reply = models[model].ask(messages, max_tokens=max_tokens, **options)
+            except ModelUnavailable:
+                lost = round(size * guard.take_lost()) if guard else 0
+                if lost:                                       # one row, so that the budget knows
+                    row = {**common, "question_id": "none", "status": "timeout", "questions_in_call": 1,
+                           "prompt_tokens": 0, "completion_tokens": 0, "lost_tokens": lost}
+                    waiting.append(tuple(row.get(c) for c in NAMES))
+                raise
+            lost = round(size * guard.take_lost()) if guard else 0
+            needed -= size
+            calls, spent = calls + 1, spent + reply["prompt_tokens"] + reply["completion_tokens"] + lost
             for row in score(task, reply, max_tokens):
-                row = {**row, **reply, "experiment": name, "model": model, "arm": arm,
-                       "task_id": task["task_id"], "repetition": repetition, "reply": reply["text"],
-                       "prompt_hash": hash_of(messages), "questions_in_call": len(task["questions"]),
-                       "answered_at": now}
-                waiting.append(tuple(row[c] for c in NAMES))
+                row = {**row, **reply, **common, "reply": reply["text"], "questions_in_call": len(task["questions"]),
+                       "lost_tokens": lost}
+                waiting.append(tuple(row.get(c) for c in NAMES))
             if calls % save_every == 0:
                 save()
     except ModelUnavailable as error:
@@ -140,6 +210,22 @@ def group(rows, *keys):
     for row in rows:
         groups.setdefault(tuple(row[k] for k in keys), []).append(row)
     return groups
+
+
+def read(spark, table, name, max_tokens, options=None):
+    """The answers of one experiment that were asked with this limit and these options, as dictionaries."""
+    settings = json.dumps(options or {}, sort_keys=True)
+    return [r.asDict() for r in spark.sql(
+        f"SELECT * FROM {table} WHERE experiment = '{name}' AND status <> 'timeout' "
+        f"AND max_tokens = {max_tokens} AND options = '{settings}'").collect()]
+
+
+def complete_tasks(rows, arms):
+    """The rows of the tasks that have an answer in every one of `arms`."""
+    seen = {}
+    for r in rows:
+        seen.setdefault((r["model"], r["task_id"]), set()).add(r["arm"])
+    return [r for r in rows if set(arms) <= seen[r["model"], r["task_id"]]]
 
 
 def per_arm(rows, *keys):
