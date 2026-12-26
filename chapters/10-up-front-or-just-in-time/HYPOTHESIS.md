@@ -50,4 +50,15 @@ look at.
 - An answer without the line `ANSWER:` is wrong and counted as "no answer line". An answer cut by the limit is wrong and counted as "cut
   off". So is a run that ends at the step limit.
 - The test is done only when all 16 pairs exist.
+- A route that cannot be read counts as wrong, also when `clarify` was expected.
 - The router stage is a description: 48 messages, right or wrong against the label of the author.
+
+## Changed after the first writing, before any call of a model
+
+26 December 2026, independent check. Questions, arms, prompts and the test are the same as before.
+
+- Scoring, alike for both arms: narrow spaces and special hyphens are read as the usual ones, and "1 795" is one number.
+- If the daily limit stops a query of the tool, the question is broken off and asked again. Before, it would have counted as a
+  failure of the tool arm.
+- The tool refuses other tables also in a list with commas, and accepts its own name in any case.
+- Unreadable replies of the router are stored and counted as wrong. Before, they passed as `clarify`.

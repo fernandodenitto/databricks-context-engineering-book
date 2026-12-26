@@ -59,10 +59,20 @@ def test_the_tool_reads_one_table(monkeypatch):
     run_sql = arms_of.make_query(None, "c.lab")
     assert run_sql("SELECT units FROM units_by_month;") == {"rows": [[69]]}
     run_sql("WITH a AS (SELECT * FROM units_by_month) SELECT SUM(units) FROM a")
-    for query in ("SELECT * FROM ch10_delivery", "SELECT 1 FROM units_by_month JOIN lab.answers ON true"):
+    run_sql("SELECT SUM(units) FROM Units_By_Month u WHERE month IN ('2026-04', '2026-05') GROUP BY category, month")
+    for query in ("SELECT * FROM ch10_delivery", "SELECT 1 FROM units_by_month JOIN lab.answers ON true",
+                  "SELECT * FROM units_by_month, ch10_delivery", "SELECT * FROM units_by_month AS u, lab.answers a"):
         with pytest.raises(ToolError):
             run_sql(query)
-    assert len(sent) == 2
+    assert len(sent) == 3
+
+
+def test_the_daily_limit_in_a_query_is_no_failure_of_the_tool(monkeypatch):
+    def refuse(*_, **__):
+        raise RuntimeError("HTTP 400: you have hit your free daily limit")
+    monkeypatch.setattr(arms_of, "run_read_only", refuse)
+    with pytest.raises(ModelUnavailable):
+        arms_of.make_query(None, "c.lab")("SELECT units FROM units_by_month")
 
 
 # ------------------------------------------------------------------------------------- scoring
@@ -70,6 +80,9 @@ def test_reading_an_answer():
     assert delivery.final_answer("The sum is 12.\n**ANSWER: 1,493**") == "1,493"
     assert delivery.final_answer("1493") is None
     assert delivery.is_right(1493, "1,493") and not delivery.is_right(1493, "1493 or 1494")
+    assert delivery.is_right(1795, delivery.final_answer("ANSWER: 1\u202f795"))
+    assert not delivery.is_right(1795, delivery.final_answer("ANSWER: 1 1795"))
+    assert delivery.is_right("Ridgeline 4P Tent", delivery.final_answer("ANSWER: Ridgeline\u00a04P Tent"))
     assert delivery.is_right("Ridgeline 4P Tent", "ridgeline 4p tent") and not delivery.is_right(69, None)
 
 
@@ -176,8 +189,15 @@ def test_what_code_resolves():
 def test_an_unreadable_route_becomes_a_question():
     class Says(ScriptedModel):
         pass
-    assert router.route_by_model(Says("I think data or documents"), "x")[0] == "clarify"
-    assert router.route_by_model(Says("Data"), "x")[0] == "data"
+    assert router.route_by_model(Says("I think data or documents"), "x")[:2] == ("clarify", False)
+    assert router.route_by_model(Says(""), "x")[:2] == ("clarify", False)
+    assert router.route_by_model(Says("Data"), "x")[:2] == ("data", True)
+
+
+def test_an_unreadable_route_is_never_right(fake, monkeypatch):
+    monkeypatch.setattr(router, "route_by_model", lambda model, message: ("clarify", False, 10))
+    out = run(fake, monkeypatch, stage="router")
+    assert out["unreadable"] == 48 and out["dev"] == [0, 24] and out["test"] == [0, 24]
 
 
 def test_the_cost_table_as_printed():

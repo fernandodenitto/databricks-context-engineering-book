@@ -34,7 +34,9 @@ In the workspace, the notebook needs the right to create the schema `lab`, and n
 
 The estimate for `delivery` takes 2,000 tokens of prompt for the pasted table, two or three model calls for the tool,
 and 500 to 1,000 tokens of reasoning and answer per question. The notebook stops before a question that could pass the
-limit, so both stages together stay below 150,000.
+limit by a high estimate, so both stages together should stay below 150,000. The estimate leaves out the rows that a query
+returns. The arithmetic in the book takes 1,340 tokens for the same prompt: characters divided by four, a low guess for a table
+of short numbers.
 
 ## Limits
 

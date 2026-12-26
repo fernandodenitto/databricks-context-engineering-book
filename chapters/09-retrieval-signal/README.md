@@ -31,7 +31,7 @@ In the workspace, run `setup/00-setup` first, then the notebook. The defaults ca
 | `offline` | 0 | 0 |
 | `vectors` | 12, to the embedding model | about 5,000 |
 | `judge` | 37, to the chat model | 10,000 in; 60,000 with the answers is the cap |
-| `09-ai-search.py` | the index embeds 54 chunks and 222 queries | about 8,000 |
+| `09-ai-search.py` | the index embeds 54 chunks and at most 222 queries | about 8,000 |
 
 Characters divided by four. Everything is saved, and a second run asks only for what is missing.
 

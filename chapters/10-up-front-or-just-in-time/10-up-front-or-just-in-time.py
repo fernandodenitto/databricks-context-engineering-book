@@ -91,7 +91,7 @@ for split in ("dev", "test"):
 
 ROUTES = f"{lab}.ch10_routes"
 if STAGE == "router":
-    columns = "model STRING, prompt STRING, message STRING, expected STRING, route STRING, tokens INT"
+    columns = "model STRING, prompt STRING, message STRING, expected STRING, route STRING, readable BOOLEAN, tokens INT"
     spark.sql(f"CREATE TABLE IF NOT EXISTS {ROUTES} ({columns})")
     model, prompt = Model(config.MODEL), hashlib.sha256(router.ROUTER.encode()).hexdigest()[:12]
     saved = [tuple(r) for r in spark.sql(f"SELECT message, tokens FROM {ROUTES} WHERE model = '{model.name}' "
@@ -102,19 +102,20 @@ if STAGE == "router":
             if message in done or spent + 800 > ROUTER_BUDGET:
                 continue
             try:
-                route, used = router.route_by_model(model, message)
+                route, readable, used = router.route_by_model(model, message)
             except ModelUnavailable as error:
                 print("Stopped, run this notebook again later:", error)
                 break
             spent += used
-            spark.createDataFrame([(model.name, prompt, message, expected, route, used)],
+            spark.createDataFrame([(model.name, prompt, message, expected, route, readable, used)],
                                   columns).write.mode("append").saveAsTable(ROUTES)
         else:
             continue
         break
-    chosen = {r[0]: r[1] for r in spark.sql(f"SELECT message, route FROM {ROUTES} WHERE model = '{model.name}' "
-                                            f"AND prompt = '{prompt}'").collect()}
-    out = {"routed": len(chosen), "tokens": spent}
+    replies = spark.sql(f"SELECT message, route, readable FROM {ROUTES} WHERE model = '{model.name}' "
+                        f"AND prompt = '{prompt}'").collect()
+    chosen = {r[0]: r[1] if r[2] else "unreadable" for r in replies}         # never right, also for `clarify`
+    out = {"routed": len(chosen), "tokens": spent, "unreadable": sum(not r[2] for r in replies)}
     for split in ("dev", "test"):
         known = [(m, e) for m, e in router.messages(split) if m in chosen]
         out[split] = [sum(chosen[m] == e for m, e in known), len(known)]

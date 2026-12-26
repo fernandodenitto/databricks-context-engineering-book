@@ -64,13 +64,14 @@ outside: neither the documents nor the data of the shop can answer it"""
 
 
 def route_by_model(model, message):
-    """(route, tokens). A reply that is no route becomes `clarify`."""
+    """(route, readable, tokens). A reply that is no route becomes `clarify`."""
     reply = model.ask([{"role": "system", "content": ROUTER},
                        {"role": "user", "content": message}],
                       max_tokens=500, temperature=0)
     said = [r for r in ROUTES if re.search(rf"\b{r}\b", reply["text"].lower())]
-    route = said[0] if len(said) == 1 else "clarify"
-    return route, reply["prompt_tokens"] + reply["completion_tokens"]
+    readable = len(said) == 1
+    used = reply["prompt_tokens"] + reply["completion_tokens"]
+    return said[0] if readable else "clarify", readable, used
 
 
 # ------------------------------------------------------------------------------- counting

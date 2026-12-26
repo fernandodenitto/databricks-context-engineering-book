@@ -37,9 +37,15 @@ class Metered:
         return reply
 
 
+def plain(text):
+    """Special spaces and hyphens as the usual ones: some models write 1 795 with a narrow space."""
+    text = re.sub(r"[\u00a0\u2007\u2009\u202f]", " ", text)
+    return re.sub(r"[\u2010\u2011]", "-", text).replace("\u2212", "-")
+
+
 def final_answer(text):
     """What follows the last `ANSWER:`, or None."""
-    found = re.findall(r"ANSWER:\s*(.+)", text.replace("*", ""))
+    found = re.findall(r"ANSWER:\s*(.+)", plain(text).replace("*", ""))
     return found[-1].strip().rstrip(".") if found else None
 
 
@@ -48,7 +54,8 @@ def is_right(truth, answer):
     if answer is None:
         return False
     if isinstance(truth, int):
-        numbers = re.findall(r"-?\d[\d,]*(?:\.\d+)?", answer)
+        joined = re.sub(r"(?<=\d) (?=\d{3}\b)", "", answer)                 # 1 795 is one number
+        numbers = re.findall(r"-?\d[\d,]*(?:\.\d+)?", joined)
         return len(numbers) == 1 and float(numbers[0].replace(",", "")) == truth
     return answer.strip(" \"'").lower() == truth.lower()
 
@@ -61,7 +68,7 @@ def fingerprint(agent, question):
 
 
 def largest(agent, question, max_tokens):
-    """More tokens than one question should need: every step taken, every answer full."""
+    """A high estimate for one question: every step taken, every answer full. Rows that a tool returns are not in it."""
     prompt = (len(agent.instructions) + len(question)) / 2.5         # tables have short tokens
     tools = sum(len(json.dumps(tool.spec())) for tool in agent.tools.values()) / 4
     steps = agent.max_steps

@@ -19,6 +19,14 @@ see where we are wrong.
 The truth is whether the labeled sentence is in the three chunks, not whether the question has an answer somewhere. The
 table has four cells, and all four are printed. An unreadable verdict is counted apart and never as MISSING.
 
+## Changed after the first writing, before any call of a model
+
+- 26 December 2026, independent check: P35 was "How many points do I need for free expedited shipping?" with the label "no
+  answer". That is open to dispute, because the documents give the price of expedited shipping and the value of points, and 300
+  points cover it. It is now "Which freight carrier ships the kayaks?". No count changed.
+- 26 December 2026: the judge runs only on the results of `both`. Before, it fell back to words alone when vectors were
+  missing, and two kinds of prompts could have been mixed.
+
 ## What it cannot show
 
 One author, nine short documents, one embedding model, one judge, one repetition.

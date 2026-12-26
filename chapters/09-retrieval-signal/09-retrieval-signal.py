@@ -122,8 +122,10 @@ for name, search in searches.items():
 
 # COMMAND ----------
 
-if STAGE == "judge":
-    search = list(searches.values())[-1]
+if STAGE == "judge" and "both" not in searches:
+    print("The judge waits: some vectors are missing. Run this notebook again.")
+elif STAGE == "judge":
+    search = searches["both"]
     in_force = lambda q: [c for c in search(q) if ranking.valid_on(c, faults.TODAY)]           # noqa: E731
     judge, VERDICTS = Model(config.MODEL), f"{lab}.ch09_verdicts"
     new = measures.judge_all(spark, VERDICTS, judge, in_force, chunk_experiment.hash_of, max_calls=MAX_CALLS)

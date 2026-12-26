@@ -13,6 +13,7 @@ sys.path[:0] = [str(ROOT / folder) for folder in ("shared", "datagen")]
 
 import shop  # noqa: E402
 from ctxlab.agent import Agent, Tool, ToolError  # noqa: E402
+from ctxlab.models import ModelUnavailable  # noqa: E402
 from ctxlab.sql import _code_only, run_read_only  # noqa: E402
 from ctxlab.tools import text_parameter  # noqa: E402
 
@@ -69,16 +70,28 @@ def query_tool(model, run_query):
                  max_tokens=MAX_TOKENS, temperature=0)
 
 
+def tables_in(code):
+    """Every name after FROM or JOIN, also in a list with commas."""
+    one = r"[\w.]+(?:\s+(?:AS\s+)?(?!JOIN\b)\w+)?"
+    lists = re.findall(rf"\b(?:FROM|JOIN)\s+({one}(?:\s*,\s*{one})*)", code, re.IGNORECASE)
+    return [item.split()[0] for names in lists for item in names.split(",")]
+
+
 def make_query(spark, schema):
     """The function behind the tool. It reads one table and no other."""
     def run_sql(query):
         query = query.strip().rstrip("; \n")
         code = _code_only(query.replace("`", ""))
-        own = set(re.findall(r"(\w+)\s+AS\s*\(", code, re.IGNORECASE)) | {TABLE}
-        for name in re.findall(r"\b(?:FROM|JOIN)\s+([\w.]+)", code, re.IGNORECASE):
-            if name not in own:
+        own = {n.lower() for n in re.findall(r"(\w+)\s+AS\s*\(", code, re.IGNORECASE)} | {TABLE}
+        for name in tables_in(code):
+            if name.lower() not in own:
                 raise ToolError(f"There is no table {name}. Read only {TABLE}.")
-        found = run_read_only(spark, query, schema, max_rows=121)
+        try:
+            found = run_read_only(spark, query, schema, max_rows=121)
+        except Exception as error:
+            if "daily limit" in str(error):              # the day is over: no failure of this arm
+                raise ModelUnavailable(str(error)[:300]) from error
+            raise
         return {"rows": [list(row) for row in found]}
     return run_sql
 

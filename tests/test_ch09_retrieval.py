@@ -69,9 +69,9 @@ def test_recall_and_scores_as_printed():
     assert measures.recall_at(in_force) == {"same": {1: 12, 3: 13, 5: 13, 10: 13},
                                             "other": {1: 3, 3: 7, 5: 8, 10: 9}}
     assert measures.recall_at(SEARCH)["same"][1] == 11
-    assert measures.words_read(in_force) == {1: 54, 3: 150, 5: 249, 10: 434}
+    assert measures.words_read(in_force) == {1: 55, 3: 149, 5: 248, 10: 435}
     with_answer, without = measures.top_scores(SEARCH)
-    assert (with_answer[0], with_answer[-1], without[0], without[-1]) == (3.444, 17.018, 2.697, 12.883)
+    assert (with_answer[0], with_answer[-1], without[0], without[-1]) == (3.444, 17.018, 2.697, 12.861)
     assert ranking.best_threshold(with_answer, without) == (3.444, 29)
 
 
@@ -86,6 +86,13 @@ def test_the_table_of_repairs():
                "+ 400 words in prompt": (15, 0, 3, 0, 7, 0, 12, 0),
                "+ refuse on missing words": (18, 0, 3, 0, 1, 0, 3, 12)}
     assert {name: tuple(n[s] for s in faults.STAGES) for name, n in table().items()} == printed
+
+
+def test_the_refusals_as_printed():
+    """12 are `refused wrongly`. Two more answerable questions are refused and already fail at the search."""
+    last = faults.evaluate(faults.repairs()[-1][1], CHUNKS)
+    refused = Counter(p["kind"] == "none" for p, log, _ in last if log["abstained"])
+    assert refused == {True: 9, False: 14}
 
 
 def test_the_planted_questions():
@@ -124,7 +131,7 @@ def test_the_log_joined_with_the_catalog():
     spark.createDataFrame(rows, retrieval_log.COLUMNS).write.mode("append").saveAsTable("lakeshore_context.lab.log")
     names = {"log": "lakeshore_context.lab.log", "knowledge": "lakeshore_context.knowledge"}
     shown = [tuple(r) for r in spark.sql(retrieval_log.WHAT_WAS_SHOWN.format(**names)).collect()]
-    assert shown == [("D09", "2025-01-06", "2026-01-05", 13, 2)]
+    assert shown == [("D09", "2025-01-06", "2026-01-05", 14, 2)]
     never = [r[0] for r in spark.sql(retrieval_log.NEVER_FOUND.format(**names)).collect()]
     assert never == ["D06", "D07", "D08"]
 

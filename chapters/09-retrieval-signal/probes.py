@@ -1,6 +1,7 @@
 """Thirty-seven questions about the shop's nine documents, written by hand.
 
-The first 36 were written before any search ran. The last one was added to show a prompt that is cut.
+36 were written before any search ran. P37 was added to show a prompt that is cut. P35 was replaced on
+26 December 2026: its label was open to dispute (see HYPOTHESIS.md).
 
     same    the question uses the words of the document
     other   the same kind of question in the words of a customer
@@ -50,7 +51,7 @@ PROBES = [
     ("none", "How much does a kayak weigh?", None, None),
     ("none", "Can I change the delivery address after the order has shipped?", None, None),
     ("none", "Do you repair boots that are out of warranty?", None, None),
-    ("none", "How many points do I need for free expedited shipping?", None, None),
+    ("none", "Which freight carrier ships the kayaks?", None, None),
     ("none", "Which sealant should I use on the seams of a tent?", None, None),
     ("same", "Can a kayak be sent with expedited shipping?", "D02", "not available for kayaks"),
 ]

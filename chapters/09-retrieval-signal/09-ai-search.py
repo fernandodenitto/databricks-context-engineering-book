@@ -9,10 +9,11 @@
 # MAGIC 2. Run this notebook with `action` = `create`. It makes a table with two date columns and an index on it.
 # MAGIC 3. Run it with `action` = `delete` when you are done. The endpoint is deleted by `setup/01-search-index`.
 # MAGIC
-# MAGIC No chat model is called. The index embeds 54 chunks and every query, about 5,000 tokens.
+# MAGIC No chat model is called. The index embeds 54 chunks and at most 222 queries, about 8,000 tokens.
 
 # COMMAND ----------
 
+import functools
 import json
 import pathlib
 import sys
@@ -96,7 +97,7 @@ results = {}
 if ACTION == "create":
     for query_type in ("ANN", "HYBRID", "FULL_TEXT"):
         for name, filters in (("all", None), ("in force", IN_FORCE)):
-            search = search_index(query_type, filters)
+            search = functools.cache(search_index(query_type, filters))          # each question is sent once
             with_answer, without = measures.top_scores(search)
             results[f"{query_type}, {name}"] = {
                 "recall": measures.recall_at(search), "with": [with_answer[0], with_answer[-1]],
