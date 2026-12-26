@@ -21,14 +21,24 @@ OVERLAP = 60                    # words: 15% of SIZE
 TOKENS_PER_WORD = 1.25          # estimate, see README
 
 
+def matched_chunks(documents, by_heading):
+    """Blind cuts, family by family, with the mean chunk size of `by_heading` in that family."""
+    chunks = []
+    for family in dict.fromkeys(d.get("family") for d in documents):
+        own = [d for d in documents if d.get("family") == family]
+        ids = {d["doc_id"] for d in own}
+        size = chunking.size_like(own, [c for c in by_heading if c["doc_id"] in ids])
+        chunks += chunking.cut(own, lambda t: chunking.fixed(t, size))
+    return chunks
+
+
 def make_arms(documents):
-    """{arm: chunks}. `fixed_matched` cuts blindly, with the mean size of the `headings` chunks."""
+    """{arm: chunks}. `fixed_matched` cuts blindly, with the mean size that `headings` has in each family."""
     by_heading = chunking.cut(documents, lambda t: chunking.headings(t, SIZE))
-    matched = round(mean(c["words"] for c in by_heading))
     return {
         "fixed": chunking.cut(documents, lambda t: chunking.fixed(t, SIZE)),
         "fixed_overlap": chunking.cut(documents, lambda t: chunking.fixed(t, SIZE, OVERLAP)),
-        "fixed_matched": chunking.cut(documents, lambda t: chunking.fixed(t, matched)),
+        "fixed_matched": matched_chunks(documents, by_heading),
         "headings": by_heading,
         "paragraphs": chunking.cut(documents, lambda t: chunking.paragraphs(t, SIZE)),
     }

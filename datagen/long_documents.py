@@ -2,7 +2,7 @@
 
 The nine policies and guides in `texts.py` are short: the longest has 366 words and its longest section
 80, so a chunk of usual size holds a whole document and there is nothing to compare. These documents have
-1,000 to 3,000 words and four different shapes:
+1,000 to 3,600 words and four different shapes:
 
 - `manual`     workshop manuals of rental gear: many short sections
 - `handbook`   trip handbooks: few sections, each longer than a chunk
@@ -10,7 +10,8 @@ The nine policies and guides in `texts.py` are short: the longest has 366 words 
 - `notes`      minutes of workshop meetings: paragraphs only, no headings
 
 Every document hides eight facts, one of each kind of its family, and the generator records where each
-fact starts and ends. Those spans are the relevance labels: they know nothing about chunks.
+fact starts and ends. Two kinds in every family are long, 87 to 109 words, and half of their wordings run over
+two paragraphs: no overlap of usual size protects them. Those spans are the relevance labels: they know nothing about chunks.
 Standard library only. Same seed, same documents. Nothing here changes what `texts.py` returns.
 """
 
@@ -89,10 +90,17 @@ FACTS = {
     "manual": {
         "return_check": ("After every rental", [
             "Before it goes back on the rack, do these in order. First, {check}. Second, {check2}. Third, "
-            "{check3}. Anything that fails goes on the red shelf with a note, and stays there until somebody "
-            "from the workshop has signed it off.",
-            "Four things happen at the counter while the customer is still there: {check}, {check2}, {check3}, "
-            "and write the result on the rental slip. Skip none of them on a busy day."],
+            "{check3}. Then set it up once the way a customer would, load it lightly, and listen for "
+            "anything that creaks. Write the result and your initials on the rental slip, because the "
+            "next person reads the slip and not your mind. Anything that fails goes on the red shelf with "
+            "a note that says what you saw. It stays there until somebody from the workshop has signed it "
+            "off, also on a Saturday when we run short.",
+            "Four things happen at the counter while the customer is still there: {check}, {check2}, "
+            "{check3}, and write the result on the rental slip. Skip none of them on a busy day, and ask "
+            "the customer to sign the slip.\n\n"
+            "Two more follow in the workshop on the same day. Set it up once and load it lightly, then "
+            "leave it alone for ten minutes and look again. If something has moved, it goes on the red "
+            "shelf with a note, and only the workshop can release it from there."],
             ["What do we have to look at when a customer brings back the {name}?",
              "Give me the steps of the return inspection for the {name}."], "return inspection"),
         "soap": ("Cleaning", [
@@ -124,8 +132,18 @@ FACTS = {
             ["When do we stop renting out the {name}?",
              "After how much use does the {name} go to the used-gear sale?"], "end of rental life"),
         "store": ("Storage", [
-            "Keep it {way}, in a room between {cold} and {warm} degrees Fahrenheit.",
-            "The store room should stay between {cold} and {warm} degrees Fahrenheit. Keep it {way}."],
+            "Keep it {way}, in a room between {cold} and {warm} degrees Fahrenheit. Loosen every strap "
+            "first, so that nothing is under tension for months, and leave the covers open a little. "
+            "Nothing may lie on top of it, and it must not touch an outside wall, where the damp "
+            "collects. In the middle of the winter somebody turns it once and looks at the side that was "
+            "hidden. If the room gets colder than {cold} degrees for more than a day, bring it into the "
+            "workshop until the heating works again.",
+            "The store room should stay between {cold} and {warm} degrees Fahrenheit. Read the "
+            "thermometer by the door, not the one near the heater, and write the number on the sheet once "
+            "a week.\n\n"
+            "Keep it {way}. Loosen every strap, leave the covers open a little, and put nothing on top. "
+            "Halfway through the winter, turn it once and look at the side that was hidden. A mark that "
+            "was not there in the fall means that it goes to the workshop before the season starts."],
             ["How should the {name} be kept over the winter, and at what temperature?",
              "In what position and climate do we store the {name}?"], "storage conditions"),
         "bench": ("Repairs", [
@@ -163,10 +181,18 @@ FACTS = {
             ["How much water does each person carry on the {name}, and from where?",
              "Where is the dry stretch of the {name}?"], "water to carry"),
         "turnaround": ("The second day", [
-            "If the last guest is not at {place} by {late}, the whole group turns around and sleeps at {place2}. The "
-            "guides do not discuss this on the spot.",
-            "The cut-off is {late} at {place}. Later than that we go back to {place2} for the night, however good the "
-            "sky looks."],
+            "If the last guest is not at {place} by {late}, the whole group turns around and sleeps at "
+            "{place2}. The guides do not discuss this on the spot, and they do not split the group. One "
+            "guide walks ahead to {place2} and starts the stove, and the other stays with the slowest "
+            "guest. The shop hears about it on the next call and moves the ride home. Nobody pays for the "
+            "extra night. The guides write down the hour, the weather and the reason, because the shop "
+            "uses these notes to plan the next season.",
+            "The cut-off is {late} at {place}. Later than that we go back to {place2} for the night, "
+            "however good the sky looks. What counts is the arrival of the last guest, not of the first.\n\n"
+            "On the way back one guide goes ahead to {place2} and starts the stove, while the other walks "
+            "behind the slowest guest. The shop moves the ride home after the next call, and the extra "
+            "night costs the guests nothing. The next morning starts from {place2} on the short path, "
+            "without a second attempt."],
             ["At what hour does the {name} group have to give up and go back?",
              "What is the turnaround rule on the {name}?"], "turnaround time"),
         "wind": ("The second day", [
@@ -184,10 +210,18 @@ FACTS = {
             ["Until when can a guest on the {name} report a food allergy?",
              "How much food is planned per person on the {name}?"], "deadline for the kitchen"),
         "radio": ("If something goes wrong", [
-            "The guides call the shop on channel {channel} every {every} hours. After two missed calls the shop "
-            "alerts the county rescue team.",
-            "Radio contact is on channel {channel}, once every {every} hours. Two calls missed in a row mean that "
-            "the shop calls the county rescue team."],
+            "The guides call the shop on channel {channel} every {every} hours. They give the place, the "
+            "number of guests and the hour of the next call, and the shop repeats all three. After one "
+            "missed call the shop keeps listening and tries the guides' phones. After two missed calls in "
+            "a row it alerts the county rescue team and hands over the route, the list of guests and the "
+            "last known place. Somebody at the shop stays on the channel until the group is found, and "
+            "writes every call in the log.",
+            "Radio contact is on channel {channel}, once every {every} hours. The guides say where they "
+            "are and how many guests are with them, and the shop repeats it.\n\n"
+            "Two calls missed in a row mean that the shop calls the county rescue team. It hands over the "
+            "route, the list of guests and the last known place, and somebody stays on the channel until "
+            "the group is found. One missed call is no alarm yet: the shop tries the guides' phones and "
+            "waits for the next hour."],
             ["How do guides on the {name} stay in contact with the shop?",
              "What happens if the {name} group goes silent?"], "radio schedule"),
         "pickup": ("The last day", [
@@ -223,10 +257,19 @@ FACTS = {
             ["How long does {name} hold on to reference pieces?",
              "How many pieces of a production run does {name} put aside?"], "reference samples"),
         "defect": ("Quality", [
-            "If more than {defects} percent of a delivery is faulty, the buyer may send all of it back. Below that, "
-            "the seller replaces the faulty pieces within {sorted} days.",
-            "Faulty pieces are replaced within {sorted} days. Once they pass {defects} percent of a delivery, the "
-            "buyer may refuse the whole delivery."],
+            "If more than {defects} percent of a delivery is faulty, the buyer may send all of it back at "
+            "the cost of the seller. Below that, the seller replaces the faulty pieces within {sorted} "
+            "days. The buyer checks a delivery within two weeks and reports what it finds with "
+            "photographs and the numbers of the cartons. Faults that nobody could see at that time may be "
+            "reported later, but no later than one year after the delivery. Until the matter is settled, "
+            "the buyer keeps the faulty pieces apart from the others and pays only for the good ones.",
+            "Faulty pieces are replaced within {sorted} days. The buyer reports them within two weeks of "
+            "the delivery, with photographs and the numbers of the cartons, and keeps them apart from the "
+            "good ones.\n\n"
+            "Once they pass {defects} percent of a delivery, the buyer may refuse the whole delivery, and "
+            "the seller collects it at its own cost. A fault that nobody could see at first may still be "
+            "reported up to one year after the delivery. The buyer pays for the good pieces in any case, "
+            "unless it refuses the delivery as a whole."],
             ["When can we refuse a whole shipment from {name}?",
              "What does {name} do about faulty pieces?"], "limit for faulty goods"),
         "price": ("Price changes", [
@@ -241,10 +284,18 @@ FACTS = {
             "number must be readable on two sides."],
             ["How heavy can a box from {name} be?", "How must {name} pack and mark its cartons?"], "carton limits"),
         "ending": ("End of the agreement", [
-            "Either side can end this agreement with {ending} months of written notice. The seller then buys back "
-            "up to {stock} percent of unsold goods.",
-            "It ends {ending} months after one side says so in writing, and up to {stock} percent of the unsold "
-            "goods go back to the seller at cost."],
+            "Either side can end this agreement with {ending} months of written notice. The seller then "
+            "buys back up to {stock} percent of unsold goods, at the price the buyer paid and without the "
+            "cost of transport. Orders confirmed before the notice are still delivered and paid. Tools "
+            "and drawings go back to the side that owns them within a month. If one side breaks the "
+            "agreement and does not put it right within thirty days of a warning, the other may end it at "
+            "once, and in that case the seller has to take back nothing.",
+            "It ends {ending} months after one side says so in writing. Orders confirmed before that day "
+            "are still delivered and paid, and tools and drawings go back to the side that owns them.\n\n"
+            "Up to {stock} percent of the unsold goods go back to the seller at cost, and the buyer pays "
+            "for the transport. If one side breaks the agreement and does not put it right within thirty "
+            "days of a warning, the other may end it at once. In that case the seller does not have to "
+            "take back any goods."],
             ["How do we get out of the contract with {name}?",
              "What happens to unsold stock if we part ways with {name}?"], "notice to end the agreement"),
     },
@@ -267,10 +318,18 @@ FACTS = {
             ["Which training did the {name} meeting plan?",
              "Who gives the staff course announced in {name}?"], "planned training"),
         "machine": ("", [
-            "The {machine} stands still because of {fault}. {person} has ordered the part, and until it comes the "
-            "work goes to the outside shop.",
-            "Nobody can use the {machine} for now: {fault}. {person} is on it, and urgent jobs go to the outside "
-            "shop."],
+            "The {machine} stands still because of {fault}. It stopped in the middle of an order, and "
+            "nobody was hurt. {person} has ordered the part, and until it comes the work goes to the "
+            "outside shop. Urgent jobs go there first, and the counter tells customers that they will "
+            "wait a few days longer. {person2} hangs a sign on the switch so that nobody tries it in the "
+            "meantime. When the part is here, two of us fit it together and run the machine empty for an "
+            "hour before it takes real work again.",
+            "Nobody can use the {machine} for now: {fault}. It showed in the morning, before the first "
+            "job, and {person} switched everything off and put a sign on it.\n\n"
+            "{person} is on it, and urgent jobs go to the outside shop until the part is here. The "
+            "counter tells customers that they will wait a few days longer. {person2} asks the maker "
+            "whether this can happen again and what a yearly check would cost. After the repair the "
+            "machine runs empty for an hour, and two of us listen to it."],
             ["Which machine was out of order in {name}, and why?",
              "What equipment problem came up at the {name} meeting?"], "machine out of order"),
         "rental": ("", [
@@ -290,8 +349,18 @@ FACTS = {
             ["What did we decide in {name} about things customers forget?",
              "How long is lost property kept, according to the {name} minutes?"], "rule for lost property"),
         "keys": ("", [
-            "From next week {person} opens the workshop and {person2} locks it. The spare key is with {person3}.",
-            "{person} has the early shift with the key, {person2} closes, and {person3} holds the spare."],
+            "From next week {person} opens the workshop and {person2} locks it. The spare key is with "
+            "{person3}. Whoever opens also switches on the air and looks at the notes from the evening "
+            "before. Whoever locks checks the back door, the windows and the two heaters, and signs the "
+            "sheet next to the light switch. If one of them is ill, {person3} takes over and tells the "
+            "counter. No key is lent to anybody else, not even for an hour, and a lost key is reported on "
+            "the same day because the lock has to be changed.",
+            "{person} has the early shift with the key, {person2} closes, and {person3} holds the spare. "
+            "This starts next week and holds until the end of the season, unless somebody wants to trade.\n\n"
+            "The early shift switches on the air and reads the notes from the evening before. The late "
+            "shift checks the back door, the windows and the two heaters, and signs the sheet next to the "
+            "light switch. If one of them is ill, {person3} steps in. Nobody lends a key, and a lost one "
+            "is reported on the same day."],
             ["Who opens and closes the workshop since {name}?",
              "Who got the spare key at the {name} meeting?"], "key holders"),
     },
@@ -313,7 +382,7 @@ AROUND = {
         "{person} wrote this section after a bad weekend with three broken pieces.",
         "Never lend out the last working one without telling the counter.",
         "Hold the {part} with one hand and turn it slowly with the other.",
-        "A {part} from another model fits badly, even when it looks the same.",
+        "The {part} of another model fits badly, even when it looks the same.",
         "{person} keeps a sample of a good {part} and a bad one in the glass case.",
         "Compare the {part} with the {part2}: both should move without a sound.",
         "Start at the {part} and work toward the {part2}.",

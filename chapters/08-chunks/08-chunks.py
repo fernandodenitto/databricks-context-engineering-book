@@ -9,7 +9,7 @@
 # MAGIC `setup/00-setup`, only the schema `lab` that it creates.
 # MAGIC
 # MAGIC - Every vector is saved. If the run stops, run the notebook again: it continues.
-# MAGIC - It makes about 230 embedding calls of 8 texts, about 430,000 tokens. It calls no chat model.
+# MAGIC - It makes about 220 embedding calls of 8 texts, about 450,000 tokens. It calls no chat model.
 # MAGIC - To look at the analysis without calling a model, set `max_calls` to 0.
 
 # COMMAND ----------
@@ -84,18 +84,27 @@ if missing:
 # MAGIC ## Search and judge
 # MAGIC
 # MAGIC Plain Python compares every question with every chunk. It takes some seconds.
+# MAGIC
+# MAGIC `recall_800w` decides: the share of the answer in the first 800 words that the search returns. Beside every
+# MAGIC score stands what a search gets that finds the right document and then guesses.
 
 # COMMAND ----------
 
-METRICS = ["ndcg", "recall", "whole", "recall_budget"]
+DECIDES = "recall_800w"
+METRICS = ["recall_400w", DECIDES, "recall_1600w", "ndcg", "recall", "whole"]
+MARGIN = 0.10                                       # the smallest difference that matters
 vectors = chunk_experiment.load_vectors(spark, VECTORS, model.name)
-rows = chunk_experiment.evaluate([q for q in queries if q["split"] == SPLIT], arms, documents, vectors)
+asked = [q for q in queries if q["split"] == SPLIT]
+rows = chunk_experiment.evaluate(asked, arms, documents, vectors)
+guessed = chunk_experiment.guess(asked, arms, documents)
 
 
 def averages(*keys):
-    """The mean of every metric for each value of the keys."""
+    """The mean of every metric for each value of the keys, and the same for the search that guesses."""
+    by_guess = text_experiment.group(guessed, *keys)
     return [{**dict(zip(keys, values)), "queries": len(group),
-             **{m: round(mean(r[m] for r in group), 3) for m in METRICS}}
+             **{name: round(mean(r[m] for r in part), 3) for m in METRICS
+                for name, part in ((m, group), (f"{m}_guess", by_guess[values]))}}
             for values, group in sorted(text_experiment.group(rows, *keys).items())]
 
 
@@ -108,18 +117,23 @@ display(pd.DataFrame(averages("family", "arm")))
 # MAGIC %md
 # MAGIC ## Results per pair of arms
 # MAGIC
-# MAGIC Four comparisons of nDCG@10 test the hypotheses, and `p_holm` corrects for them. The other metrics describe.
+# MAGIC Three comparisons of `recall_800w` are tested, and `p_holm` corrects for them. Overlap is judged by its interval
+# MAGIC alone: "no difference that matters" needs the whole interval within the margin. The other metrics describe.
 # MAGIC The clusters are the kinds of question.
 
 # COMMAND ----------
 
-PRIMARY = [("fixed", "headings"), ("fixed", "fixed_overlap"), ("fixed_matched", "headings"), ("fixed", "paragraphs")]
-pairs = {m: text_experiment.compare(rows, PRIMARY, score=m, cluster="kind") for m in METRICS}
-pairs = {m: text_experiment.rounded(text_experiment.holm(t, PRIMARY) if m == "ndcg" else t)
+TESTED = [("fixed", "headings"), ("fixed_matched", "headings"), ("fixed", "paragraphs")]
+OVERLAP = ("fixed", "fixed_overlap")
+pairs = {m: text_experiment.compare(rows, [*TESTED, OVERLAP], score=m, cluster="kind") for m in METRICS}
+pairs = {m: text_experiment.rounded(text_experiment.holm(t, TESTED) if m == DECIDES else t)
          for m, t in pairs.items()}
 for metric, table in pairs.items():
     print(metric)
     display(pd.DataFrame(table))
+overlap = next(t for t in pairs[DECIDES] if (t["A"], t["B"]) == OVERLAP)
+within_margin = -MARGIN < overlap["low"] and overlap["high"] < MARGIN
+print("overlap:", "no difference that matters" if within_margin else "no claim, the numbers only describe")
 
 # COMMAND ----------
 
@@ -132,7 +146,7 @@ for metric, table in pairs.items():
 
 n = sum(q["split"] == "full" for q in queries)
 detectable = {f"{t['A']} / {t['B']}": round(2.8 * t["sd"] * (max(1, t["design_effect"]) / n) ** 0.5, 3)
-              for t in pairs["ndcg"]}
+              for t in pairs[DECIDES]}
 print(n, "queries:", detectable)
 
 # COMMAND ----------
@@ -146,4 +160,4 @@ spark.createDataFrame([tuple(r[c] for c in names) for r in rows], ", ".join(
 # COMMAND ----------
 
 dbutils.notebook.exit(json.dumps({"missing": 0, "split": SPLIT, "arms": arms_table, "pairs": pairs,
-                                  "detectable": detectable}))
+                                  "detectable": detectable, "overlap_within_margin": within_margin}))
