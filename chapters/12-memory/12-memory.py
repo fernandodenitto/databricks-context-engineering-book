@@ -57,9 +57,10 @@ def ask(name, tasks, arms, calls_left):
                                budget_prefix="ch12-", save_every=10)
 
 
-def saved(name):
-    return [r.asDict() for r in spark.sql(f"SELECT * FROM {ANSWERS} WHERE experiment = '{name}' "
-                                          "AND status <> 'timeout'").collect()]
+def saved(name, tasks):
+    """The saved answers to these prompts."""
+    rows = text_experiment.read(spark, ANSWERS, name, memory_arms.MAX_TOKENS)
+    return memory_arms.of_these_prompts(rows, tasks)
 
 # COMMAND ----------
 
@@ -97,7 +98,8 @@ for question in customers[0]["questions"]:
 
 topic_tasks = memory_arms.topic_tasks(customers)
 used = ask(TOPICS, topic_tasks, ["topics"], MAX_CALLS)
-topics = memory_arms.read_topics(saved(TOPICS))
+topic_rows = saved(TOPICS, topic_tasks)
+topics = memory_arms.read_topics(topic_rows)
 if len(topics) < len(topic_tasks):
     stop(f"{len(topic_tasks) - len(topics)} questions have no topic yet")
 asked = [q for c in customers for q in c["questions"]]
@@ -170,16 +172,23 @@ print(used + new, "new calls,", f"{text_experiment.tokens_spent(spark, ANSWERS, 
 # MAGIC ## Results per arm
 # MAGIC
 # MAGIC `stale` counts answers that used to be true, `declined` those that say it is not known, `other` wrong values.
-# MAGIC When the answer really is not known, declining is `right`.
+# MAGIC When the answer really is not known, declining is `right`. While the run is unfinished, only questions with an
+# MAGIC answer in every arm count. The call that names the topic is a cost of `structured` alone.
 
 # COMMAND ----------
 
-rows = memory_arms.score(saved(EXPERIMENT), customers)
+answers = saved(EXPERIMENT, tasks)
+rows = memory_arms.score(text_experiment.complete_tasks(answers, ARMS), customers)
+complete = len(rows) == len(tasks) * len(ARMS)
+if not complete:
+    print(f"Not finished: {len(answers)} of {len(tasks) * len(ARMS)} answers. Judge nothing before the last one.")
 arms_table = memory_arms.outcomes(rows)
 kinds_table = memory_arms.outcomes(rows, "kind", "arm")
 if rows:
     display(pd.DataFrame(arms_table))
     display(pd.DataFrame(kinds_table))
+topic_tokens = sum(r["prompt_tokens"] + r["completion_tokens"] for r in topic_rows) / len(topic_rows)
+print(f"structured: add {topic_tokens:.0f} tokens per question for the call that names the topic")
 
 # COMMAND ----------
 
@@ -188,10 +197,11 @@ if rows:
 # MAGIC
 # MAGIC Differences are B minus A, as a share. Test 2 uses only the questions for which ten memories are enough, so
 # MAGIC a loss can only come from the twenty extra ones. Test 3 counts stale answers to questions about updated facts.
+# MAGIC The tests are made once, when every answer is there. The pilot shows the lines, but tests nothing.
 
 # COMMAND ----------
 
-pairs = text_experiment.rounded(memory_arms.compare(rows, enough))
+pairs = text_experiment.rounded(memory_arms.compare(rows, enough)) if complete else []
 if pairs:
     display(pd.DataFrame(pairs))
 
@@ -218,5 +228,6 @@ if STAGE == "pilot":
 
 # COMMAND ----------
 
-dbutils.notebook.exit(json.dumps({"new_calls": used + new, "answers": len(rows), "arms": arms_table, "reach": reach,
+dbutils.notebook.exit(json.dumps({"new_calls": used + new, "answers": len(answers), "arms": arms_table, "reach": reach,
+                                  "topic_tokens": round(topic_tokens),
                                   "enough": len(enough), "pairs": pairs, "advice": advice}, default=str))

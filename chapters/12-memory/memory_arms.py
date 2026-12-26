@@ -100,30 +100,58 @@ def right_topic(question):
 
 def read_topics(rows):
     """{question_id: topics the model named}. Unknown names are dropped, at most three stay."""
-    return {r["question_id"]: [t for t in re.findall(r"[a-z_]+", r["answer"] or "")
+    return {r["question_id"]: [t for t in dict.fromkeys(re.findall(r"[a-z_]+", (answer_of(r) or "").lower()))
                                if t in customer_memories.TOPICS][:3] for r in rows}
 
 
+def of_these_prompts(rows, tasks):
+    """The saved rows that answer the prompts as they are now. Answers to an older prompt do not count."""
+    now = {(t["task_id"], arm): text_experiment.hash_of(p) for t in tasks for arm, p in t["prompts"].items()}
+    return [r for r in rows if now.get((r["task_id"], r["arm"])) == r["prompt_hash"]]
+
+
 # ---------------------------------------------------------------------------- the scoring
-WORDS = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5"}
+NUMBERS = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven")
+SAME = {**{word: str(n) for n, word in enumerate(NUMBERS, 1)}, "grey": "gray", "e mail": "email", "sms": "text message",
+        "campervan": "camper van", "xl": "extra large"}
+DECLINED = (r"not (?:known|stated|recorded|mentioned|specified|given|available|in the notes)\b|unknown\b|"
+            r"no (?:information|notes?)\b|(?:do|does) not (?:say|hold|mention|contain|show|state)\b")
+REMARK = r"\s*\((?![^)]*\bor\b)[^)]*\)\W*$"                               # brackets at the end
+ASIDE = (r"[,;.]\s*(?:it |they |and )?(?:previously|formerly|earlier|before|was|were|used to|no longer|not|instead of)"
+         r"\b.*$")
+
+
+def answer_of(row):
+    """The answer of a call. There is one question per call, so a reply of one line may lack the `1 =`."""
+    lines = [line for line in (row.get("reply") or "").splitlines() if line.strip()]
+    return row["answer"] or (lines[0].strip(" *`.") if len(lines) == 1 and row["status"] != "cut" else None)
+
+
+def plain(text):
+    """One spelling: lower case, spaces for hyphens, digits for numbers."""
+    text = " ".join(text.translate(text_experiment.PLAIN).lower().replace("-", " ").split())
+    return re.sub(r"\b(?:" + "|".join(SAME) + r")\b", lambda m: SAME[m[0]], text)
 
 
 def outcome(question, answer):
-    """right, stale (a value that used to be true), declined, other (a wrong value) or missing."""
+    """right, stale (a value that used to be true), declined, other (a wrong value) or missing.
+
+    A remark after the value does not count: `44 (before: 43)` is 44, `not known (a friend wears 38)` is declined.
+    Only arms that show old notes and notes about relatives tempt a model to such remarks."""
     if not answer:
         return "missing"
-    text = answer.lower()
-    if len(question["vocabulary"][0]) == 1:                               # people in the tent, gloves
-        text = " ".join(WORDS.get(w, w) for w in text.split())
+    text = re.sub(r"\d{4}-\d{2}-\d{2}", " ", answer.translate(text_experiment.PLAIN))     # the date of a note
+    text = plain(re.sub(ASIDE, "", re.sub(REMARK, "", text), flags=re.IGNORECASE | re.DOTALL))
     named = set()
     for value in sorted(question["vocabulary"], key=len, reverse=True):   # "extra large" before "large"
-        pattern = rf"(?<!\w){re.escape(value.lower())}(?!\w)"
+        pattern = rf"(?<!\w){re.escape(plain(value))}(?!\w)"
         if re.search(pattern, text):
             named.add(value)
             text = re.sub(pattern, " ", text)
-    if not named:
-        declined = re.search(r"\bnot (known|stated|recorded)\b|\bunknown\b", text)
-        found = "declined" if declined else "other"
+    if re.match(rf"\W*(?:{DECLINED})", text) or not named and re.search(rf"\b(?:{DECLINED})", text):
+        found = "declined"
+    elif not named:
+        found = "other"
     else:
         found = named.pop() if len(named) == 1 else "other"
     if found == question["truth"] or (found == "declined" and question["truth"] == "not known"):
@@ -136,7 +164,7 @@ def score(rows, customers):
     questions = {q["question_id"]: q for c in customers for q in c["questions"]}
     scored = []
     for row in rows:
-        result = outcome(questions[row["question_id"]], row["answer"])
+        result = outcome(questions[row["question_id"]], answer_of(row))
         scored.append({**row, "outcome": result, "right": result == "right", "stale": result == "stale"})
     return scored
 
@@ -180,7 +208,8 @@ def reach(customers, vectors, ks=(1, 3, 10, 30)):
 
 def covered(customers, vectors, k=10):
     """Questions whose needed memories are all among the first k. For these a longer list adds
-    nothing but company: a loss can only come from the extra memories."""
+    nothing but company: a loss can only come from the extra memories. A question that no memory
+    answers needs none, so it always counts."""
     return {q["question_id"] for c in customers for q in c["questions"]
             if set(q["needs"]) <= {m["memory_id"] for m in by_meaning(q, c["memories"], vectors, k)}}
 
@@ -264,7 +293,7 @@ def power(templates, difference, changed, alpha, together=0.0, runs=400, draws=6
         return -1 if u < loses else 1 if u < changed else 0
 
     for run in range(runs):
-        common = {t: draw() for t in set(templates)}
+        common = {t: draw() for t in sorted(set(templates))}   # sorted: the same result in every run
         moved = [common[t] if rng.random() < together else draw() for t in templates]
         found += sum(moved) > 0 and text_experiment.sign_flip(moved, templates, draws, seed + run) <= alpha
     return found / runs

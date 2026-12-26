@@ -12,7 +12,7 @@
 | `memory_arms.py` | the arms, the scoring, the token estimate and the power |
 | `search_without_a_model.py` | what a search by words brings, on your computer, in seconds |
 | `12-memory-on-lakebase.py` | optional: memories and conversation state in Lakebase Postgres, with your own project |
-| `12-managed-memory.py` | optional: managed sessions and managed memory (Beta) |
+| `12-managed-memory.py` | optional: agent sessions and agent memory (Beta) |
 
 The customers come from `datagen/customer_memories.py`, the store from `shared/ctxlab/memory_store.py`.
 
@@ -31,16 +31,16 @@ From `python chapters/12-memory/memory_arms.py` (half a minute), with 250 tokens
 
 | Arm | Prompt, one call | Pilot, 36 questions | Full run, 240 questions |
 |---|---|---|---|
-| `topics` (the model names a topic) | 330 | 20,893 | 139,285 |
+| `topics` (the model names a topic) | 330 | 20,893 | 139,284 |
 | `none` | 197 | 16,104 | not run |
-| `semantic_3` | 258 | 18,278 | 121,851 |
-| `semantic_10` | 405 | 23,594 | 157,291 |
-| `semantic_30` | 854 | 39,745 | 264,965 |
-| `current_10` | 410 | 23,751 | 158,339 |
-| `structured` | 272 | 18,775 | 125,169 |
-| **All** | | **161,140** | **966,900** |
+| `semantic_3` | 258 | 18,277 | 121,849 |
+| `semantic_10` | 405 | 23,596 | 157,306 |
+| `semantic_30` | 853 | 39,716 | 264,770 |
+| `current_10` | 410 | 23,752 | 158,344 |
+| `structured` | 272 | 18,777 | 125,182 |
+| **All** | | **161,115** | **966,735** |
 
-Together 1,128,040 tokens, and about 20,000 for the embeddings of 1,416 texts. The notebook stops before 1,400,000 chat
+The cost of `structured` in use is its own row plus `topics`. Together 1,127,850 tokens, and about 20,000 for the embeddings of 1,416 texts. The notebook stops before 1,400,000 chat
 tokens. The rest pays for a second pilot, if the first one leaves no room.
 
 The answer size is an assumption: the model reasons before it answers, and the pilot measures how much. The prompt
@@ -52,4 +52,5 @@ sizes come from characters, 4.3 per token for text and 3.1 for notes, measured w
 - 59 notes per customer. The experiment says nothing about thousands.
 - The replaced notes are marked without error. In a real store the writer makes mistakes, and `current_10` and
   `structured` inherit them.
-- The topics were designed together with the questions. That favors `structured`.
+- The topics were designed together with the questions, one topic per question. That favors `structured`.
+- The corrections were worded unlike the questions, by us. How often a search misses them depends on that.

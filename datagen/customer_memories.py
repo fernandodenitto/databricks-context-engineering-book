@@ -40,7 +40,7 @@ FACTS = {
                    "For gloves I am a {v}.", "The {who} of this customer needs gloves in size {v}.",
                    "Which glove size does this customer need?"),
     "jacket_size": ("jacket size", ["small", "medium", "large", "extra large"],
-                    "Takes jackets in size {v}.", "Size {v} fits better over a fleece, order that for coats.",
+                    "Takes jackets in size {v}.", "Size {v} fits better over a fleece, order jackets in that.",
                     "I take size {v} in jackets.", "The {who} of this customer takes jackets in size {v}.",
                     "Which jacket size does this customer take?"),
     "boot_width": ("boot width", ["narrow", "regular", "wide"],
@@ -82,7 +82,7 @@ FACTS = {
               "My main sport is {v}.", "The {who} of this customer does {v}.",
               "What is the main sport of this customer?"),
     "paddling_level": ("experience in a kayak", ["beginner", "intermediate", "expert"],
-                       "Experience in a kayak: {v}.", "The instructor now puts them in the {v} group.",
+                       "Experience in a kayak: {v}.", "The kayak instructor now puts them in the {v} group.",
                        "My level in a kayak is {v}.", "The {who} of this customer has the kayak level {v}.",
                        "Which level does this customer have in a kayak?"),
     "food": ("camp food", ["vegetarian", "vegan", "gluten free", "nut free", "dairy free"],
@@ -109,6 +109,9 @@ FACTS = {
              "I am in the {v}, for the discount.", None,
              "Which club gives this customer the discount?"),
 }
+# Topics that other notes hint at: "call in the evening", a tent for four bought for a trip, a kayak level. When one of
+# them is a gap, "not known" and a guess from the hint can both be defended. So no question asks for such a gap.
+HINTED = ("contact_channel", "sport", "tent_people")
 PEOPLE = ("sister", "brother", "father", "mother", "daughter", "son", "neighbor", "friend")
 
 # topic: (what it holds, details, sentence, what the customer says, question for the product, for the detail)
@@ -251,7 +254,7 @@ def _questions(rng, customer_id, memories, gaps, updated):
 
     simple = sorted({m["topic"] for m in memories if m["topic"] in FACTS} - set(updated))
     for kind, topics in (("preference", rng.sample(simple, 1)), ("updated", rng.sample(updated, 2)),
-                         ("not_known", rng.sample(gaps, 1))):
+                         ("not_known", rng.sample([t for t in gaps if t not in HINTED], 1))):
         for topic in topics:
             now = [m for m in of(topic) if m["current"]]
             add(kind, topic, FACTS[topic][6], now[0]["value"] if now else "not known", now, FACTS[topic][1],

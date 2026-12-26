@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # Optional: managed sessions and managed memory
+# MAGIC # Optional: agent sessions and agent memory
 # MAGIC
 # MAGIC Databricks runs the store, on Lakebase, and you never see a table. Both features are in Beta: a workspace admin
 # MAGIC turns on **Agent Memory Sessions** on the Previews page.

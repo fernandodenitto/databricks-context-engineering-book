@@ -96,3 +96,47 @@ column, three in ten questions of one wording move together.
 So the run sees 10 to 15 points for hypotheses 1 and 4, about 15 for 2, about 20 for 3. The number of questions for
 hypothesis 2 depends on the embedding: in the rehearsal it was 156 of 240. A result that is not significant does not
 show that thirty notes are harmless; the interval says how much harm is still possible.
+
+## Changes before the first run
+
+Written later on 26 December 2026, after a review of the design. Still no model has seen a question. The text above is
+the first version and stays as it was. Where the two differ, this section counts.
+
+**Questions without an answer.** Some gaps were not clean. "Call in the evening" hints at the phone when the preferred
+channel is missing, a four-person tent bought for a trip at the size of the group, a kayak level at the main sport.
+There "not known" and a guess can both be defended, and only the arms that show other topics could fall for it. No
+question asks for such a gap any more (`HINTED` in `datagen/customer_memories.py`).
+
+**Two corrections were ambiguous.** "Order that for coats" left open which size counts for jackets, and "the instructor"
+did not say of what. Both sentences now name their subject.
+
+**Reading an answer.** `regular (used to be wide)` counted as wrong, and `not known (a friend needs wide)` counted as the
+value wide. Only arms that show old notes and relatives invite such remarks, so the error was not the same in all arms.
+A remark after the value no longer counts. Neither do hyphens, digits for number words, the date of a note, or a missing
+`1 =` in a reply of one line.
+
+**Hypothesis 2** also uses the questions that no note answers: they need no note, so ten are always enough. The search
+decides which questions belong to it before any of them is answered, but after the calls that name a topic. The twenty
+extra notes may include the replaced version of a fact. That is part of the company.
+
+**Hypothesis 4** compares with the best case of a lookup: every question belongs to exactly one topic, and its wording
+almost names it. The test shows how much that is worth, not that topics win in general. The call that names the topic is
+reported as a cost of `structured`.
+
+**Unfinished runs.** The four tests are made once, when all answers are there. Until then the notebook shows counts for
+the questions answered in every arm, and no p-value. If a prompt changes, answers to the old one do not count.
+
+**What the run can detect, again.** The last column of the table above could not be reproduced: it changed with every
+start of Python. It is now fixed, and a second program gives the same picture. The bracketed values are up to 6 points
+too low for hypothesis 3, because the simulation draws fewer signs than the real test.
+
+| Hypothesis | True difference | 20% of answers change | 30% change | 30%, partly together |
+|---|---|---|---|---|
+| 1 and 4: 240 questions | 10 points | 92% (76%) | 78% (51%) | 54% (28%) |
+| | 15 points | 100% (100%) | 100% (94%) | 88% (70%) |
+| 2: about 160 questions | 10 points | 77% (50%) | 55% (30%) | 43% (22%) |
+| | 15 points | 99% (94%) | 92% (76%) | 76% (54%) |
+| 3: 80 questions | 15 points | 78% (51%) | 54% (26%) | 46% (22%) |
+| | 20 points | 100% (95%) | 85% (61%) | 73% (45%) |
+
+In the rehearsal 163 of 240 questions now belong to hypothesis 2, 40 of them without an answer.

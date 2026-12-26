@@ -144,10 +144,59 @@ QUESTION = {"vocabulary": ["small", "medium", "large", "extra large"], "truth": 
 
 @pytest.mark.parametrize("answer, expected", [
     ("large", "right"), ("**Large**", "right"), ("small", "stale"), ("extra large", "other"), ("medium", "other"),
-    ("large, before that small", "other"), ("not known", "declined"), ("Unknown", "declined"), (None, "missing"),
+    ("large, before that small", "right"),
+    ("small or large", "other"), ("not known", "declined"), ("Unknown", "declined"), (None, "missing"),
     ("blue", "other")])
 def test_outcome(answer, expected):
     assert memory_arms.outcome(QUESTION, answer) == expected
+
+
+@pytest.mark.parametrize("vocabulary, truth, stale, answer, expected", [
+    (["narrow", "regular", "wide"], "regular", ["wide"], "regular (used to be wide)", "right"),
+    (["narrow", "regular", "wide"], "regular", ["wide"], "not known (a friend needs wide)", "declined"),
+    (["narrow", "regular", "wide"], "not known", [], "not known; the friend needs wide boots", "right"),
+    (["narrow", "regular", "wide"], "not known", [], "wide", "other"),
+    (["narrow", "regular", "wide"], "regular", ["wide"], "wide, not regular", "stale"),
+    (["gluten free", "nut free"], "gluten free", [], "Gluten\u2011free", "right"),
+    (["email", "phone", "text message"], "email", [], "E-mail", "right"),
+    (["6", "7", "8", "9", "10", "11"], "8", ["10"], "8 since 2026-04-10", "right"),
+    (["6", "7", "8", "9", "10", "11"], "8", ["10"], "ten", "stale"),
+    (["two days", "one week", "ten days"], "two days", [], "2 days", "right"),
+    (["left", "right"], "left", ["right"], "right", "stale"),
+    (["100", "150"], "150", ["100"], "$150", "right"),
+    (cm.MONTHS, "October", [], "October 2025", "right")])
+def test_the_form_of_an_answer_does_not_decide(vocabulary, truth, stale, answer, expected):
+    assert memory_arms.outcome({"vocabulary": vocabulary, "truth": truth, "stale": stale}, answer) == expected
+
+
+def test_every_value_reads_as_itself():
+    lists = [f[1] for f in cm.FACTS.values()] + [e[1] for e in cm.EVENTS.values()]
+    for values in [*lists, cm.PRODUCTS, cm.MONTHS, cm.COMPANIONS, cm.LODGING]:
+        for value in values:
+            for truth in values:
+                got = memory_arms.outcome({"vocabulary": list(values), "truth": truth, "stale": []}, value.upper())
+                assert got == ("right" if value == truth else "other"), (value, truth)
+
+
+def test_a_reply_without_the_number_counts():
+    row = {"answer": None, "reply": "**not known**", "status": "missing"}
+    assert memory_arms.answer_of(row) == "not known"
+    assert memory_arms.answer_of({**row, "reply": "It depends.\nMaybe."}) is None
+    assert memory_arms.answer_of({**row, "status": "cut"}) is None
+
+
+def test_answers_to_an_older_prompt_do_not_count():
+    task = memory_arms.topic_tasks(CUSTOMERS[:1])[0]
+    good = {"task_id": task["task_id"], "arm": "topics",
+            "prompt_hash": memory_arms.text_experiment.hash_of(task["prompts"]["topics"])}
+    assert memory_arms.of_these_prompts([good, {**good, "prompt_hash": "old"}], [task]) == [good]
+
+
+def test_no_question_asks_for_a_gap_that_other_notes_hint_at():
+    for level in cm.LEVELS:
+        for number in [*memory_arms.PILOT, *memory_arms.FULL]:
+            for q in cm.make_customer(number, level)["questions"]:
+                assert q["kind"] != "not_known" or q["template"] not in cm.HINTED
 
 
 def test_outcome_of_a_gap_and_of_a_number():
