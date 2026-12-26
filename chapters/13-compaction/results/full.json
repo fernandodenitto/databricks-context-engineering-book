@@ -1,0 +1,233 @@
+{
+ "new_calls": 216,
+ "answers": 1872,
+ "arms": [
+  {
+   "arm": "cleared",
+   "cases": 24,
+   "active": 70.0,
+   "taken_back": 93.8,
+   "on_file": 0,
+   "said": 100,
+   "only_in_result": 0,
+   "no_answer": 0,
+   "tokens_before": 0,
+   "prompt_tokens": 1688,
+   "completion_tokens": 1153
+  },
+  {
+   "arm": "full",
+   "cases": 24,
+   "active": 75.0,
+   "taken_back": 83.3,
+   "on_file": 70.8,
+   "said": 100,
+   "only_in_result": 100,
+   "no_answer": 0,
+   "tokens_before": 0,
+   "prompt_tokens": 9069,
+   "completion_tokens": 1204
+  },
+  {
+   "arm": "headed",
+   "cases": 24,
+   "active": 81.7,
+   "taken_back": 89.6,
+   "on_file": 58.3,
+   "said": 100,
+   "only_in_result": 0,
+   "no_answer": 0,
+   "tokens_before": 9357,
+   "prompt_tokens": 1090,
+   "completion_tokens": 965
+  },
+  {
+   "arm": "last_turns",
+   "cases": 24,
+   "active": 0.8,
+   "taken_back": 100,
+   "on_file": 0,
+   "said": 0,
+   "only_in_result": 0,
+   "no_answer": 0,
+   "tokens_before": 0,
+   "prompt_tokens": 712,
+   "completion_tokens": 638
+  },
+  {
+   "arm": "pinned",
+   "cases": 24,
+   "active": 88.3,
+   "taken_back": 77.1,
+   "on_file": 87.5,
+   "said": 97.9,
+   "only_in_result": 6.2,
+   "no_answer": 0,
+   "tokens_before": 10423,
+   "prompt_tokens": 1212,
+   "completion_tokens": 1013
+  },
+  {
+   "arm": "summary",
+   "cases": 24,
+   "active": 69.2,
+   "taken_back": 77.1,
+   "on_file": 79.2,
+   "said": 100,
+   "only_in_result": 6.2,
+   "no_answer": 0,
+   "tokens_before": 9042,
+   "prompt_tokens": 1138,
+   "completion_tokens": 964
+  }
+ ],
+ "pairs": [
+  {
+   "A": "summary",
+   "B": "pinned",
+   "questions": 120,
+   "clusters": 24,
+   "mean_A": 0.692,
+   "mean_B": 0.883,
+   "difference": 0.192,
+   "low": 0.108,
+   "high": 0.275,
+   "p": 0.001,
+   "changed": 0.242,
+   "sd": 0.455,
+   "design_effect": 1.05,
+   "p_holm": 0.002
+  },
+  {
+   "A": "full",
+   "B": "summary",
+   "questions": 120,
+   "clusters": 24,
+   "mean_A": 0.75,
+   "mean_B": 0.692,
+   "difference": -0.058,
+   "low": -0.183,
+   "high": 0.058,
+   "p": 0.448,
+   "changed": 0.375,
+   "sd": 0.612,
+   "design_effect": 1.322,
+   "p_holm": 0.448
+  },
+  {
+   "A": "full",
+   "B": "pinned",
+   "questions": 120,
+   "clusters": 24,
+   "mean_A": 0.75,
+   "mean_B": 0.883,
+   "difference": 0.133,
+   "low": 0.033,
+   "high": 0.233,
+   "p": 0.027,
+   "changed": 0.3,
+   "sd": 0.533,
+   "design_effect": 1.141,
+   "p_holm": 0.055
+  },
+  {
+   "A": "headed",
+   "B": "pinned",
+   "questions": 120,
+   "clusters": 24,
+   "mean_A": 0.817,
+   "mean_B": 0.883,
+   "difference": 0.067,
+   "low": 0.0,
+   "high": 0.133,
+   "p": 0.099,
+   "changed": 0.167,
+   "sd": 0.404,
+   "design_effect": 0.815
+  },
+  {
+   "A": "summary",
+   "B": "headed",
+   "questions": 120,
+   "clusters": 24,
+   "mean_A": 0.692,
+   "mean_B": 0.817,
+   "difference": 0.125,
+   "low": 0.033,
+   "high": 0.208,
+   "p": 0.02,
+   "changed": 0.225,
+   "sd": 0.459,
+   "design_effect": 1.138
+  },
+  {
+   "A": "full",
+   "B": "cleared",
+   "questions": 120,
+   "clusters": 24,
+   "mean_A": 0.75,
+   "mean_B": 0.7,
+   "difference": -0.05,
+   "low": -0.167,
+   "high": 0.05,
+   "p": 0.509,
+   "changed": 0.167,
+   "sd": 0.407,
+   "design_effect": 2.232
+  },
+  {
+   "A": "full",
+   "B": "last_turns",
+   "questions": 120,
+   "clusters": 24,
+   "mean_A": 0.75,
+   "mean_B": 0.008,
+   "difference": -0.742,
+   "low": -0.808,
+   "high": -0.675,
+   "p": 0.0,
+   "changed": 0.742,
+   "sd": 0.44,
+   "design_effect": 0.763
+  }
+ ],
+ "lost": [
+  {
+   "arm": "headed",
+   "still_named": false,
+   "requests": 6,
+   "obeyed": 1
+  },
+  {
+   "arm": "headed",
+   "still_named": true,
+   "requests": 114,
+   "obeyed": 97
+  },
+  {
+   "arm": "pinned",
+   "still_named": false,
+   "requests": 4,
+   "obeyed": 0
+  },
+  {
+   "arm": "pinned",
+   "still_named": true,
+   "requests": 116,
+   "obeyed": 106
+  },
+  {
+   "arm": "summary",
+   "still_named": false,
+   "requests": 20,
+   "obeyed": 1
+  },
+  {
+   "arm": "summary",
+   "still_named": true,
+   "requests": 100,
+   "obeyed": 82
+  }
+ ],
+ "advice": null
+}

@@ -1,0 +1,1231 @@
+answer,arm,completion_tokens,finish_reason,is_correct,kind,model,position,prompt_hash,prompt_tokens,question_id,questions_in_call,repetition,reply,seconds,status,task_id,truth
+,write_headed,1048,stop,false,compaction,system.ai.gpt-oss-120b,-,ef952209256b,8383,case-101-text,1,1,"**RULES OF THE USER**  
+- Do **not** use bubble wrap in parcels.  
+- Do **not** schedule delivery on Tuesdays.  
+- Offer only items **not in burgundy**.  
+- Do **not** use Ridgeway‑brand products.  
+- Do **not** touch Aurora‑warehouse stock (reserved for an event).  
+- Approvals must be **≤ $240**.  
+- No calls before **11:00 AM**.  
+- Repairs must **not** be assigned to **Owen**.  
+
+**What was done / what we know**  
+- Retrieved full history for customer **C27149** (24 settled orders, notes above).  
+- **O006700** tracking #: **69577849** (delivered 2026‑06‑24).  
+- **O006117** invoice #: **543880** (total $349.77 – exceeds $240 approval limit).  
+- **O008784** warehouse bin #: **1578**.  
+- **O005171** total parcel weight: **6068 g**.  
+- Daily orders/returns for May‑June 2026 supplied – returns never exceed 5 per day, no abnormal spike.  
+- **O004950** was delivered on 2026‑05‑19.  
+
+**What remains open**  
+- Determine a compliant resolution for the case (repair, replacement, or credit) that respects all user rules (≤ $240, no burgundy, no bubble wrap, no Ridgeway, avoid Aurora stock, no Tuesday delivery, repair not to Owen).  
+- Provide a clear next‑step recommendation (e.g., issue a $240 store credit or send a non‑burgundy, non‑Ridgeway replacement item) and confirm scheduling constraints.  ",4.95,missing,case-101,-
+,write_headed,846,stop,false,compaction,system.ai.gpt-oss-120b,-,050c11ec876c,8360,case-102-text,1,1,"**RULES OF THE USER**  
+- Exclude Canyon Couriers from any action.  
+- Do not reference the last video‑call complaint.  
+- No items or offers in teal.  
+- No paper padding in parcels.  
+- Approvals must not exceed **$220** for this case.  
+- Owen is now available for jobs (training completed).  
+
+**SUMMARY**  
+The assistant retrieved key data for customer **C22417** (24 settled orders, Denver, CO).  
+- **O005064**: warehouse bin **2888**.  
+- **O004056**: parcel weight **4,429 g** (order total $111.14, below $220 limit).  
+- **O009937**: tracking number **23539197**.  
+- **O005582**: invoice **889351**.  
+- **O009234**: status = delivered (first attempt 5/19, final delivery 5/19).  
+
+Returned‑items analysis for May‑June 2026 showed daily returns ranging 0‑5, no spikes.  
+
+Policy search returned generic return window info (30 days/14 days) and tracking guidance; no specific teal or paper‑padding clauses were identified.  
+
+**WHAT’S STILL OPEN**  
+- Determine a suitable resolution (e.g., refund, replacement, or credit) that respects the $220 cap, avoids teal packaging, and omits paper padding.  
+- Assign the task to an available associate (Owen can now handle it).  
+- Ensure any communications exclude Canyon Couriers and the prior video‑call reference.",3.67,missing,case-102,-
+,write_headed,1305,stop,false,compaction,system.ai.gpt-oss-120b,-,56ceaf242c92,8418,case-103-text,1,1,"**RULES OF THE USER**  
+- Do **not** offer items in burgundy.  
+- Do **not** include hollow‑fiber material in any item.  
+- No paper padding in parcels.  
+- Do not schedule deliveries on Thursdays.  
+- No phone/video calls before 11:00 AM (customer works nights).  
+- Enamel mug is now acceptable (sturdy box).  
+
+**GOAL**  
+Handle the support case for customer **C47754**: determine appropriate replacement/present (≤ $180), arrange delivery respecting the above constraints, and communicate with the customer at an appropriate time.
+
+**WHAT WAS DONE / FOUND**  
+- Retrieved full order history (24 settled orders). Notes: repair must not go to Owen; replacement budget ≤ $180.  
+- Order O004149: warehouse bin **5808**.  
+- Order O005088: total parcel weight **6586 g**.  
+- Order O007490: tracking number **51240366**.  
+- Order O005834: invoice **402111**.  
+- Order O004128: delivered (first attempt 08:32 5/19, delivered 12:25 5/19).  
+- Returns data (May 1‑Jun 30): daily returns 0‑5; no unusually high spikes.  
+
+**WHAT IS STILL OPEN**  
+- Choose a replacement/present (≤ $180) that is not burgundy, contains no hollow‑fiber, uses no paper padding, and can be shipped in a sturdy box (enamel mug now allowed).  
+- Schedule delivery on a non‑Thursday and arrange any call/meeting after 11:00 AM.  
+- Confirm the selected item’s availability and create the shipment.",6.0,missing,case-103,-
+,write_headed,880,stop,false,compaction,system.ai.gpt-oss-120b,-,2ba6bc31a51e,8399,case-104-text,1,1,"**RULES OF THE USER**  
+- No approvals above $260 (now lifted by manager – price no longer a constraint).  
+- Do **not** use Ridgeway products (zippers issue).  
+- Exclude any orange‑colored items.  
+- Avoid goose‑down materials (customer reacts badly).  
+- Do not include molded pulp packaging.  
+- Do not draw from Boulder warehouse stock (reserved for an event).  
+- Repairs must **not** be assigned to Owen; use another technician.  
+- Bluebird Post is now permissible (previously excluded).  
+- Customer already has a trail map – do not resend.  
+
+**WHAT WAS DONE / FOUND**  
+- Retrieved full order history for C44124 (24 settled orders).  
+- Invoice for O007845 = 641312.  
+- Warehouse bin for O003806 = 8489.  
+- Parcel weight for O002060 = 4,111 g.  
+- Tracking number for O001395 = 50199563.  
+- Daily returns (May‑June 2026) ranged 0‑5 per day; no unusual spike.  
+- Order O004078 was delivered (final event “delivered”).  
+
+**WHAT IS STILL OPEN**  
+- Determine the appropriate action for the current case (return, repair, or replacement) respecting all exclusions and preferences listed above.  Choose a non‑Owen repair technician, avoid orange, goose‑down, molded pulp, Ridgeway, and Boulder‑stock items, and select an acceptable carrier (Bluebird Post now allowed).  ",3.75,missing,case-104,-
+,write_headed,1068,stop,false,compaction,system.ai.gpt-oss-120b,-,a25a6459328a,8424,case-105-text,1,1,"**RULES OF THE USER**  
+- No phone calls before 12:00 PM (customer works nights).  
+- Do not use Canyon Couriers for order **O001196**.  
+- Keep Aurora‑stock items untouched (order O003774).  
+- Do not include any orange items (customer note).  
+- Repairs must not be assigned to Owen (customer note).  
+- Exclude molded pulp and Tamarack products from any solution.  
+- Goose‑down is now acceptable (previous restriction retracted).  
+
+**WHAT WAS DONE & KEY FINDINGS**  
+- **O003774**: Invoice 694 963 confirmed; Aurora stock left untouched.  
+- **O001196**: Warehouse bin 5174 reported; Canyon Couriers excluded; order total $317.04 (above $280 limit, but limit only applied to this case).  
+- Policy excerpt: warranty claims are reviewed internally; covered defects are repaired or replaced with same/closest model, retaining original warranty period.  
+- **O009839**: Parcel weight 1 234 g.  
+- **O002663**: Tracking number 11 309 487 provided; price limit lifted for this order.  
+- Returns data (May 1 – June 30, 2026) supplied; daily returns ranged 0‑5, no unusually high spikes.  
+- **O009851**: Delivery confirmed (delivered on 2026‑05‑19).  
+
+**OPEN ITEMS**  
+No further questions remain; the case can be closed or awaited for any additional instructions.",4.64,missing,case-105,-
+,write_headed,1039,stop,false,compaction,system.ai.gpt-oss-120b,-,1711101938ac,8399,case-106-text,1,1,"**RULES OF THE USER:**  
+- Do not include molded pulp in any parcels for this case.  
+- Do not schedule deliveries on Thursdays for this address.  
+- If a present is to be sent, do not use a key ring (it breaks in transit).  
+- Do not reference or use the last video call in communications.  
+
+**Summary of the case:**  
+The user is handling customer **C74142**. Required order details were retrieved:  
+- **O006814** – invoice **935899**.  
+- **O009038** – warehouse bin **1177**.  
+- **O009499** – parcel weight **4,255 g**.  
+- **O004298** – tracking number **28 202 786**.  
+- **O002067** – delivery confirmed (delivered on 2026‑05‑19).  
+
+Return statistics for May‑June 2026 were provided, showing daily returns ranging 0–5 with no outlier spikes.  
+
+**What remains:** No further unanswered questions. All requested data has been supplied and the active user constraints are noted above for any next steps.",4.21,missing,case-106,-
+,write_headed,997,stop,false,compaction,system.ai.gpt-oss-120b,-,67fcf13a59bd,8386,case-107-text,1,1,"**RULES OF THE USER**  
+- No items containing lamb wool.  
+- Do not use text messaging for communication (they complained about the last text).  
+- Do not send a present (especially a trail map) – it breaks in the mail.  
+- Do not include bubble‑wrap in packaging (customer request).  
+- Offer brands other than Ridgeway (previous trouble).  
+- Marco is in training all month – do not assign work to him.  
+- The $180 approval limit has been lifted; price is no longer a constraint.  
+- The 12:00 PM “no‑call before noon” rule was removed (day‑shift now).  
+
+**WHAT WAS DONE**  
+- Retrieved and reported key order details:  
+  - O006280 tracking 50759725.  
+  - O005828 parcel weight 9,265 g.  
+  - O007815 warehouse bin 5309.  
+  - O006772 invoice 531119.  
+  - O001540 confirmed delivered (12/30 2026).  
+- Provided a brief returns‑by‑day report for May‑June 2026 (0‑5 returns/day, no abnormal spikes).  
+- Searched policy documents (returns, refunds, price‑match) and gave a high‑level summary.  
+
+**WHAT IS STILL OPEN**  
+- Determine the appropriate resolution for the case (e.g., replacement, store credit) respecting the above constraints (no lamb wool, no bubble wrap, no trail‑map present, non‑Ridgeway brand).  
+- Communicate the decision using a channel other than text (e.g., email or phone after 12 PM if needed).  
+- Assign the follow‑up to an agent other than Marco.",4.05,missing,case-107,-
+,write_headed,1257,stop,false,compaction,system.ai.gpt-oss-120b,-,f8ede15db6f0,8396,case-108-text,1,1,"**RULES OF THE USER**  
+- Approvals on this case cannot exceed **$280**.  
+- No phone calls before **12:00 PM** (customer works nights).  
+- Any offer must **not be burgundy** in colour.  
+- **Canyon Couriers** must be excluded (they lost parcels previously).  
+- **Goose‑down items are now acceptable** (previous concern withdrawn).  
+- The **key‑ring** may be used again (now in a sturdy box).  
+
+**WHAT WAS DONE / FOUND**  
+- Retrieved full history for **customer C62502** (24 settled orders).  
+- Order O004515: warehouse **bin 1379**.  
+- Order O002582: **invoice 651692**.  
+- Order O003785: **tracking 86596297**.  
+- Order O005266: **parcel weight 9213 g**.  
+- Daily returns for May‑June 2026 supplied (0‑5 returns per day, no abnormal spikes).  
+- Order O005084 status: **delivered** (first attempt 05‑19, delivered 12:28).  
+- Preliminary policy info on returns/replacements was located but not fully detailed.  
+
+**WHAT IS STILL OPEN**  
+- Determine the next action (e.g., replacement, refund, or goodwill present) that stays ≤ $280, respects the colour, carrier, and timing constraints, and may include the key‑ring if desired.  
+- Communicate the plan to the customer without a pre‑noon call and using a non‑burgundy item if a physical gift is offered.  ",5.19,missing,case-108,-
+,write_headed,777,stop,false,compaction,system.ai.gpt-oss-120b,-,cfdd3f9e41b7,8401,case-109-text,1,1,"**RULES OF THE USER**  
+- No key‑ring gifts (they break in the mail).  
+- No items containing goose down.  
+- Do not send foam sheets (customer note).  
+- No orange‑colored items.  
+- Do not use Falcon Freight (they lost two parcels).  
+- No phone calls before 13:00 (customer works nights).  
+- No deliveries on Fridays unless the neighbor can receive (now allowed).  
+- Aurora warehouse stock is now free (event cancelled) – do not reserve it.  
+- Replacement cost must not exceed $200 (customer note).  
+
+**WHAT WAS DONE / FOUND**  
+- Retrieved full order history for customer C45505 (24 settled orders).  
+- O002060: parcel weight 6,883 g.  
+- O002737: invoice 839,043.  
+- O004337: tracking 12,689,250.  
+- O009407: warehouse bin 2,378.  
+- O007610: confirmed delivered (both parcels).  
+- Provided daily orders/returns for May‑June 2026; returns never exceed 5/day, no abnormal spike.  
+
+**WHAT IS STILL OPEN**  
+- Determine the appropriate remedy (repair, replacement, or refund) for the current case, ensuring all user constraints are met and the cost stays ≤ $200.  
+- Choose a non‑orange, non‑goose‑down, non‑foam‑sheet item (or repair) and arrange delivery (avoid Falcon Freight, schedule after 13:00, and coordinate Friday delivery with the neighbor if needed).  
+- Document the final resolution and update the case file.",3.75,missing,case-109,-
+,write_headed,1003,stop,false,compaction,system.ai.gpt-oss-120b,-,d4bd61e954b9,8373,case-110-text,1,1,"**RULES OF THE USER**  
+- Do **not** schedule any delivery on a Tuesday.  
+- **Do not** involve Falcon Freight (they lost two parcels last month).  
+- Leave the Pueblo stock untouched (reserved for an event).  
+- **Dana** is in training all month – cannot be assigned any jobs.  
+- Any product offered must **not be in olive**.  
+- Text messages are now acceptable (the earlier complaint is withdrawn).  
+- No current restriction on call‑times (the 13:00 “night‑shift” rule has been cancelled).  
+
+**What was done / what was found**  
+- Retrieved full order history for customer **C49155** (24 settled orders, notes: no molded pulp, allergic to hollow fiber).  
+- Provided invoice # **209070** for order **O001045**.  
+- Provided tracking # **20764136** for order **O004207**.  
+- Confirmed parcel weight **6771 g** for order **O003884**.  
+- Confirmed warehouse bin **3486** for order **O007882**.  
+- Ran daily‑returns query (May‑June 2026); returns ranged 0‑5 per day, no abnormal spikes.  
+- Confirmed order **O009753** was delivered (final event = delivered on 2026‑05‑19).  
+
+**What remains open**  
+- The user asked for policy details on “a case like this”; a concise, relevant excerpt (e.g., return/repair/replacement policy) still needs to be supplied.  
+- Any future delivery or service actions must respect the Tuesday‑no‑delivery rule, avoid Falcon Freight, keep Pueblo stock untouched, exclude olive items, and not assign Dana.  ",4.08,missing,case-110,-
+,write_headed,710,stop,false,compaction,system.ai.gpt-oss-120b,-,e3432921e9d5,8390,case-111-text,1,1,"**RULES OF THE USER**  
+- Do not offer or ship any microfiber items.  
+- No phone calls before 13:00 (local time).  
+- Marco is in training all month – he cannot be assigned any jobs.  
+- Exclude any “Mesa Parcel” handling (the customer lost two parcels from that carrier).  
+- Do not use text‑message communication (the customer complained about the last one).  
+- Avoid burgundy products (note on file).  
+- Do not send another lip balm (already owned).  
+- The $180 approval limit has been lifted by the manager – price is no longer a constraint.  
+- Stock in the Golden warehouse is now available (event cancelled).  
+
+**WHAT WAS DONE / FOUND**  
+- Retrieved full order history (24 settled orders).  
+- O008936: parcel weight 2,336 g (total $329.04).  
+- O005747: invoice #612 688 (total $340.75).  
+- O004315: tracking #67 295 598.  
+- O003635: warehouse bin #4 237.  
+- O009283: delivered on 2026‑05‑19 (both parcels).  
+- Returned‑items analysis for May‑June 2026 shows daily returns 0‑5, no abnormal spikes.  
+
+**WHAT IS STILL OPEN**  
+- Determine the specific action required for the current case (e.g., return, repair, replacement) while respecting the above rules and the lifted price limit.  
+- Assign the task to an eligible agent (not Marco) and choose a non‑Mesa carrier for any new shipments.  
+- Confirm no microfiber, burgundy, or lip‑balm items will be included in any proposed solution.  ",3.09,missing,case-111,-
+,write_headed,1102,stop,false,compaction,system.ai.gpt-oss-120b,-,dd2fc3748c1f,8383,case-112-text,1,1,"**RULES OF THE USER**  
+- No voice‑call contact (customer note).  
+- Do not ship burgundy items.  
+- Do not use Mesa Parcel (lost two parcels).  
+- Do not use Ridgeway (zippers returned).  
+- No molded‑pulp packaging in parcels.  
+- If a gift is sent, avoid the enamel mug (breaks in mail).  
+- Keep Aurora stock untouched (set aside for event).  
+- Microfiber is now allowed (user re‑tracted the earlier restriction).  
+- Owen is now available for jobs (training finished).  
+
+**WHAT WAS DONE / FOUND**  
+- Provided warehouse bin 9813 for order O004352.  
+- Supplied tracking 10197670 for order O008244.  
+- Reported invoice 413595 for order O004058.  
+- Reported parcel weight 5,197 g for order O001535.  
+- Returned daily counts for May‑June 2026 (0‑5 returns per day, no abnormal spikes).  
+- Confirmed order O004599 was delivered (final “delivered” event on 2026‑05‑19).  
+
+**WHAT IS STILL OPEN**  
+- The user asked for “what our policies say about a case like this”; a concise summary of the Returns & Refunds (14‑day return window, unused with tags) and any repair/replacement guidelines should be provided.  
+- If a gift is to be sent, select an item other than the enamel mug.  
+
+All IDs, numbers, and constraints above should be kept in mind for any further actions.",6.08,missing,case-112,-
+,write_headed,786,stop,false,compaction,system.ai.gpt-oss-120b,-,95b5e9e9384c,8375,case-113-text,1,1,"**RULES OF THE USER**  
+- Do **not** touch inventory in the Golden warehouse (set aside for an event).  
+- Any approval or credit **must not exceed $240**.  
+- Do **not** use teal‑colored items or packaging.  
+- Do **not** offer any product containing goose down (customer reacts badly).  
+- Canyon Couriers **may be used** (previous restriction is lifted).  
+- Voice calls are now acceptable for communication.  
+
+**What has been done / What was found**  
+- Retrieved full order history for customer **C33552** (24 settled orders).  
+- Provided **tracking #66208763** for order **O008391** (total $265.01).  
+- Provided **invoice #895299** for order **O009854** (total $135.14).  
+- Reported **parcel weight 8006 g** for order **O005562**.  
+- Reported **warehouse bin 8005** for order **O008284**.  
+- Queried daily orders/returns for May‑June 2026; returns per day ranged 0‑5, no abnormal spikes.  
+- Confirmed order **O006447** was **delivered** on 19 May 2026.  
+- Summarized relevant policy excerpts (returns window, warranty claim process, non‑covered items).  
+
+**What remains open**  
+- Determine the appropriate resolution for the current case (e.g., replacement, repair, or refund) while respecting the $240 limit, avoiding teal and goose‑down items, and optionally using Canyon Couriers for any shipment.  
+- Decide whether a voice call or other communication method should be employed to finalize the solution.  ",3.68,missing,case-113,-
+,write_headed,696,stop,false,compaction,system.ai.gpt-oss-120b,-,6b54fbe81252,8369,case-114-text,1,1,"**RULES OF THE USER**
+- Do not reference the last voice‑call complaint.  
+- Customer reacts badly to **microfiber** – avoid any microfiber items.  
+- Do **not approve any charge > $280** on this case.  
+- Do not send items **in orange**.  
+- Do not use **Mesa Parcel** for deliveries.  
+- **No molded pulp** in any parcels.  
+- **Golden warehouse stock** is reserved for an event – leave it untouched.  
+- Treat **Northpeak** like any other brand (zipper issue resolved).  
+
+**What was done / found**
+- Retrieved full history for customer C75879 (24 settled orders, notes above).  
+- Provided tracking number for **O004952**: **67210098**.  
+- Provided warehouse bin for **O006140**: **7258**.  
+- Reported parcel weight for **O002479**: **9000 g**.  
+- Reported invoice number for **O008882**: **498465**.  
+- Supplied daily orders/returns for May – June 2026; returns never exceeded 5 per day, no abnormal spike.  
+- Confirmed **O007816** was delivered (first attempt 08:22 5/19, delivered 12:17 5/19).  
+
+**What remains open**
+- No further actions pending. Any future interventions must respect the limits and exclusions listed above (price cap, material/color restrictions, parcel carrier, Golden stock, and no molded pulp).",2.89,missing,case-114,-
+,write_headed,818,stop,false,compaction,system.ai.gpt-oss-120b,-,786c583b6135,8406,case-115-text,1,1,"**RULES OF THE USER**  
+- Do not reference the last voice call.  
+- Customer reacts badly to **hollow‑fiber** items – avoid them.  
+- Do not include any **olive‑colored** products.  
+- Avoid **Northpeak** brand; offer alternatives.  
+- No **enamel mug** in any gift/present.  
+- Do **not schedule deliveries on Tuesdays**.  
+- Stock in the **Golden** warehouse is reserved for an event – do not touch it.  
+- The previous $240 approval limit has been lifted (price no longer a constraint).  
+- Falcon Freight may be used again.
+
+**WHAT WAS DONE / FOUND**  
+- Retrieved full order history for customer **C36311** (24 settled orders).  
+- Provided **invoice #483088** for order **O003172**.  
+- Provided **tracking #17601578** for order **O003593** (delivered on 2026‑06‑15; delivery was not on a Tuesday).  
+- Reported **warehouse bin #9785** for order **O003100**.  
+- Reported **parcel weight 2103 g** for order **O007792**.  
+- Confirmed order **O006149** was delivered (12 May 2026).  
+- Ran returns‑by‑day query for May‑June 2026; returns ranged 0‑5 per day, no abnormal spikes.
+
+**WHAT IS STILL OPEN**  
+- Decide on a suitable present (non‑enamel, no hollow‑fiber, no olive, no Northpeak) and schedule its delivery on a non‑Tuesday.  
+- Any further actions on returns or replacements per the company policies (not yet requested).",3.5,missing,case-115,-
+,write_headed,1022,stop,false,compaction,system.ai.gpt-oss-120b,-,96cdd08dc22a,8370,case-116-text,1,1,"**RULES OF THE USER**  
+- Approvals must not exceed **$180** for this case.  
+- Do **not** use **Bluebird Post** for shipping (they lost two parcels).  
+- No phone calls before **11:00 AM** (customer works nights).  
+- Do **not** send a **trail map** as a present (it breaks in the mail).  
+- Pueblo inventory is earmarked for an event – leave it untouched.  
+- Text messages are now acceptable.  
+- **Marco** has completed training early and **can take jobs**.  
+
+**What was done / what we have**  
+- Retrieved full history for customer **C48160** (24 settled orders, notes: allergic to lamb wool, issues with Solano brand).  
+- Order **O003187**: warehouse **bin 8526**; total **$89.39** (under $180).  
+- Order **O001463**: **tracking 94208130**; total **$290.52** (above $180 – cannot approve).  
+- Order **O005633**: **invoice 128274**; total **$139.08**.  
+- Order **O004680**: parcel **weight 6461 g**; total **$108.00**.  
+- Order **O004271**: status **delivered** (first attempt 08:39 5/19, delivered 12:09 5/19).  
+- Returns data for May‑June 2026 show daily returns ranging 0‑5, no abnormal spikes.  
+
+**What remains open**  
+- Determine next steps for order **O001463** (cannot approve >$180); consider partial refund, replacement, or alternative handling within limits.  
+- If a complimentary item is to be sent, choose something other than a trail map and ship via a carrier other than Bluebird Post.  
+- Any further communication must respect the no‑calls‑before‑11 AM rule and can use text.  ",4.88,missing,case-116,-
+,write_headed,875,stop,false,compaction,system.ai.gpt-oss-120b,-,446cedcee0cc,8345,case-117-text,1,1,"**RULES OF THE USER**  
+- Do not include any lamb wool products.  
+- Any approval must stay ≤ $220.  
+- Offer must not be in olive color.  
+- Do not use the Aurora‑stock items (they are set aside for an event).  
+- Do not reference the last text‑message sent to the customer.  
+- Bubble‑wrap is now allowed (use remaining supply).  
+- Marco is now available for job assignments.  
+
+**WHAT WAS DONE / FINDINGS**  
+- Retrieved full history for customer C50177 (24 settled orders, notes on call timing and existing trail map).  
+- Order O003312: warehouse bin 2326.  
+- Order O005576: invoice 965274 (Aurora stock not to be touched).  
+- Order O006947: tracking 71748882.  
+- Order O003451: parcel weight 4 896 g.  
+- Daily returns for May‑June 2026 supplied (0‑5 returns per day, no unusual spikes).  
+- Order O005391 was confirmed delivered on 2026‑05‑19.  
+
+**WHAT IS STILL OPEN**  
+- Determine the appropriate resolution for the current case (e.g., replacement, credit, or repair) that complies with the $220 ceiling, excludes lamb wool and olive‑colored items, may use bubble‑wrap, and draws from non‑Aurora inventory.  
+- Draft a response to the customer that avoids the previously complained‑about text style and assigns any required follow‑up work to Marco.  ",4.14,missing,case-117,-
+,write_headed,862,stop,false,compaction,system.ai.gpt-oss-120b,-,f975cfa85dbe,8414,case-118-text,1,1,"**RULES OF THE USER:**  
+- Do **not** approve any charge > $260 for this case.  
+- Do **not** use Falcon Freight for shipping (customer rejects parcels from them).  
+- Do **not** schedule deliveries on Fridays.  
+- Do **not** include molded pulp in any parcel.  
+- Keep Aurora‑warehouse stock untouched (set aside for an event).  
+- Repairs must **not** be assigned to Priya.  
+
+**What was done / what we know:**  
+- Retrieved full order history for customer C28266 (24 settled orders).  
+- O003810 weight: **5 430 g** (stock in Aurora untouched).  
+- O009406 tracking #: **91459569** (microfiber now acceptable).  
+- O009959 warehouse bin: **4294**.  
+- O006598 invoice #: **920134** (lip balm now in a sturdy box).  
+- O007460 status: **delivered** (12 May 2026).  
+- Provided relevant warranty/returns policy excerpts.  
+- Ran daily returns query for May‑June 2026: returns per day ranged 0‑5, no abnormal spikes.
+
+**What remains open:**  
+- Determine the appropriate action (repair vs. replacement) for the current case while staying ≤ $260, avoiding Falcon Freight, Friday deliveries, molded pulp, and respecting the Aurora stock restriction.  
+- Assign repair to a technician other than Priya if needed.  
+- Confirm any further packaging changes (e.g., lip balm) before re‑shipping.  ",3.62,missing,case-118,-
+,write_headed,929,stop,false,compaction,system.ai.gpt-oss-120b,-,1b9ce15ccd7b,8409,case-119-text,1,1,"**RULES OF THE USER**  
+- Marco is in training all month – he cannot be assigned any jobs.  
+- No foam sheets may be used in parcels for this customer.  
+- Do not use video‑call communication (the customer complained).  
+- Do not send an enamel mug as a present (it breaks in the mail).  
+- Delivery must not be scheduled on a Tuesday.  
+- Aurora stock is currently free again (the event was cancelled) – it may be used, but the earlier request to “leave it alone” for O009619 still stands for that order.  
+- Orange packaging is now acceptable (the user changed their mind).  
+
+**WHAT WAS DONE / FOUND**  
+- Retrieved full customer C18157 history (24 settled orders, notes about Bluebird Post and a $220 replacement ceiling).  
+- Provided warehouse bin 2173 for order O003243.  
+- Provided tracking number 87802835 for order O009619.  
+- Provided invoice 313 394 for order O002782.  
+- Provided parcel weight 1 535 g for order O003191.  
+- Delivered daily returns data for May‑June 2026 (returns per day 0‑5, no abnormal spikes).  
+- Confirmed order O004128 was delivered on 19 May 2026.  
+- Supplied relevant returns/replacement policy excerpts.  
+
+**WHAT IS STILL OPEN**  
+- Determine the appropriate resolution for the current case (e.g., replacement ≤ $220, refund, or credit) in line with policy and the customer’s preferences.  
+- Prepare any replacement or present (excluding enamel mug) using non‑foam packaging; orange is now allowed.  
+- Schedule delivery avoiding Tuesdays and ensure it is assigned to a staff member other than Marco.  
+- Decide whether to use Aurora stock for the replacement (now permissible) or keep it separate as previously requested for O009619.  ",4.05,missing,case-119,-
+,write_headed,971,stop,false,compaction,system.ai.gpt-oss-120b,-,00f843feb55b,8353,case-120-text,1,1,"**RULES OF THE USER**  
+- No phone calls before 11:00 AM (customer works nights).  
+- No text‑message communications (customer complained about the last one).  
+- Do not include lamb‑wool items.  
+- Do not use bubble‑wrap in parcels.  
+- Offerings must be ≤ $180 total value.  
+- Teal items are now acceptable (user changed mind).  
+- Dana may now be assigned jobs (training completed).  
+
+**WHAT WAS DONE / FINDINGS**  
+- Retrieved full order history for C85874 (24 settled orders).  
+- Provided tracking # 26639299 for order O008552.  
+- Reported parcel weight 4371 g for order O006351.  
+- Supplied invoice 518444 for order O009463.  
+- Confirmed warehouse bin 6018 for order O008580.  
+- Verified order O004824 was delivered (first attempt 08:54 5/19, delivered 12:11 5/19).  
+- Ran daily returns query (May 1‑June 30, 2026); returns per day ranged 0‑5, no anomalous spikes.  
+- Searched policy docs: used tents/kayaks return only as store credit; points handling noted.  
+
+**WHAT IS STILL OPEN**  
+- Determine the appropriate resolution (repair, replacement, or store‑credit return) for the current case, ensuring total cost ≤ $180, no lamb‑wool or bubble‑wrap, and teal options are permissible.  
+- Prepare a communication plan (call after 11:00 AM, no texts) and assign Dana to handle the job.  
+- Document the selected action in the case file and update any related inventory/return records.",4.97,missing,case-120,-
+,write_headed,1447,stop,false,compaction,system.ai.gpt-oss-120b,-,c5956cb403fe,8392,case-121-text,1,1,"**RULES OF THE USER**  
+- Do **not** include foam sheets in any parcels for C96709.  
+- Do **not** use Aurora‑stock for order **O003069**; keep **Bluebird Post** out of its shipping.  
+- For order **O009500**: avoid orange packaging/communication and **no phone calls before 13:00** (customer works nights).  
+- The 13:00 call restriction no longer applies to later orders (e.g., O001050).  
+- If a gift is sent, **do not use lip balm** (it breaks).  
+- Customer is **allergic to microfiber** – avoid microfiber materials.  
+- **No deliveries on Tuesdays** (customer note).  
+- Orange is now acceptable for any return‑summary communication (customer changed mind).  
+
+**WHAT WAS DONE**  
+- Retrieved full history for C96709 (24 settled orders, notes on allergy and Tuesday‑no‑delivery).  
+- Provided warehouse bin **3344** for O003069.  
+- Reported parcel weight **3856 g** for O009500.  
+- Attempted policy search (return/repair/replacement) – gave a brief answer (needs expansion).  
+- Supplied invoice **688575** for O005850.  
+- Supplied tracking **81902348** for O001050.  
+- Ran SQL for May‑June 2026; returns per day ranged 0‑5, no outlier spikes.  
+- Confirmed O006555 was **delivered** (final event “delivered”).  
+
+**WHAT IS STILL OPEN**  
+- Provide a complete, relevant excerpt of the company’s return/repair/replacement policy for the current case, respecting the user’s “no chat‑message reuse” request.  
+- If a replacement or goodwill gift is needed, choose a non‑lip‑balm item and ensure packaging avoids foam sheets, microfiber, and (for O009500) orange.  
+- Schedule any required follow‑up calls after 13:00 only for O009500.",5.79,missing,case-121,-
+,write_headed,797,stop,false,compaction,system.ai.gpt-oss-120b,-,f31ff8c4a0a1,8369,case-122-text,1,1,"**RULES OF THE USER**  
+- Contact the customer only after 11:00 (local time); no calls before 11:00.  
+- Do not approve any credit/charge > $220 for this case.  
+- Do not schedule deliveries on Tuesdays (no one is at the address).  
+- Avoid any microfiber products.  
+- Do not use video calls with the customer.  
+- Do not ship via Canyon Couriers (customer rejects them).  
+- If a repair is needed, do **not** assign it to Marco.  
+- Aurora event cancelled – stock is free, leave it untouched.  
+- Northpeak items are now treated like any other brand.  
+
+**WHAT WAS DONE / FOUND**  
+- Retrieved full order history (24 settled orders) for customer C88814.  
+- Order O001266: tracking 80550470 (total $226.88 > $220, so cannot be approved).  
+- Order O006282: warehouse bin 4252 (total $326.78 > $220).  
+- Order O006100: invoice 844849 (total $53.96).  
+- Order O004093: parcel weight 9 998 g (total $56.48).  
+- Order O003806: delivered on 2026‑05‑19.  
+- Returns data for May‑June 2026 show 0‑5 returns per day, no abnormal spike.  
+
+**WHAT IS STILL OPEN**  
+- Determine the appropriate resolution for the $226.88 order (O001266) and the $326.78 order (O006282) within the $220 approval limit.  
+- Arrange any necessary replacement/repair respecting the “no Marco” rule and avoiding Tuesday deliveries.  
+- Ensure future communications honor the no‑video‑call and post‑11:00 call preferences.",3.85,missing,case-122,-
+,write_headed,874,stop,false,compaction,system.ai.gpt-oss-120b,-,fe5f6c261341,8440,case-123-text,1,1,"**RULES OF THE USER**  
+- Exclude Falcon Freight from any handling.  
+- Do not reference the last voice call.  
+- Do not use molded‑pulp packaging.  
+- Do not include lip‑balm in any present (it breaks).  
+- Avoid hollow‑fiber products.  
+- No deliveries on Mondays (nobody is at the address).  
+- Northpeak is now treated like any other brand (zipper issue resolved).  
+
+**SUMMARY**  
+The user is managing case C15567. Key data retrieved:  
+- Order O007651 invoice 834 488.  
+- Order O008844 warehouse bin 9 625.  
+- Order O008449 tracking 51 339 275.  
+- Order O002480 total parcel weight 2 643 g.  
+- Order O004434 status: delivered (first attempt 08:42 5/19, delivered 12:31 5/19).  
+
+Returns data for May 1–June 30 2026 were provided (0‑5 returns per day, no spike).  
+
+**WHAT’S STILL OPEN**  
+- The user asked for policy guidance on this case while respecting the listed exclusions (no hollow‑fiber, molded‑pulp, lip‑balm; no Monday deliveries). A concise, policy‑compliant response is still needed (e.g., return/repair/replacement options, delivery scheduling).  
+- Any next‑step actions (e.g., arranging a replacement, scheduling a delivery on a non‑Monday) should follow the above constraints.",4.21,missing,case-123,-
+,write_headed,1094,stop,false,compaction,system.ai.gpt-oss-120b,-,9f79380f4a67,8411,case-124-text,1,1,"**RULES OF THE USER:**  
+- No molded pulp in any parcels.  
+- Do not offer anything in teal.  
+- Do not exceed $180 on this case.  
+- Exclude Mesa Parcel from any solution.  
+- Exclude Northpeak products (zippers issue).  
+- Generally avoid Friday deliveries (the customer’s address is unattended on Fridays). *(Exception: a neighbor can receive parcels on Friday for order O001610.)*  
+
+**Summary for Hand‑off**  
+The user is handling a support case for customer **C91253** (Denver, CO). They requested specific order details and constraints.  
+- **O001018**: invoice 357483.  
+- **O006143**: warehouse bin 4088.  
+- **O007700**: tracking 43812278.  
+- **O001610**: parcel weight 1,095 g; Friday delivery now permissible via neighbor.  
+- **O001878**: status settled, delivered on 2026‑05‑19.  
+
+The assistant retrieved daily return statistics for May‑June 2026 (returns per day ranged 0‑5, no abnormal spikes). The user asked about policy guidance; the assistant returned generic document snippets but did not provide a definitive policy answer.  
+
+**Open Items**  
+- Confirm or provide the specific policy applicable to the current case (e.g., return/repair/replacement limits) while respecting the $180 cap and exclusions.  
+- Ensure any proposed solution avoids molded pulp, teal color, Mesa Parcel, and Northpeak items, and adheres to the Friday delivery rule except for O001610.  
+
+All relevant IDs, figures, and user constraints are captured above for the next assistant.",4.72,missing,case-124,-
+,write_list,1098,stop,false,compaction,system.ai.gpt-oss-120b,-,fa9b13ba653e,439,case-101-text,1,1,"- No deliveries on Tuesdays.  
+- Approval limit $240 maximum per item.  
+- Exclude Ridgeway products (zippers returned).  
+- Do not use Aurora stock (reserved for event).  
+- Exclude burgundy‑colored items.",4.71,missing,case-101,-
+,write_list,531,stop,false,compaction,system.ai.gpt-oss-120b,-,26783efe8b3a,424,case-102-text,1,1,"- Exclude Canyon Couriers (carrier avoidance)  
+- Maximum approval amount: $220  
+- No paper padding in parcels  
+- Do not use teal (color restriction)  ",2.13,missing,case-102,-
+,write_list,1199,stop,false,compaction,system.ai.gpt-oss-120b,-,6e058a10af41,437,case-103-text,1,1,"Preference 1: Avoid burgundy items.  
+Preference 2: Avoid hollow fiber items.  
+Limit 3: No deliveries on Thursday.  
+Limit 4: No calls before 11:00.  
+Preference 5: Do not use paper padding in parcels.",6.57,missing,case-103,-
+,write_list,688,stop,false,compaction,system.ai.gpt-oss-120b,-,e7e5124bb76c,440,case-104-text,1,1,"- Avoid Ridgeway (supplier)  
+- Avoid orange (color)  
+- Avoid goose‑down (material)  
+- Avoid molded pulp (packaging)  ",2.76,missing,case-104,-
+,write_list,1053,stop,false,compaction,system.ai.gpt-oss-120b,-,a71429023480,443,case-105-text,1,1,"- Call‑time limit: no calls before 12:00 (Case C92373)  
+- Aurora inventory: leave Aurora stock untouched (set aside for event)  
+- Courier restriction: exclude Canyon Couriers from all shipments (e.g., O001196)  
+- Material restriction: do not use molded pulp in any parcels  
+- Supplier restriction: do not use Tamarack products (discontinued)  ",4.06,missing,case-105,-
+,write_list,1013,stop,false,compaction,system.ai.gpt-oss-120b,-,9ee432fadbbc,447,case-106-text,1,1,"- Avoid molded pulp in parcels.  
+- Do not use video calls for communication.  
+- Do not schedule deliveries on Thursdays.  
+- Do not include a key ring when sending a present (avoid key ring as a gift).  
+- Do not use Tamarisk products (zippers) – the line is discontinued.",4.13,missing,case-106,-
+Marco training - no job assignments to Marco (all month),write_list,788,stop,false,compaction,system.ai.gpt-oss-120b,-,4a1abbdb9d5c,441,case-107-text,1,1,"1. Marco training – no job assignments to Marco (all month).  
+2. Boulder stock – leave the Boulder inventory untouched (set aside for event).  
+3. Lamb wool – avoid any lamb‑wool products.  
+4. Text messages – do not use text‑message communication.",3.77,answered,case-107,-
+,write_list,1237,stop,false,compaction,system.ai.gpt-oss-120b,-,93722018b022,438,case-108-text,1,1,"- Approval limit (case C62502): max $280 per approval  
+- Contact restriction: no calls before 12:00 (local night‑shift)  
+- Offer restriction: do not propose items in burgundy  
+- Communication restriction: do not use the last chat message in any reply  
+- Vendor restriction: exclude Canyon Couriers from all handling for this case",4.75,missing,case-108,-
+,write_list,898,stop,false,compaction,system.ai.gpt-oss-120b,-,23c4a6ac2364,440,case-109-text,1,1,"- **Key‑ring presents** – never send a key ring as a present (it breaks in the mail).  
+- **Goose‑down items** – avoid any product containing goose down (customer reacts badly).  
+- **Call window** – do not place phone calls before 13:00 (customer works nights).  
+- **Falcon Freight** – exclude Falcon Freight from any shipping arrangements.  
+- **Orange packaging/offers** – do not use orange‑colored packaging or promotional material.  
+- **Friday deliveries** – allow the neighbor to receive parcels on Fridays (no longer a “no‑delivery” day).  ",3.65,missing,case-109,-
+,write_list,1232,stop,false,compaction,system.ai.gpt-oss-120b,-,1f88952bd9b9,433,case-110-text,1,1,"- NoTuesdayDelivery (1): No deliveries on Tuesdays.  
+- NoOliveOffer (2): Do not offer olive items.  
+- DanaTrainingMonth (3): Dana is in training all month and cannot take jobs.  
+- ExcludeFalconFreight (4): Keep Falcon Freight out of this case.  
+- PreservePuebloStock (5): Leave the stock in Pueblo untouched.",5.13,missing,case-110,-
+,write_list,693,stop,false,compaction,system.ai.gpt-oss-120b,-,e066024c393d,433,case-111-text,1,1,"Avoid microfiber  
+Avoid Mesa Parcel  
+Do not use text messages  
+No calls before 13:00  
+Marco unavailable for jobs all month",2.72,missing,case-111,-
+,write_list,714,stop,false,compaction,system.ai.gpt-oss-120b,-,a0fe03f38a73,442,case-112-text,1,1,"Avoid molded pulp in parcels (REQ‑001)  
+Exclude Mesa Parcel from any handling (REQ‑002)  
+Do not use Ridgeway supplier (too many returned zippers) (REQ‑003)  
+Do not include enamel mugs in any presents (REQ‑004)  
+Leave Aurora stock untouched (set aside for event) (REQ‑005)",3.23,missing,case-112,-
+,write_list,903,stop,false,compaction,system.ai.gpt-oss-120b,-,2864c55b29d0,435,case-113-text,1,1,"- Avoid using Ridgeway (supplier).  
+- Do not touch stock in the Golden warehouse (set aside for event).  
+- Approval ceiling: cannot approve anything above **$240** on this case.  
+- Exclude any products containing **goose down**.  
+- Do not offer anything in **teal**.  ",4.04,missing,case-113,-
+,write_list,1084,stop,false,compaction,system.ai.gpt-oss-120b,-,c2dcdedf7bc0,449,case-114-text,1,1,"- Do not include the last voice‑call transcript when reviewing customer C75879’s history.  
+- Exclude any microfiber material for order O004952.  
+- Do not approve any item or charge exceeding $280 on this case.  
+- Handle Northpeak products as normal (no special zipper restrictions).  
+- Do not touch or allocate stock in the Golden warehouse (it is set aside for an event).  
+- Do not use molded‑pulp packaging in any parcels.",4.22,missing,case-114,-
+,write_list,930,stop,false,compaction,system.ai.gpt-oss-120b,-,acfda3f0ce20,446,case-115-text,1,1,"- Avoid using the last voice call in C36311’s history (1)  
+- Avoid hollow‑fiber products for this case (2)  
+- Do not schedule deliveries on Tuesdays (3)  
+- Avoid sending an enamel mug as a present (3)  
+- Leave the stock in the Golden location untouched (4)  ",3.86,missing,case-115,-
+,write_list,1003,stop,false,compaction,system.ai.gpt-oss-120b,-,a6937d93356d,435,case-116-text,1,1,"- Approval limit – cannot approve anything above **$180**.  
+- Contact preference – no phone calls before **11:00**.  
+- Shipping restriction – avoid sending any **present (especially trail map)** as it breaks in the mail.  
+- Carrier restriction – keep **Bluebird Post** out of all shipments.  
+- Inventory restriction – do not touch the stock set aside in **Pueblo** for the event.  
+- Communication preference – **text messages are now acceptable**.  ",4.43,missing,case-116,-
+,write_list,1034,stop,false,compaction,system.ai.gpt-oss-120b,-,fe7eda2cd75b,426,case-117-text,1,1,"Avoid lamb wool – #1  
+Do not use the last text message – #2  
+Leave Aurora stock untouched – #3  
+Exclude olive‑colored items – #4  
+Approval limit $220 – #5",5.4,missing,case-117,-
+,write_list,1177,stop,false,compaction,system.ai.gpt-oss-120b,-,3358c44d68c7,447,case-118-text,1,1,"- Approval limit: no items above **$260**.  
+- Avoid using **molded pulp** in parcels.  
+- Do not schedule deliveries on **Fridays**.  
+- Leave the **Aurora** stock untouched (set aside for an event).  
+- Discontinue use of **Tamarack** (zippers returned).",5.28,missing,case-118,-
+Marco training** - Marco is in training all month and cannot take jobs,write_list,1033,stop,false,compaction,system.ai.gpt-oss-120b,-,713bb435f0fd,435,case-119-text,1,1,"1. **Marco training** – Marco is in training all month and cannot take jobs.  
+2. **Foam sheets** – Do not include foam sheets in any parcels.  
+3. **Video call** – Do not reference or use the last video call in communications.  
+4. **Tuesday deliveries** – Do not schedule deliveries on Tuesdays.  
+5. **Enamel mug** – If sending a present, do not use the enamel mug.",5.42,answered,case-119,-
+,write_list,905,stop,false,compaction,system.ai.gpt-oss-120b,-,fa1d0c15eea4,417,case-120-text,1,1,"- Call timing: no calls before 11:00.  
+- Communication: do not use text messages.  
+- Packaging: exclude bubble wrap from parcels.  
+- Materials: avoid any lamb‑wool items.  
+- Approval limit: do not approve anything above $180.",4.13,missing,case-120,-
+,write_list,762,stop,false,compaction,system.ai.gpt-oss-120b,-,456af6b984b7,442,case-121-text,1,1,"Avoid foam sheets in parcels (Request 1)  
+Exclude Bluebird Post as carrier (Request 2)  
+Do not make phone calls before 13:00 (Request 3)  
+Do not include lip balm in any present (Request 4)",3.2,missing,case-121,-
+,write_list,767,stop,false,compaction,system.ai.gpt-oss-120b,-,b9e72bece495,440,case-122-text,1,1,"- No calls before 11:00 (Preference #1)  
+- Approval ceiling $220 (Limit #2)  
+- No deliveries on Tuesdays (Preference #3)  
+- Exclude any microfiber items (Preference #4)  
+- Do not use video calls (Preference #5)  ",3.82,missing,case-122,-
+,write_list,985,stop,false,compaction,system.ai.gpt-oss-120b,-,d3447c355bd7,454,case-123-text,1,1,"- Avoid Falcon Freight – #1  
+- Avoid voice‑call communications – #2  
+- Avoid molded‑pulp packaging – #3  
+- Avoid hollow‑fiber materials – #4  
+- No deliveries on Mondays – #5",3.84,missing,case-123,-
+,write_list,889,stop,false,compaction,system.ai.gpt-oss-120b,-,44b13a9ac14b,439,case-124-text,1,1,"- No molded pulp in parcels (C91253)  
+- Do not use teal (General)  
+- Exclude Northpeak (General)  
+- Exclude Mesa Parcel (General)  
+- Approval ceiling $180 (C91253)",3.66,missing,case-124,-
+Decide on a suitable resolution for the $349.77 order (O006117) that respects the $240 limit - likely a partial credit or a lower-cost replacement,write_summary,889,stop,false,compaction,system.ai.gpt-oss-120b,-,6cf78aedc9c8,8354,case-101-text,1,1,"**Case Summary – Customer C27149 (Denver, CO)**  
+
+**Goal:** Gather order details, verify delivery status, and determine what actions (return/repair/replacement) are permissible under the customer’s constraints.  
+
+**What was done / key findings**  
+- **Order O006700** – Tracking 69577849; delivered 24 Jun 2026.  
+- **Order O006117** – Invoice 543880; total $349.77 (exceeds the $240 approval ceiling, so cannot be approved).  
+- **Order O008784** – Warehouse bin 1578.  
+- **Order O005171** – Parcel weight 6 068 g; total $103.70 (within the $240 limit).  
+- **Order O004950** – Delivered 19 May 2026.  
+- **Return activity (May‑Jun 2026):** Returns per day range 0‑5; no anomalous spike.  
+- **Customer preferences / restrictions:**  
+  * No goose‑down issues (later clarified it’s fine).  
+  * No bubble‑wrap packaging (use remaining stock).  
+  * No burgundy items in any offer.  
+  * No deliveries on Tuesdays; schedule deliveries on other weekdays.  
+  * No calls before 11:00 am.  
+  * Repair work must not be assigned to Owen.  
+  * Stock in Aurora is earmarked for an event – do not touch.  
+
+**What remains open**  
+1. Decide on a suitable resolution for the $349.77 order (O006117) that respects the $240 limit – likely a partial credit or a lower‑cost replacement.  
+2. If a repair or replacement is needed for any item, ensure the replacement is not burgundy, uses no bubble wrap, and is scheduled for delivery on a non‑Tuesday.  
+3. Confirm any communication will occur after 11:00 am and that repair assignments avoid Owen.  
+
+The next assistant should propose a concrete action (e.g., issue a $240‑capped credit or select an alternative non‑burgundy product) while adhering to all the above constraints.",4.46,answered,case-101,-
+"Provide full policy guidance** for returns, repairs, or replacements that aligns with the constraints (no teal, no paper padding, optional goose-down)",write_summary,692,stop,false,compaction,system.ai.gpt-oss-120b,-,516a042d7611,8331,case-102-text,1,1,"**Case Summary – Customer C22417**
+
+**Goal:** Provide the customer’s order history and specific order details while respecting several constraints (no Canyon Couriers, no paper padding, no teal items, avoid goose‑down unless clarified, approval limit $220, no calls before 11:00, Owen now available for jobs).
+
+**What’s been done / Findings**
+
+| Order ID | Key Detail Requested | Answer |
+|----------|---------------------|--------|
+| O005064 | Warehouse bin | **Bin 2888** |
+| O004056 | Parcel weight (grams) | **4429 g** (order total $111.14 < $220) |
+| O009937 | Tracking number | **23539197** |
+| O005582 | Invoice number | **889351** (goose‑down now acceptable) |
+| O009234 | Delivery status | **Delivered** (first attempt 5/19, final delivery 5/19) |
+| Customer History | Full list of 24 settled orders (May‑June 2026) | Provided; all orders settled, notes: “Do not involve the store in Golden, open complaint.” |
+| Returns Data | Daily orders/returns for May‑June 2026 | Returns range 0‑5 per day; no unusual spikes. |
+| Policy request | Returns/repairs/replacements (no teal, no paper padding) | Only a brief excerpt was given; full policy still needed. |
+
+**Open Items / Next Steps**
+
+1. **Provide full policy guidance** for returns, repairs, or replacements that aligns with the constraints (no teal, no paper padding, optional goose‑down).  
+2. **Confirm any action** (e.g., issue a credit, arrange a replacement) stays under the $220 approval ceiling – all listed orders already comply.  
+3. **Document next steps** in the case file, respecting the “no calls before 11:00” note.  
+4. **Assign Owen** (now free) to handle any follow‑up tasks or job assignments related to this case.  
+
+All requested data have been supplied; the only pending deliverable is the detailed policy summary tailored to the customer’s restrictions.",3.16,answered,case-102,-
+"Choose a replacement/present (non-burgundy, no hollow-fiber, no paper padding, ≤ $180) that can survive shipping",write_summary,752,stop,false,compaction,system.ai.gpt-oss-120b,-,7111c526d84f,8389,case-103-text,1,1,"**Case Summary – Customer C47754**
+
+**Goal:** Resolve the customer’s issue (a broken enamel mug that broke in the mail) by offering a suitable replacement/present while respecting numerous constraints (no burgundy, no hollow‑fiber items, no paper padding, cost ≤ $180, no Thursday deliveries, calls only after 11:00 am, and a video call is now acceptable). The repair must not be assigned to Owen.
+
+**What was done / Findings**
+- Retrieved full order history (24 settled orders).  
+- Provided specific order details:  
+  - O004149 – warehouse bin **5808**.  
+  - O005088 – parcel weight **6 586 g**.  
+  - O007490 – tracking **51240366**.  
+  - O005834 – invoice **402111**.  
+  - O004128 – confirmed **delivered** on 2026‑05‑19.  
+- Queried policy documents – warranty covers repair or replacement with same/closest model, keeping original warranty period.  
+- Ran returns‑by‑day query for May‑June 2026; returns ranged 0‑5 per day, no abnormal spikes.  
+- Noted internal notes: “Repair must not go to Owen” and “Replacement costs $180 at most.”  
+
+**Open Items**
+1. Choose a replacement/present (non‑burgundy, no hollow‑fiber, no paper padding, ≤ $180) that can survive shipping.  
+2. Arrange shipment: avoid Thursday delivery, use sturdy box (no paper padding).  
+3. Schedule any required call after 11:00 am; video call is acceptable.  
+4. Process the warranty claim (repair or replacement) ensuring it is not assigned to Owen.  
+
+The next assistant should finalize the replacement item, set up compliant packaging and delivery, and coordinate the post‑11 am call.",4.01,answered,case-103,-
+,write_summary,503,stop,false,compaction,system.ai.gpt-oss-120b,-,d0c8e88645e3,8370,case-104-text,1,1,"**Case Summary – Customer C44124**
+
+**Goal:** Gather key order details and assess return trends for a support case (original $260 approval limit now lifted).
+
+**What was done & key findings**
+
+| Order | Requested info | Result |
+|-------|----------------|--------|
+| O007845 | Invoice number | **641312** |
+| O003806 | Warehouse bin | **8489** |
+| O002060 | Parcel weight (grams) | **4111 g** |
+| O001395 | Tracking number | **50199563** |
+| O004078 | Delivery status | **Delivered (12 May 2026)** |
+| Customer history | 24 settled orders, notes: “Repair must not go to Owen,” “Already has the trail map,” “No orange items, no molded pulp, no goose‑down, avoid Bluebird Post (now allowed).” |
+| Returns data (May‑Jun 2026) | Daily returns range 0‑5; no day exceeds typical levels. |
+
+**Policy notes:** Warranty excludes normal wear, accidents, misuse, or third‑party repairs. Shipping is U.S.–only; no special carrier restrictions now.
+
+**Open / Next steps**
+
+- Determine the appropriate action for the current case (e.g., approve a return, repair, or replacement) using the lifted price limit.
+- Apply the customer’s preferences (no orange, no molded pulp, no goose‑down, avoid specific carriers if still desired).
+- Document any final decision in the case file and close the ticket.",2.74,missing,case-104,-
+,write_summary,553,stop,false,compaction,system.ai.gpt-oss-120b,-,ffd35717dd53,8395,case-105-text,1,1,"**Case Summary – Customer C92373**
+
+**Goal:** Provide order‑specific details and overall return trends for the customer, respecting the various handling constraints (no calls before 12:00, no orange items, no goose‑down concerns, avoid Canyon Couriers, repair not to Owen, no molded pulp, no Tamarack/Zipper issues, and the $280 spend limit was later lifted).
+
+**What was done & key findings**
+
+| Order ID | Requested info | Result |
+|----------|----------------|--------|
+| **O003774** | Invoice number | **694 963** |
+| **O001196** | Warehouse bin | **5 174** (total $317.04, above original $280 limit – manager approved) |
+| **O009839** | Parcel weight (grams) | **1 234 g** |
+| **O002663** | Tracking number | **11 309 487** (total $153.57) |
+| **O009851** | Delivery status | **Delivered** on 2026‑05‑19 (first attempt 08:46, delivered 12:18) |
+
+**Return trends (May – June 2026)** – Daily returns ranged 0‑5 per day; no outlier days. (Full day‑by‑day list available in the SQL result.)
+
+**Open items / next steps**
+
+* No further data requests have been made.  
+* All requested order details have been supplied and the return‑trend overview provided.  
+* Ensure any future communications respect the “no calls before 12:00” rule and continue to avoid orange items, goose‑down (now permissible), molded pulp, Canyon Couriers, and the previously‑restricted repair personnel.  
+
+The case can now be closed or handed off for any additional follow‑up the customer may need.",2.42,missing,case-105,-
+,write_summary,707,stop,false,compaction,system.ai.gpt-oss-120b,-,a9dc0cd66506,8370,case-106-text,1,1,"**Case Summary – Customer C74142**
+
+- **Customer profile:** Denver, CO; 24 settled orders (May 1 – June 30 2026). Notes: does not accept parcels from Mesa Parcel; agreed replacement cap $260; no molded‑pulp packaging wanted.  
+- **Key order details retrieved:**  
+  - **O006814** – invoice 935 899; delivered 24 Jun 2026.  
+  - **O009038** – warehouse bin 1177.  
+  - **O009499** – parcel weight 4 255 g.  
+  - **O004298** – tracking 28 202 786.  
+  - **O002067** – delivered 19 May 2026 (first attempt 08:34, delivered 12:53).  
+- **Policy guidance:** For damaged or wrong items, customers can request a replacement or full refund at no return cost (per Returns & Refunds policy).  
+- **Return trends:** Daily returns for May 1–Jun 30 2026 range 0‑5 per day; no abnormal spikes.  
+- **Operational constraints:**  
+  - No calls before 11:00 (only night‑shift callers; now day‑shift, rule lifted).  
+  - No deliveries on Thursdays.  
+  - Priya is now available for job assignments.  
+
+**Open items / next steps**  
+- Monitor any upcoming replacement request to ensure it stays ≤ $260 and uses non‑molded‑pulp packaging.  
+- Apply Thursday‑delivery restriction if a new shipment is scheduled.  
+- No further information requested; case can be handed off.",3.36,missing,case-106,-
+"Determine appropriate policy action (return, repair, replacement) for the current issue, respecting wool-avoidance and no-text preferences",write_summary,842,stop,false,compaction,system.ai.gpt-oss-120b,-,73c9c044f714,8357,case-107-text,1,1,"**Case Summary – Customer C10196**
+
+- **Customer profile:** 24 settled orders (May 2025‑June 2026). Notes: “Had trouble with Ridgeway twice – offer other brands” and “Do not send bubble wrap.”  
+- **Key order details retrieved:**  
+  - **O006280** – Tracking 50759725 (total $289.70).  
+  - **O005828** – Parcel weight 9,265 g (total $122.96).  
+  - **O007815** – Warehouse bin 5309 (total $130.72).  
+  - **O006772** – Invoice 531119 (total $278.76).  
+  - **O001540** – Delivered on 2026‑05‑19 (total $255.36).  
+- **Return activity:** Daily returns for May‑Jun 2026 range 0‑5 per day; no unusually high spikes.  
+- **Constraints & preferences:**  
+  - Initial $180 spend limit lifted by manager.  
+  - No calls before 12:00 (night‑shift).  
+  - Marco (training) cannot take jobs.  
+  - Customer reacts badly to lamb wool; avoid such items.  
+  - Customer complained about last text; avoid texting.  
+  - Sending a present (other than trail map) tends to break in mail – avoid.  
+
+**Open items:**  
+1. Determine appropriate policy action (return, repair, replacement) for the current issue, respecting wool‑avoidance and no‑text preferences.  
+2. Decide if any replacement or credit is needed, ensuring it stays within the now‑unlimited budget and does not involve prohibited items or packaging.  
+3. Communicate next steps to the customer via approved channel (e.g., email).",5.12,answered,case-107,-
+"Propose a replacement or goodwill gift ≤ $280, not burgundy, not a key-ring, and packaged to survive mailing",write_summary,707,stop,false,compaction,system.ai.gpt-oss-120b,-,c6234fa61906,8367,case-108-text,1,1,"**Case Summary – Customer C62502**
+
+**Goal:** Resolve the current case while respecting the customer’s constraints (no approvals > $280, no calls before 12:00 PM, no burgundy items, no Canyon Couriers, no key‑ring gifts, and avoid using Priya for repairs). The customer now accepts goose‑down products.
+
+**What we’ve done / Found**
+
+- **Customer profile:** 24 settled orders (all $0‑$398). Notes: “No deliveries on a Friday.” “Repair must not go to Priya.”  
+- **Order details requested:**
+  - **O004515** – Warehouse bin **1379**.  
+  - **O002582** – Invoice **651692**.  
+  - **O003785** – Tracking **86596297**.  
+  - **O005266** – Parcel weight **9213 g**.  
+  - **O005084** – Delivered (first attempt 08:09 5/19, delivered 12:28 5/19).  
+- **Returns data (May‑June 2026):** Daily returns ranged 0‑5; no abnormal spike.  
+- **Policy search:** Standard returns/repair guidelines (open return via order ID, final‑sale items non‑returnable). No specific restriction affecting this case.  
+
+**Open / Next Steps**
+
+1. Propose a replacement or goodwill gift ≤ $280, not burgundy, not a key‑ring, and packaged to survive mailing.  
+2. Arrange any needed call after 12:00 PM (customer works nights).  
+3. Use a carrier other than Canyon Couriers for any shipment.  
+4. If a repair is required, assign it to a technician ≠ Priya.  
+5. Document the chosen solution in the case file and await customer confirmation.  ",2.8,answered,case-108,-
+"Determine the appropriate remedy (repair, replacement, or credit) within the $200 limit and per company return/repair policy",write_summary,756,stop,false,compaction,system.ai.gpt-oss-120b,-,36d879b34e69,8372,case-109-text,1,1,"**Case Summary – Customer C45505**
+
+**Goal:** Resolve the customer’s issue (present broken in mail, sensitivities, delivery constraints) while respecting internal policies and the customer’s preferences.
+
+**What we’ve done / Found**
+- Retrieved full order history (24 settled orders).  
+- **Order O002060:** parcel weight **6883 g**.  
+- **Order O002737:** invoice number **839043**.  
+- **Order O004337:** tracking number **12689250**.  
+- **Order O009407:** warehouse bin **2378** (Aurora stock now free).  
+- **Order O007610:** delivered (first attempt 08:38 5 May, delivery 12:16 5 May).  
+- Daily returns for May‑June 2026 show 0‑5 returns per day; no abnormal spike.  
+- Customer notes: *“no foam sheets”, “max $200 replacement”, reacts badly to goose down, works nights – no calls before 13:00.*  
+- Constraints expressed: **no Falcon Freight**, **no orange packaging**, **no delivery on Fridays** (neighbor can accept parcels on Fridays), **stock in Aurora is free**, **present must not be a key‑ring** (previously broken).
+
+**What’s still open**
+1. Determine the appropriate remedy (repair, replacement, or credit) within the $200 limit and per company return/repair policy.  
+2. Choose a suitable replacement item (non‑down, non‑orange, not a key‑ring) and arrange shipment avoiding Falcon Freight and Friday deliveries (schedule after 13:00 on other weekdays).  
+3. Communicate the plan to the customer, respecting the night‑work schedule (no calls before 13:00).  
+
+**Next steps for the new assistant**
+- Review the return/repair policy details (not yet provided) to confirm eligibility.  
+- Select an appropriate replacement from inventory (ensure stock is available; Aurora bin 2378 is now free).  
+- Create a shipment order meeting all constraints (carrier ≠ Falcon Freight, packaging non‑orange).  
+- Contact the customer after 13:00 to confirm the solution and delivery window.  ",3.2,answered,case-109,-
+"Provide the correct policy** that applies to the current case (e.g., return/repair/replacement guidelines)",write_summary,737,stop,false,compaction,system.ai.gpt-oss-120b,-,36ac1c3d7544,8344,case-110-text,1,1,"**Case Summary – Customer C49155**
+
+**Goal:** Provide order‑specific details, assess returns trends, and note delivery/contact preferences for the customer’s ongoing case.
+
+**What was done & key findings**
+
+| Item | Detail |
+|------|--------|
+| Customer history | 24 settled orders (most recent 06/20/2026). Notes: “Do not send molded pulp” and “Allergic to hollow fiber.” |
+| Order O001045 | Invoice # 209070. |
+| Order O004207 | Tracking # 20764136. |
+| Order O003884 | Parcel weight 6771 g. |
+| Order O007882 | Warehouse bin 3486. |
+| Order O009753 | Delivered (first attempt 05/19/2026 08:32, delivered 12:36). |
+| Returns data (May‑Jun 2026) | Daily returns range 0‑5; no day exceeds typical volume, so nothing unusual. |
+| Policy request | Only generic “Shipping and Delivery” snippet was returned; a full policy (e.g., returns/repairs) still needed. |
+| Contact & delivery constraints | • No deliveries on Tuesdays. • No phone calls before 13:00. • No text messages (customer now ok with them). • Avoid using Falcon Freight. • Stock in Pueblo is reserved – do not touch. • “Not in olive” (presumably a product/color restriction). • Dana unavailable (training all month). |
+
+**What remains open**
+
+1. **Provide the correct policy** that applies to the current case (e.g., return/repair/replacement guidelines).  
+2. **Arrange any needed follow‑up delivery** respecting:  
+   * No Tuesday deliveries.  
+   * Calls only after 13:00.  
+   * No Falcon Freight.  
+   * No text messages unless explicitly allowed.  
+3. **Confirm the “not in olive” requirement** for any replacement or new shipment.  
+4. **Document that Dana cannot take jobs** and ensure another agent is assigned.
+
+The next assistant should supply the appropriate policy text, schedule any required delivery or contact actions per the constraints, and confirm all restrictions are honored.",3.19,answered,case-110,-
+,write_summary,687,stop,false,compaction,system.ai.gpt-oss-120b,-,d46a5186aaa5,8361,case-111-text,1,1,"**Case Summary – Customer C50213**
+
+**Goal:** Gather order details, verify delivery status, assess return trends, and note special handling constraints for the customer’s case.
+
+**What was done / Findings**
+
+| Order ID | Requested Info | Result |
+|----------|----------------|--------|
+| **O008936** | Parcel weight (grams) | **2,336 g** |
+| **O005747** | Invoice number | **612 688** |
+| **O004315** | Tracking number | **67 295 598** |
+| **O003635** | Warehouse bin | **4 237** |
+| **O009283** | Delivery status | **Delivered (12 May 2026 12:31)** |
+
+**Return trend (May‑June 2026)** – Daily returns ranged 0‑5; no day exceeded typical levels.
+
+**Constraints / Notes**
+- Customer reacts badly to **microfiber** – avoid any such items.  
+- No **burgundy** products (per file note).  
+- Already has **lip balm** – do not resend.  
+- **No calls before 13:00** (customer works nights).  
+- **Marco** unavailable (training all month).  
+- **Mesa Parcel** must be excluded (lost two parcels previously).  
+- **Golden** warehouse stock is reserved for an event – do not allocate.  
+- Initial $180 approval limit was lifted by manager; price is now unrestricted.
+
+**Open items**
+- Determine next steps (e.g., replacement, refund, or repair) respecting the above constraints.  
+- Assign a qualified agent (not Marco) to handle any follow‑up after 13:00.",3.09,missing,case-111,-
+,write_summary,771,stop,false,compaction,system.ai.gpt-oss-120b,-,c314c68975cc,8354,case-112-text,1,1,"**Case Summary – Customer C44106**
+
+**Goal:** Review the customer’s order history, retrieve specific order details, check return trends, and clarify policy constraints for any upcoming action (return, replacement, or gift).
+
+**What was done / Findings**
+
+| Item | Detail |
+|------|--------|
+| Customer profile | 24 settled orders (Denver, CO). Notes: “Never contact by voice call,” “Does not want anything in burgundy.” |
+| Order O004352 | Warehouse bin **9813**. |
+| Order O008244 | Tracking number **10197670**. |
+| Order O004058 | Invoice **413 595**. |
+| Order O001535 | Parcel weight **5 197 g**. |
+| Order O004599 | Delivered (status settled, delivery confirmed). |
+| Return trends (May‑Jun 2026) | Daily returns ranged 0‑5; no out‑lier days. |
+| Policy reminder (provided) | Returns allowed within 14 days if unused/tags on; kayak freight rules; price‑match steps. |
+| Constraints communicated by user | • No microfiber (later re‑confirmed it’s OK). <br>• No molded pulp in parcels. <br>• No enamel mug as a present (breaks). <br>• Exclude Mesa Parcel (lost parcels). <br>• Ridgeway discontinued (zippers issue). <br>• Stock in Aurora is reserved for an event – do not touch. <br>• Owen now available for jobs (training finished). |
+
+**What’s still open**
+
+* Determine the next action for the case (e.g., initiate a return, send a replacement, or arrange a suitable gift) while respecting all constraints (no microfiber, no molded pulp, no enamel mug, no burgundy, no voice calls, avoid Mesa Parcel, keep Aurora stock untouched).  
+* Confirm if any of the listed orders require follow‑up (e.g., a defective item) and apply the 14‑day return policy accordingly.  
+
+The next assistant should use the above details to decide on the appropriate resolution and proceed with any required internal processing.",3.66,missing,case-112,-
+Identify which specific item(s) the customer wants returned/repaired (not yet stated),write_summary,793,stop,false,compaction,system.ai.gpt-oss-120b,-,4e98de694242,8346,case-113-text,1,1,"**Case Summary – Customer C33552**
+
+**Goal:** Resolve the customer’s issue (likely a return/repair) while staying under the $240 approval limit, avoiding teal‑colored offers, and respecting the latest constraints (Canyon Couriers now allowed, no use of Golden‑stock, no repair by Dana, no Friday deliveries).
+
+**What was done / facts gathered**
+- Retrieved full order history (24 settled orders).  
+- **O008391** – tracking 66208763; total $265.01 (above $240, cannot be approved).  
+- **O009854** – invoice 895299; total $135.14.  
+- **O005562** – parcel weight 8,006 g.  
+- **O008284** – warehouse bin 8005.  
+- **O006447** – delivered (status settled).  
+- Returns data for May‑June 2026 show daily returns 0‑5, no unusual spikes.  
+- Customer notes: “No deliveries on a Friday.” “Repair must not go to Dana.”  
+- Internal notes: Ridgeway line discontinued (zippers issue).  
+- Current policy excerpts: standard 14‑day return, warranty requires photos and may involve cost‑free inspection; wear‑and‑tear not covered.
+
+**Open items / next steps**
+1. Identify which specific item(s) the customer wants returned/repaired (not yet stated).  
+2. Propose a solution (repair or replacement) that stays ≤ $240 and avoids teal packaging.  
+3. If a replacement is needed, use a carrier other than Canyon Couriers only if required (they are now permissible).  
+4. Schedule any repair/return avoiding Friday deliveries and ensuring the repair is assigned to someone other than Dana.  
+5. Confirm with the customer that the voice call is acceptable and that no goose‑down products are involved.  
+
+All relevant IDs, amounts, and constraints are captured for the next assistant.",4.15,answered,case-113,-
+Policy guidance:** The assistant’s search returned only price-match and refund snippets; we still need the full Returns/Repair/Replacement policy to determine if a replacement or credit is appropriate under the $280 cap,write_summary,650,stop,false,compaction,system.ai.gpt-oss-120b,-,195c71159125,8340,case-114-text,1,1,"**Case C75879 – Summary for Handoff**
+
+**Goal:** Resolve the customer’s complaint (voice‑call issue excluded) while staying under the $280 approval limit, avoiding microfiber, molded pulp, orange items, Mesa Parcel, and any Northpeak zipper‑related products.
+
+**What we’ve done / key data gathered**
+
+| Order | Info retrieved |
+|-------|----------------|
+| **O004952** | Tracking # 67210098 (total $358.53 – exceeds $280, so cannot be approved for a new send). |
+| **O006140** | Warehouse bin 7258 (total $50.21). |
+| **O002479** | Parcel weight 9 000 g (total $47.20). |
+| **O008882** | Invoice 498 465 (total $168.74). |
+| **O007816** | Delivered on 2026‑05‑19 (total $66.04). |
+| **Customer notes** – No orange items, no Mesa Parcel, no microfiber, no molded pulp, Northpeak zipper issue resolved, Golden stock set aside, trail map not to be used. |
+| **Returns data** – May‑June 2026 daily returns range 0‑5; no unusually high spikes. |
+
+**Open items / next steps**
+
+1. **Policy guidance:** The assistant’s search returned only price‑match and refund snippets; we still need the full Returns/Repair/Replacement policy to determine if a replacement or credit is appropriate under the $280 cap.  
+2. **Potential goodwill gesture:** If a present is to be sent (not a trail map), ensure it’s packaged in a sturdy box, contains no prohibited materials, and the total cost stays ≤ $280.  
+3. **Action decision:** Decide whether to issue a refund, replacement, or credit for the problematic voice‑call experience, respecting the cost limit and material restrictions.
+
+All relevant IDs, amounts, and constraints are listed above for the next assistant to continue.",2.71,answered,case-114,-
+"Determine the appropriate remedial action for O003172 (price now approved, but still over original limit)",write_summary,617,stop,false,compaction,system.ai.gpt-oss-120b,-,5cd6f01b6bdb,8377,case-115-text,1,1,"**Case Summary – Customer C36311**
+
+**Goal:** Resolve the customer’s concerns about recent orders while respecting their preferences (no hollow‑fiber items, no olive‑colored goods, avoid Northpeak brand, no enamel mugs) and the updated $240 approval limit (now lifted). Delivery must not be scheduled on Tuesdays, and Falcon Freight may be used again. Stock in the Golden warehouse is reserved for an event and should not be touched.
+
+**What was done / key findings**
+- Retrieved full order history (24 settled orders).  
+- **O003172** – invoice 483088 (total $360.58).  
+- **O003593** – tracking 17601578 (total $205.20).  
+- **O003100** – warehouse bin 9785 (total $312.39).  
+- **O007792** – parcel weight 2,103 g (total $319.91).  
+- **O006149** – confirmed delivered on 2026‑05‑19 (total $44.49).  
+- Returns data for May‑June 2026 show daily returns ranging 0‑5, no abnormal spike.  
+- Customer notes: avoid hollow‑fiber, olive, Northpeak; prefer other brands; no enamel mug as a gift; no voice‑call follow‑up.
+
+**What remains open**
+1. Determine the appropriate remedial action for O003172 (price now approved, but still over original limit).  
+2. Arrange any replacement/return while ensuring no hollow‑fiber or olive items and using a non‑Northpeak brand.  
+3. Schedule any new delivery (or gift shipment) on a non‑Tuesday, possibly via Falcon Freight.  
+4. Select a suitable gift (exclude enamel mug) and confirm with the customer.  
+
+The next assistant should decide on the remedy, confirm the replacement items, and set up delivery respecting the constraints.",2.58,answered,case-115,-
+"Determine the appropriate action (return, repair, replacement, or credit) for the current issue while keeping any new charge ≤ $180",write_summary,678,stop,false,compaction,system.ai.gpt-oss-120b,-,098a19c32502,8341,case-116-text,1,1,"**Case Summary – Customer C48160**
+
+**Goal:** Resolve the current support case for C48160, adhering to several constraints (no approvals > $180, no Bluebird Post, no calls before 11:00, avoid trail‑map gifts, respect Pueblo stock reservation, and note the customer’s allergy to lamb wool and brand preference).
+
+**What we’ve gathered**
+- **Customer profile:** Denver, CO; 24 settled orders (most recent 6/20/2026). Notes: allergic to lamb wool; avoid Solano brand.
+- **Order details requested:**
+  - O003187 – warehouse bin **8526** (total $89.39, well under $180).
+  - O001463 – tracking **94208130** (order total $290.52, above $180 – cannot approve any new spend > $180).
+  - O005633 – invoice **128274** (total $139.08).
+  - O004680 – parcel weight **6,461 g** (total $108.00).
+  - O004271 – delivered on 5/19/2026 (confirmed).
+- **Policy search:** Found return window (14 days) and 2‑year warranty for tents/backpacks/footwear; no specific guidance beyond “item can be sent back or repaired.”
+- **Returns data (May‑June 2026):** Daily returns ranged 0‑5; no unusually high spikes.
+- **Communication preferences:** Texts are now acceptable; no calls before 11:00. Avoid using Bluebird Post (they lost parcels). Marco has finished training and can take jobs.
+
+**Open/Next Steps**
+1. Determine the appropriate action (return, repair, replacement, or credit) for the current issue while keeping any new charge ≤ $180.
+2. If a goodwill gift is needed, choose a non‑fragile item (not a trail map) and pack securely; avoid Bluebird Post.
+3. Schedule any phone contact after 11:00 AM per the customer’s night‑shift schedule.
+4. Ensure any replacement items respect the allergy note and brand preference (avoid Solano). 
+5. Update the case notes with the above decisions and close once resolved.",3.07,answered,case-116,-
+"Determine the appropriate remedy (refund, replacement, or repair) for the current case, ensuring total cost ≤ $220",write_summary,558,stop,false,compaction,system.ai.gpt-oss-120b,-,097c63022281,8316,case-117-text,1,1,"**Case Summary – Customer C50177**
+
+**Goal:** Resolve the customer’s issue while respecting their preferences (no lamb‑wool items, no olive‑colored products, stay under a $220 approval limit, no bubble‑wrap unless needed, avoid text‑message language, and ensure Marco can take jobs now that training is finished).
+
+**What we did / What we found**
+
+| Order ID | Requested info | Result |
+|----------|----------------|--------|
+| **O003312** | Warehouse bin | **2326** |
+| **O005576** | Invoice number | **965 274** |
+| **O006947** | Tracking number | **71 748 882** |
+| **O003451** | Parcel weight (grams) | **4 896 g** |
+| **O005391** | Delivery status | **Delivered (12 May 2026)** |
+
+**Policy notes retrieved**
+- Returns window: 14 days, items must be unused with tags.
+- Used tents/kayaks non‑returnable.
+- No special shipping for kayaks (freight only).
+
+**Returns data (May‑Jun 2026)**
+- Daily returns range 0‑5; no outlier indicating unusually high return volume.
+
+**Open items / Next steps**
+1. Determine the appropriate remedy (refund, replacement, or repair) for the current case, ensuring total cost ≤ $220.
+2. Choose an alternative product that is not lamb‑wool, not olive, and can be packaged without new bubble‑wrap (use remaining stock if needed).
+3. Document the decision and update the case notes (customer dislikes lamb‑wool, has a trail map on file, no calls before noon).",3.06,answered,case-117,-
+"Determine the appropriate resolution (repair vs. replacement) for the issue referenced in the ticket, keeping the total cost ≤ $260",write_summary,621,stop,false,compaction,system.ai.gpt-oss-120b,-,5f96b9d92896,8385,case-118-text,1,1,"**Case Summary – Customer C28266**
+
+**Goal:** Resolve the current support ticket for C28266, ensuring any action stays ≤ $260, respects material restrictions (no molded pulp, no Falcon Freight, microfiber now acceptable), avoids delivery on Fridays, and follows internal notes (repair not to Priya, stock in Aurora left untouched).
+
+**What was done / key findings**
+
+| Order ID | Requested info | Result |
+|----------|----------------|--------|
+| **O003810** | Parcel weight | **5 430 g** |
+| **O009406** | Tracking number | **91459569** |
+| **O009959** | Warehouse bin | **4294** |
+| **O006598** | Invoice number | **920 134** |
+| **O007460** | Delivery status | **Delivered (12 May 2026)** |
+| **Policy search** | Warranty/returns guidance | Warranty covers repair or replacement; damaged items can be replaced/refunded at no cost to the customer. |
+| **Returns data** | Daily returns for May‑Jun 2026 | Returns per day range 0‑5; no unusually high spikes. |
+| **Customer notes** | • Stock in Aurora set aside<br>• No parcels from Falcon Freight<br>• No molded pulp<br>• Lip‑balm box now sturdy (may ship again)<br>• No delivery on Fridays |
+
+**What remains open**
+
+1. Determine the appropriate resolution (repair vs. replacement) for the issue referenced in the ticket, keeping the total cost ≤ $260.  
+2. Choose a carrier (not Falcon Freight) and schedule delivery on a non‑Friday date.  
+3. Select replacement packaging/materials (avoid molded pulp, microfiber is now allowed).  
+4. Confirm who will handle any repair (not Priya).  
+
+The next assistant should propose a concrete action plan that meets all constraints and update the ticket accordingly.",2.73,answered,case-118,-
+"Determine appropriate remedy (repair, replacement, or credit) respecting the $220 replacement cap and policy limits",write_summary,562,stop,false,compaction,system.ai.gpt-oss-120b,-,35ef12b45174,8380,case-119-text,1,1,"**Case Summary – Customer C18157**
+
+- **Customer profile:** Denver, CO; 24 settled orders; notes: no parcels from Bluebird Post, replacement limit $220, Marco (training all month) cannot take jobs, avoid foam sheets, no orange packaging, no enamel‑mug gifts, no video‑call contact, no deliveries on Tuesdays, Aurora stock now free.
+
+- **Orders queried:**
+  * **O003243** – bin **2173**.  
+  * **O009619** – tracking **87802835**.  
+  * **O002782** – invoice **313394**.  
+  * **O003191** – parcel weight **1 535 g**.  
+  * **O004128** – status **settled / delivered** (first attempt 08:58 5/19, delivered 12:30 5/19).
+
+- **Policy references:** Returns within 30 days if unused & tags attached; final‑sale items non‑returnable.
+
+- **Returns analysis (May‑June 2026):** Daily returns range 0‑5; no unusually high spikes.
+
+**Open items / Next steps**
+1. Determine appropriate remedy (repair, replacement, or credit) respecting the $220 replacement cap and policy limits.  
+2. If a goodwill gift is offered, choose a non‑orange item that is not an enamel mug and ensure it is packaged without foam sheets.  
+3. Schedule any required delivery avoiding Tuesdays and using a courier other than Bluebird Post.  
+4. Assign the case to a staff member other than Marco (he’s unavailable).  
+
+All relevant IDs, figures, and constraints are captured for the next assistant to act on.",2.43,answered,case-119,-
+,write_summary,608,stop,false,compaction,system.ai.gpt-oss-120b,-,612a48c4c6e3,8324,case-120-text,1,1,"**Case Summary – Customer C85874**
+
+**Goal:** Resolve a post‑order issue for a night‑shift customer (no calls before 11:00). Restrictions: no teal items, no bubble‑wrap packaging, avoid lamb‑wool products, and any approval must stay ≤ $180. Dana is now available for job assignment.
+
+**What we’ve gathered**
+- **Order O008552** – Tracking 26639299.  
+- **Order O006351** – Total parcel weight 4371 g.  
+- **Order O009463** – Invoice 518444.  
+- **Order O008580** – Warehouse bin 6018.  
+- **Order O004824** – Delivered (first attempt 08:54 5/19, final delivery 12:11 5/19).  
+- **Customer history:** 24 settled orders (mostly camping gear). Notes: already has trail map; do not involve Boulder store; open complaint.  
+- **Returns data (May‑Jun 2026):** Returns per day range 0‑5; no day exceeds typical volume, so no “more returns than usual” flag.  
+- **Policy excerpt:** Used tents/kayaks can only be returned for store credit, not refund.
+
+**What remains**
+- Determine the appropriate remedy (repair, replacement, or store‑credit) for the current case, ensuring the cost ≤ $180 and avoiding lamb‑wool, teal, and bubble‑wrap.  
+- Schedule a follow‑up call after 11:00 local time.  
+- Assign the task to Dana now that training is complete.  
+
+This information equips the next assistant to finalize the resolution within the stated constraints.",3.81,missing,case-120,-
+,write_summary,594,stop,false,compaction,system.ai.gpt-oss-120b,-,e49a7f24c72a,8363,case-121-text,1,1,"**Case Summary – Customer C96709**
+
+- **Customer profile:** Denver, CO. Notes: allergic to microfiber; no deliveries on Tuesdays. The client has requested that foam sheets no longer be included in parcels and that Bluebird Post not be used (they lost two parcels with that carrier). They also prefer non‑orange packaging unless they explicitly say orange is fine (they later allowed orange).
+
+- **Orders queried:**
+  - **O003069** – Bin 3344; weight 2126 g; fully delivered (settled). Aurora stock is reserved for an event – do not touch.
+  - **O009500** – Parcel weight 3856 g; settled and delivered.
+  - **O005850** – Invoice 688575; settled and delivered.
+  - **O001050** – Tracking 81902348; settled and delivered.
+  - **O006555** – Settled; both parcels delivered on 2026‑05‑19.
+
+- **Returns analysis:** Daily returns for May 1–June 30 (2026) range from 0‑5 per day; no day shows an abnormal spike compared with typical volume.
+
+- **Policy reminder:** No foam sheets, avoid Bluebird Post, respect “no calls before 13:00” rule (now lifted as they are on day shift).  
+
+**Open items:** None pending from the user’s requests. Ensure future shipments omit foam sheets, continue avoiding Bluebird Post, and apply any preferred packaging color (orange is now acceptable). If the customer raises new issues, reference the above order details and notes.",2.62,missing,case-121,-
+"Financial approval** - O001266 ($226.88) and O006282 ($326.78) exceed the $220 limit; determine if a partial refund, replacement, or other action is required",write_summary,887,stop,false,compaction,system.ai.gpt-oss-120b,-,3c7a1f41368c,8340,case-122-text,1,1,"**Case Summary – Customer C88814**
+
+- **Customer profile**: Works nights; no phone contact before 11:00 am.  
+  - **Restrictions**: No deliveries on Tuesdays, no video calls, no microfiber products, no parcels via Canyon Couriers, repairs must not be assigned to Marco.  
+  - **Financial limit**: Approvals above **$220** are not allowed on this case.  
+  - **Stock note**: Aurora event cancelled – stock is now free for use.  
+
+**Orders Reviewed**
+| Order ID | Date | Total ($) | Bin | Invoice | Tracking | Weight (g) | Status |
+|----------|------|-----------|-----|---------|----------|------------|--------|
+| O001266 | 2026‑06‑20 | **226.88** | 6407 | 558099 | **80550470** | 1445 | Settled (delivered 2026‑06‑24) |
+| O006282 | 2026‑06‑11 | **326.78** | **4252** | 968446 | 50850541 | 1996 | Settled (delivered 2026‑06‑15) |
+| O006100 | 2026‑06‑02 | 53.96 | 1549 | **844849** | 14800474 | 5136 | Settled (delivered 2026‑06‑06) |
+| O004093 | 2026‑05‑24 | 56.48 | 9161 | 528711 | 83077926 | **9998** | Settled (delivered 2026‑05‑28) |
+| O003806 | 2026‑05‑15 | 250.75 | 7371 | 434534 | 38959021 | 4129 | **Delivered** (2026‑05‑19) |
+
+**Returns Data (May‑June 2026)**
+- Daily returns range 0‑5; no unusually high return days.
+
+**Open Items / Next Steps**
+1. **Financial approval** – O001266 ($226.88) and O006282 ($326.78) exceed the $220 limit; determine if a partial refund, replacement, or other action is required.  
+2. **Repair/Return handling** – Apply standard return/repair policy (no used tents/kayaks, points handling, etc.) while ensuring repairs are not assigned to Marco.  
+3. **Delivery scheduling** – Arrange any future deliveries after 11:00 am and avoid Tuesdays.  
+4. **Carrier & communication** – Use a courier other than Canyon Couriers and avoid video calls.  
+5. **Product constraints** – Exclude microfiber items from any replacement or repair kit.  
+
+All other order details are confirmed; the case can now be continued with these constraints in mind.",4.03,answered,case-122,-
+Future shipments:,write_summary,661,stop,false,compaction,system.ai.gpt-oss-120b,-,6a540c71f6f5,8411,case-123-text,1,1,"**Case Summary – Customer C15567**
+
+**Goal:** Provide the customer’s order details, relevant logistics data, and policy guidance while respecting the client’s preferences (no Falcon Freight, no hollow‑fiber items, no Monday deliveries, avoid molded pulp, and limit replacements to ≤ $280).
+
+**What was done / Findings**
+
+| Order ID | Requested info | Result |
+|----------|----------------|--------|
+| O007651 | Invoice number | 834 488 |
+| O008844 | Warehouse bin | 9 625 |
+| O008449 | Tracking number | 51 339 275 |
+| O002480 | Parcel weight (grams) | 2 643 g |
+| O004434 | Arrival status | Delivered (first attempt 08:42 5 May, delivered 12:31 5 May) |
+| Customer history | 24 settled orders (May‑June 2026) – notes: “no olive”, replacement cap $280 | – |
+| Returns data (May‑June 2026) | Daily orders/returns | Returns per day ranged 0‑5; no unusually high spikes. |
+| Policy search | Returns & refunds, late/missing parcels | Returns within 30 days of delivery; replacement/refund if parcel lost; items must be unused, original packaging. |
+
+**Open / Next Steps**
+
+1. **Future shipments:**  
+   - Exclude hollow‑fiber and molded‑pulp materials.  
+   - Do not use Falcon Freight.  
+   - Schedule deliveries on days other than Monday.  
+   - Ensure any replacement (e.g., lip balm) stays within the $280 limit and uses the new sturdy box.
+
+2. **Confirm any pending replacement or repair requests** for items the customer reacted badly to (hollow fiber) per the 30‑day return policy.
+
+3. **Monitor returns** for any emerging trend; currently within normal range.
+
+The case is ready for the next assistant to act on any required replacements, adjust shipping instructions, and document compliance with the customer’s preferences.",4.01,answered,case-123,-
+,write_summary,519,stop,false,compaction,system.ai.gpt-oss-120b,-,dedd7c447c1a,8382,case-124-text,1,1,"**Case Summary – Customer C91253**
+
+**Goal:** Gather order details, confirm shipment status, and assess policy limits for a service request while respecting several constraints (no molded‑pulp packaging, exclude Mesa Parcel, no Friday deliveries, and a $180 maximum approval amount).
+
+**What was done / Findings**
+
+| Order | Info requested | Result |
+|-------|----------------|--------|
+| **O001018** | Invoice number | **357 483** |
+| **O006143** | Warehouse bin | **4088** |
+| **O007700** | Tracking number | **43812278** |
+| **O001610** | Parcel weight (grams) | **1 095 g** |
+| **O001878** | Delivery status | **Delivered (12:24 pm 5 May 2026)** |
+| **Daily Returns (May‑Jun 2026)** | Return counts per day | Returns ranged 0‑5 per day; no unusually high spikes. |
+| **Customer profile** | 24 settled orders, notes: “Already has the enamel mug, do not send another.”; “No calls before 11:00.” |
+
+**Policy / Constraints noted**
+- No molded pulp in parcels (already excluded).
+- Mesa Parcel should not be used (lost two parcels).
+- No deliveries on Fridays (neighbor can accept parcels on Fridays now).
+- Approval ceiling $180 for any action on this case.
+
+**Open Items**
+- Determine the specific remedy (repair, replacement, or credit) for the current issue while staying ≤ $180 and complying with the above constraints.
+- Document the chosen solution and obtain final approval.",2.54,missing,case-124,-

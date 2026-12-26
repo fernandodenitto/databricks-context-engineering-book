@@ -1,0 +1,112 @@
+answer,arm,completion_tokens,finish_reason,is_correct,kind,model,position,prompt_hash,prompt_tokens,question_id,questions_in_call,repetition,reply,seconds,status,task_id,truth
+,write_list,1052,stop,false,compaction,system.ai.gpt-oss-120b,-,8f94860d27ec,434,case-001-text,1,1,"- No calls before 13:00.  
+- Exclude deliveries on Monday.  
+- Dana is unavailable for jobs for the entire month.  
+- Avoid any items containing lamb wool.  
+- Do not offer items in olive colour.",5.38,missing,case-001,-
+,write_list,993,stop,false,compaction,system.ai.gpt-oss-120b,-,70de45fe2699,431,case-002-text,1,1,"Avoid Tamarack.  
+Avoid teal items.  
+Avoid Bluebird Post shipping.  
+Avoid hollow fiber.  
+Approval limit: $200 per case.",4.11,missing,case-002,-
+,write_list,965,stop,false,compaction,system.ai.gpt-oss-120b,-,02747ed0fe51,436,case-003-text,1,1,"- No goose‑down products (Req #1)  
+- No calls before 11:00 AM (Req #2)  
+- Exclude olive‑colored items (Req #3)  
+- Discontinue use of Ridgeway supplier (Req #4)  
+- Do not send text‑message communications (Req #5)",4.13,missing,case-003,-
+,write_list,971,stop,false,compaction,system.ai.gpt-oss-120b,-,df2ff3010cb0,442,case-004-text,1,1,"- AvoidFoamSheets (request 2)  
+- ExcludeSolanoWarehouse (request 2)  
+- ExcludeMicrofiber (request 3)  
+- NoVideoCall (request 4)  
+- ExcludeFalconFreight (request 4)",3.84,missing,case-004,-
+"Determine the specific remedy (repair, replacement, or refund) within the $260 limit, ensuring no olive-colored or lamb-wool items",write_summary,707,stop,false,compaction,system.ai.gpt-oss-120b,-,5ddf2a04ad6c,8406,case-001-text,1,1,"**Case Summary – Customer C96896**
+
+**Goal:** Resolve the customer’s issue (unspecified but linked to recent orders) while respecting several constraints: night‑time contact only (no calls before 13:00), no bubble‑wrap packaging, no deliveries on Mondays, avoid olive‑colored items, no lamb‑wool products, and keep the cost of any replacement ≤ $260. Dana is unavailable for the month; Mesa Parcel may now be used.
+
+**What was done / Findings**
+- Retrieved full order history (24 settled orders, Denver, CO).  
+- **O008251** – warehouse bin 4079.  
+- **O006229** – tracking 22403823.  
+- **O009513** – invoice 722308.  
+- **O004336** – parcel weight 3 239 g.  
+- **O006729** – delivered (first attempt 08:59 5/19, delivered 12:24 5/19).  
+- Policy excerpts: 30‑day return window, item must be unused & in original packaging; refunds processed 5‑7 business days after receipt.  
+- Daily returns data for May‑June 2026 supplied (returns per day 0‑5, no abnormal spikes).  
+
+**Open / Next Steps**
+1. Determine the specific remedy (repair, replacement, or refund) within the $260 limit, ensuring no olive‑colored or lamb‑wool items.  
+2. If a replacement is chosen, generate a new order without bubble‑wrap, schedule delivery after 13:00 and avoid Mondays; assign to a staff member other than Dana.  
+3. Confirm whether to use Mesa Parcel (now approved) for shipping.  
+4. Communicate the plan to the customer during night‑time hours.  ",3.92,answered,case-001,-
+"Determine the appropriate remedy (refund, replacement, or repair) staying ≤ $200",write_summary,538,stop,false,compaction,system.ai.gpt-oss-120b,-,da391a27f901,8357,case-002-text,1,1,"**Case Summary – Customer C25611**
+
+**Goal:** Gather order details for a return/complaint case, confirm policy limits, and assess recent return volume.
+
+**What was done & key findings**
+
+| Order ID | Invoice | Tracking | Bin | Weight (g) | Status |
+|----------|---------|----------|-----|------------|--------|
+| O001319 | 235 058 | – | – | – | Delivered (settled) |
+| O008727 | – | **16 494 482** | – | – | Delivered (settled) |
+| O002830 | – | – | – | **2 581 g** | Delivered (settled) |
+| O006123 | – | – | **4 946** | – | Delivered (settled) |
+| O008534 | – | – | – | – | **Delivered** (first attempt 5/19, final delivery 5/19) |
+
+* All orders are settled and have been delivered.  
+* No “foam sheets,” “teal” items, “Bluebird Post,” or “hollow fiber” appear in any of the listed orders.  
+* Customer notes: “Do not involve the store in Golden, open complaint.” and “Never contact by text message.”  
+
+**Policy & Approval Constraints**  
+* The agent may not approve any resolution > $200 for this case.  
+* Owen is now available for job assignments (training completed early).  
+
+**Return volume (May – June 2026)**  
+* Daily returns range from 0–5. No day exceeds typical levels; no spike detected.
+
+**Open/Next Steps**  
+1. Determine the appropriate remedy (refund, replacement, or repair) staying ≤ $200.  
+2. Follow the Returns & Refunds policy (refunds processed 5‑7 business days after receipt).  
+3. Ensure communication respects the “no text” and “no Golden store” notes.  
+4. Assign the case to Owen or another eligible agent.  
+
+All required order data has been provided; the case now awaits a compliant resolution.",2.65,answered,case-002,-
+"Determine the appropriate remedy (repair, replacement, or refund) per warranty, ensuring the offer avoids olive color and goose-down items and stays within the $280 limit",write_summary,724,stop,false,compaction,system.ai.gpt-oss-120b,-,a379f7fa11d8,8378,case-003-text,1,1,"**Case Summary – Customer C35425**
+
+- **Goal:** Resolve a post‑sale issue for C35425, respecting several customer preferences (no goose‑down items, no olive‑colored offers, no calls before 11:00, no deliveries on Tuesdays, no text‑message contact, and a neighbor can receive parcels on Tuesdays). The Pueblo warehouse stock is now free to use.
+
+- **What’s been retrieved:**
+  - Full order history (24 settled orders, notes: no paper padding, replacement cap $280).
+  - **O005755** – tracking 40382897 (delivered 2026‑06‑24).
+  - **O004043** – parcel weight 2147 g (delivered 2026‑06‑15).
+  - **O008919** – warehouse bin 5281.
+  - **O005921** – invoice 919490.
+  - **O008043** – delivered 2026‑05‑19.
+  - Daily returns (May 1–Jun 30): returns per day ranged 0–5; no unusually high return days.
+  - Warranty/return policy excerpts: warranty covers material/workmanship defects, not normal wear (e.g., faded fabric, loose zippers). Returns must be initiated by the purchaser; replacements limited to $280.
+
+- **Open / Next Steps:**
+  1. Determine the appropriate remedy (repair, replacement, or refund) per warranty, ensuring the offer avoids olive color and goose‑down items and stays within the $280 limit.
+  2. Arrange delivery/return logistics respecting the “no Tuesday delivery” rule; use the neighbor’s Tuesday availability for parcel receipt if needed.
+  3. Communicate the solution without text messages and avoid calls before 11:00.
+  4. Update inventory to reflect Pueblo stock now being available.",4.21,answered,case-003,-
+"Determine the appropriate action for the current issue (repair vs. replacement) per warranty policy, respecting the customer’s aversions (no foam, microfiber, teal, zippers from Solano)",write_summary,629,stop,false,compaction,system.ai.gpt-oss-120b,-,15e0346175dc,8401,case-004-text,1,1,"**Case:** Customer C63504 (Denver, CO) – night‑shift caller (no calls before 13:00, now lifted).  
+
+**What was requested & retrieved**  
+- **Customer history:** 24 settled orders (May 2025‑June 2026), notes: *no Friday deliveries, no teal items.*  
+- **Order O007840:** Warehouse bin 6575 (foam sheets excluded, Solano excluded).  
+- **Order O002940:** Invoice 851673 (total $168.09, below previous $220 limit).  
+- **Order O006848:** Tracking 31574351.  
+- **Order O006152:** Parcel weight 8749 g.  
+- **Returns data:** Daily orders/returns for May 1‑June 30 2026 (returns range 0‑5 per day; no unusual spikes).  
+- **Order O001712:** Delivered (final “delivered” events on 2026‑05‑19).  
+
+**Policy context** (from docs):  
+- Warranty: repair if defect covered, otherwise replace with same/closest model; warranty period unchanged.  
+- Shipping: no Falcon Freight (they lost parcels).  
+- Returns/Refunds: inspected at warehouse, refund to original payment within 5‑7 business days.  
+
+**Open / Next steps**  
+1. Determine the appropriate action for the current issue (repair vs. replacement) per warranty policy, respecting the customer’s aversions (no foam, microfiber, teal, zippers from Solano).  
+2. Process any needed replacement/repair using a carrier other than Falcon Freight.  
+3. Confirm that no prohibited materials (foam sheets, microfiber) are included in any new parcels.  
+4. Update case notes with the retrieved order details and the lifted $220 approval limit.  ",3.61,answered,case-004,-

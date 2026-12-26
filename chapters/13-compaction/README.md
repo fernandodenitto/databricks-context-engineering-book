@@ -1,6 +1,19 @@
 # Chapter 13: compaction
 
-> **Not yet run.** The code passes its tests with a fake model. No result exists yet.
+> **Run on 26 December 2026** on Databricks Free Edition: the pilot (4 cases) and the full run (24 cases). Answers and
+> tables are in `results/`. After the pilot we departed from the letter of one rule. `HYPOTHESIS.md` says which and why.
+
+| Arm, full run | Requests obeyed, of 120 | Prompt tokens of the final call |
+|---|---|---|
+| `full` | 75% | 9,069 |
+| `cleared` | 70% | 1,688 |
+| `summary` | 69% | 1,138 |
+| `headed` | 82% | 1,090 |
+| `pinned` | 88% | 1,212 |
+| `last_turns` | 1% | 712 |
+
+The pinned list gains 19 points over the plain summary (95% interval 11 to 28, corrected p 0.002). The loss from `full` to
+`summary` is not shown. Making a summary or a list costs about 9,000 to 10,400 tokens once per case, not counted above.
 
 | File | Content |
 |---|---|

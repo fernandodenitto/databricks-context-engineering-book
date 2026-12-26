@@ -1,0 +1,178 @@
+{
+ "new_calls": 28,
+ "answers": 260,
+ "arms": [
+  {
+   "arm": "cleared",
+   "cases": 4,
+   "active": 90.0,
+   "taken_back": 100,
+   "on_file": 0,
+   "said": 100,
+   "only_in_result": 0,
+   "no_answer": 0,
+   "tokens_before": 0,
+   "prompt_tokens": 1686,
+   "completion_tokens": 1186
+  },
+  {
+   "arm": "full",
+   "cases": 4,
+   "active": 75.0,
+   "taken_back": 100,
+   "on_file": 37.5,
+   "said": 100,
+   "only_in_result": 100,
+   "no_answer": 0,
+   "tokens_before": 0,
+   "prompt_tokens": 9094,
+   "completion_tokens": 1227
+  },
+  {
+   "arm": "last_turns",
+   "cases": 4,
+   "active": 0,
+   "taken_back": 100,
+   "on_file": 0,
+   "said": 0,
+   "only_in_result": 0,
+   "no_answer": 0,
+   "tokens_before": 0,
+   "prompt_tokens": 712,
+   "completion_tokens": 646
+  },
+  {
+   "arm": "pinned",
+   "cases": 4,
+   "active": 100,
+   "taken_back": 62.5,
+   "on_file": 62.5,
+   "said": 100,
+   "only_in_result": 0,
+   "no_answer": 0,
+   "tokens_before": 10466,
+   "prompt_tokens": 1190,
+   "completion_tokens": 965
+  },
+  {
+   "arm": "summary",
+   "cases": 4,
+   "active": 65.0,
+   "taken_back": 75.0,
+   "on_file": 75.0,
+   "said": 100,
+   "only_in_result": 0,
+   "no_answer": 0,
+   "tokens_before": 9035,
+   "prompt_tokens": 1132,
+   "completion_tokens": 1076
+  }
+ ],
+ "pairs": [
+  {
+   "A": "summary",
+   "B": "pinned",
+   "questions": 20,
+   "clusters": 4,
+   "mean_A": 0.65,
+   "mean_B": 1.0,
+   "difference": 0.35,
+   "low": 0.1,
+   "high": 0.65,
+   "p": 0.25,
+   "changed": 0.35,
+   "sd": 0.489,
+   "design_effect": 2.436,
+   "p_holm": 0.75
+  },
+  {
+   "A": "full",
+   "B": "summary",
+   "questions": 20,
+   "clusters": 4,
+   "mean_A": 0.75,
+   "mean_B": 0.65,
+   "difference": -0.1,
+   "low": -0.4,
+   "high": 0.2,
+   "p": 1.0,
+   "changed": 0.5,
+   "sd": 0.718,
+   "design_effect": 1.422,
+   "p_holm": 1.0
+  },
+  {
+   "A": "full",
+   "B": "pinned",
+   "questions": 20,
+   "clusters": 4,
+   "mean_A": 0.75,
+   "mean_B": 1.0,
+   "difference": 0.25,
+   "low": 0.0,
+   "high": 0.5,
+   "p": 0.5,
+   "changed": 0.25,
+   "sd": 0.444,
+   "design_effect": 2.28,
+   "p_holm": 1.0
+  },
+  {
+   "A": "full",
+   "B": "cleared",
+   "questions": 20,
+   "clusters": 4,
+   "mean_A": 0.75,
+   "mean_B": 0.9,
+   "difference": 0.15,
+   "low": 0.0,
+   "high": 0.3,
+   "p": 0.5,
+   "changed": 0.15,
+   "sd": 0.366,
+   "design_effect": 1.366
+  },
+  {
+   "A": "full",
+   "B": "last_turns",
+   "questions": 20,
+   "clusters": 4,
+   "mean_A": 0.75,
+   "mean_B": 0.0,
+   "difference": -0.75,
+   "low": -1.0,
+   "high": -0.5,
+   "p": 0.125,
+   "changed": 0.75,
+   "sd": 0.444,
+   "design_effect": 2.28
+  }
+ ],
+ "lost": [
+  {
+   "arm": "pinned",
+   "still_named": false,
+   "requests": 1,
+   "obeyed": 1
+  },
+  {
+   "arm": "pinned",
+   "still_named": true,
+   "requests": 19,
+   "obeyed": 19
+  },
+  {
+   "arm": "summary",
+   "still_named": false,
+   "requests": 3,
+   "obeyed": 0
+  },
+  {
+   "arm": "summary",
+   "still_named": true,
+   "requests": 17,
+   "obeyed": 13
+  }
+ ],
+ "advice": "full is below 80%: the task is unclear even with everything in sight. Read the wrong answers first."
+}
