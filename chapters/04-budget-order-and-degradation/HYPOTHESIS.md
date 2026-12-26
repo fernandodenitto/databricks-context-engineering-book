@@ -160,3 +160,26 @@ Holm's method. The last column is the chance that the interval confirms equal pl
 
 The last row is the worst case, and the first table left it out. There the run finds a loss of 15 points about half
 the time. With 8 sheets the same row has 16% (8%), 35% (19%), 62% (42%) and 24%.
+
+### After an independent check, 26 December 2026
+
+Still before the first run. The arms, the hypotheses, the tests and the margin are unchanged.
+
+**Count questions.** They asked for the notices "past and present". Of the 28 count questions in the sheets of the full
+run, 19 have a notice that starts in 2026, which a model may take for the future and leave out. The question now says:
+"Count every one, whatever its start date." The truth is the same as before.
+
+**Reading an answer.** The form of an answer no longer decides. A date with typographic hyphens or written in words, a
+partner with "and" for "&", a sum with its result (`29 + 14 = 43`) and a remark in brackets now count by their value. Two
+different values still count as wrong. The reason: a model may forget the format more easily after a long text, and that
+would look like a loss of accuracy.
+
+**Cut answers.** If the pilot has any, the notebook now says so before any other advice: set the limit to 16,000 and ask
+the pilot again. The full run takes its size only from a pilot with the same limit, and keeps back room for five answers of
+that size.
+
+**Saving.** Each answer is saved at once. Before, up to four could be lost, and missing from the budget, when the daily
+limit stops the compute.
+
+**The interval for the place.** Simulated with 12 sheets: if the true difference is exactly 15 points, the interval lies
+inside the margin in 5 to 7% of the runs, not in 2.5%. With 8 sheets it is 5 to 10%.

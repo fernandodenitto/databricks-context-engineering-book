@@ -143,8 +143,8 @@ def make_question(rng, kind, free_keys, level):
         return (f"{a} {category} order was placed at {partner} on {day(on)} and delivered on {day(delivered)}. "
                 "What is the last day of its return window?"), delivered + timedelta(values[0]), notices
     if kind == "count":
-        return (f"How many notices in the notes set the {topic} for {category} at {partner}, "
-                "past and present?"), len(notices[first]), notices
+        return (f"How many notices in the notes set the {topic} for {category} at {partner}? Count every one, "
+                "whatever its start date."), len(notices[first]), notices
     if kind == "total":
         return (f"{a} {category} order was placed at {partner} on {day(on)}. What do the restocking fee and the "
                 "delivery fee add up to, in dollars?"), sum(values), notices

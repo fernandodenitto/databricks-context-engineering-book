@@ -15,7 +15,7 @@
 
 1. `04-token-budget.py` needs the tables of `setup/00-setup`. The experiment reads none of them, only the schema `lab`.
 2. Run `04-budget-order-and-degradation.py` with its defaults: the pilot. Read the advice it prints.
-3. Follow the advice. `stage` = `full` computes its number of sheets from the pilot. When the daily limit stops it, run it
+3. Follow the advice. If answers were cut at the limit, set `max_tokens` to 16000 and keep it for every later stage. `stage` = `full` computes its number of sheets from the pilot. When the daily limit stops it, run it
    again the next day.
 
 Answers go in `lab.text_answers`, twelve rows per call. A call lost to a timeout leaves one row with status `timeout`.
@@ -27,20 +27,20 @@ From `python chapters/04-budget-order-and-degradation/ch04_design.py`, with 3,00
 
 | Arm | Prompt, one call | Pilot, 2 sheets | Full run, 12 sheets |
 |---|---|---|---|
-| `short` | 2,487 | 11,024 | 65,844 |
-| `similar_mid` | 8,617 | 23,196 | 139,404 |
-| `unrelated_long` | 24,630 | 55,276 | 331,560 |
-| `similar_long` | 24,615 | 55,214 | 331,380 |
-| `similar_long_moved` | 24,615 | 55,214 | 331,380 |
-| **All** | | **199,924** | **1,199,568** |
+| `short` | 2,499 | 11,048 | 65,988 |
+| `similar_mid` | 8,629 | 23,220 | 139,548 |
+| `unrelated_long` | 24,643 | 55,302 | 331,716 |
+| `similar_long` | 24,627 | 55,240 | 331,524 |
+| `similar_long_moved` | 24,627 | 55,240 | 331,524 |
+| **All** | | **200,050** | **1,200,300** |
 
-Together 1,399,492 tokens. The cap is 1,480,000 for everything. The size of an answer is an assumption until the pilot
+Together 1,400,350 tokens. The cap is 1,480,000 for everything. The size of an answer is an assumption until the pilot
 measures it. It decides the number of sheets:
 
 | Tokens per answer | Sheets after the pilot | After a harder pilot | After 6 harder sheets |
 |---|---|---|---|
 | 1,000 | 13 | 13 | 11 |
-| 2,000 | 13 | 12 | 11 |
+| 2,000 | 13 | 12 | 10 |
 | 3,000 | 12 | 11 | 10 |
 | 4,000 | 11 | 10 | 9 |
 | 5,000 | 11 | 10 | 8 |

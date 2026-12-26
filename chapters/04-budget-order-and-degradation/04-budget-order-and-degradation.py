@@ -64,11 +64,10 @@ numbers = design.CEILING_SHEETS if STAGE == "ceiling" else design.PILOT_SHEETS
 if STAGE == "full":
     before = (text_experiment.tokens_spent(spark, TABLE, "ch04-")
               - text_experiment.tokens_spent(spark, TABLE, "ch04-full-"))
-    pilot = [r.asDict() for r in spark.sql(
-        f"SELECT * FROM {TABLE} WHERE experiment = '{PILOT}' AND status <> 'timeout'").collect()]
-    full = design.plan_full(pilot, before, LEVEL)
+    pilot = text_experiment.read(spark, TABLE, PILOT, MAX_TOKENS, design.OPTIONS)      # with the same settings
+    full = design.plan_full(pilot, before, LEVEL, MAX_TOKENS)
     if full is None or full["sheets"] < design.FEWEST_SHEETS:
-        reason = "Run the pilot at this level first." if full is None else \
+        reason = "Run the pilot at this level and with this limit first." if full is None else \
             f"The budget pays for {full['sheets']} sheets. Below {design.FEWEST_SHEETS} there is no full run."
         dbutils.notebook.exit(json.dumps({"advice": reason}))
     numbers = design.FULL_SHEETS[:full["sheets"]]
@@ -110,13 +109,14 @@ print("\n".join(tasks[0]["prompts"]["unrelated_long"][1]["content"].splitlines()
 # MAGIC %md
 # MAGIC ## Run
 # MAGIC
-# MAGIC A sheet starts only if all its arms fit in the token budget of the whole experiment, pilot included.
+# MAGIC A sheet starts only if all its arms fit in the token budget of the whole experiment, pilot included. Each
+# MAGIC answer is saved at once: at the daily limit the compute stops too, and an answer in memory would be lost.
 
 # COMMAND ----------
 
 new = text_experiment.run(spark, TABLE, EXPERIMENT, tasks, models, ARMS, max_calls=MAX_CALLS, max_tokens=MAX_TOKENS,
                           token_budget=design.TOKEN_BUDGET, budget_prefix="ch04-", chars_per_token=3.8,
-                          options=design.OPTIONS, whole_tasks=True, guard=guard)
+                          options=design.OPTIONS, whole_tasks=True, guard=guard, save_every=1)
 print(new, "new calls,", f"{text_experiment.tokens_spent(spark, TABLE, 'ch04-'):,} tokens spent so far")
 
 # COMMAND ----------
@@ -180,7 +180,7 @@ if place and STAGE == "full":
 
 accuracy, advice = {line["arm"]: line["accuracy"] for line in arms_table}, None
 if STAGE != "full" and sheets == len(tasks):
-    advice = design.advice(accuracy, sheets, LEVEL)
+    advice = design.advice(accuracy, sheets, LEVEL, sum(line["cut"] for line in arms_table))
     print(advice)
 
 # COMMAND ----------

@@ -48,18 +48,18 @@ def tokens_per_arm(numbers, level="standard"):
     return _tokens(tuple(numbers), level)
 
 
-def affordable_sheets(remaining, answer_tokens, level="standard", scale=1.0):
+def affordable_sheets(remaining, answer_tokens, level="standard", scale=1.0, max_tokens=MAX_TOKENS):
     """How many whole sheets, in all five arms, `remaining` tokens pay for. At most 14.
 
     `scale` is measured prompt tokens over estimated ones. The last sheet starts only if it fits even with
     five answers of the largest size, so that much is kept back."""
     prompts = sum(tokens_per_arm(FULL_SHEETS, level).values()) * scale
     sheet = prompts + len(ARMS) * answer_tokens
-    kept = len(ARMS) * max(0, MAX_TOKENS - answer_tokens)
+    kept = len(ARMS) * max(0, max_tokens - answer_tokens)
     return max(0, min(len(FULL_SHEETS), int((remaining - kept) / sheet)))
 
 
-def plan_full(pilot_rows, spent, level="standard"):
+def plan_full(pilot_rows, spent, level="standard", max_tokens=MAX_TOKENS):
     """The size of the full run, from the pilot's answers. `spent` is what everything before it has cost."""
     if not pilot_rows:
         return None
@@ -70,7 +70,7 @@ def plan_full(pilot_rows, spent, level="standard"):
     answers = {arm: mean(r["completion_tokens"] for (_, a), r in calls.items() if a == arm) for _, arm in calls}
     answer = 1.1 * max(answers.values())                        # the arm with the longest answers, and 10% more
     return {"answer_tokens": round(answer), "remaining": TOKEN_BUDGET - spent,
-            "sheets": affordable_sheets(TOKEN_BUDGET - spent, answer, level, max(1.0, scale))}
+            "sheets": affordable_sheets(TOKEN_BUDGET - spent, answer, level, max(1.0, scale), max_tokens)}
 
 
 # -------------------------------------------------------------------------------------- reach
@@ -163,8 +163,12 @@ def error_bounds(wrong, questions):
     return highest_error(wrong, questions), highest_error((wrong + 1) // 2, questions // 2)
 
 
-def advice(accuracy, sheets, level):
-    """The rule after a pilot. `accuracy` is {arm: percent right}, for these many sheets at this level."""
+def advice(accuracy, sheets, level, cut=0):
+    """The rule after a pilot. `accuracy` is {arm: percent right}, for these many sheets at this level, and
+    `cut` how many answers were lost at the limit."""
+    if cut:
+        return (f"{cut} answers were cut at the limit. Set 'max_tokens' to {2 * MAX_TOKENS} and run this stage again "
+                "before you read the accuracy.")
     if accuracy["short"] < 70 and level == "standard":
         return "short is below 70%: hard without any filler. Run stage 'pilot' at level 'easier'."
     if accuracy["similar_long"] <= 95:

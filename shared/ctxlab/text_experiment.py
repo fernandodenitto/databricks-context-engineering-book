@@ -32,26 +32,47 @@ NAMES = [c.split(" ")[0] for c in COLUMNS.split(", ")]
 
 
 # ------------------------------------------------------------------------- reading an answer
+# Models write typographic dashes and spaces, for example U+2011 inside a date. They mean the plain ones.
+PLAIN = {**dict.fromkeys(range(0x2010, 0x2016), "-"), 0x2212: "-", 0xA0: " ", 0x2007: " ", 0x2009: " ", 0x202F: " "}
+
+
 def read_answers(reply):
-    """{question number: answer} from lines such as `3 = 28`. A later line replaces an earlier one."""
+    """{question number: answer} from lines such as `3 = 28`, `Q3: 28` or `| 3 | 28 |`. A later line
+    replaces an earlier one."""
     found = {}
-    for line in reply.splitlines():
-        match = re.match(r"\W*(\d{1,2})\W*?[=:.)]\s*(.+)", line)
+    for line in reply.translate(PLAIN).splitlines():
+        match = re.match(r"\W*(?:(?:question|q)\W*)?(\d{1,2})\W*?[=:.)|]\s*(.+)", line, re.IGNORECASE)
         if match:
-            found[int(match[1])] = match[2].strip(" *`.")
+            found[int(match[1])] = match[2].strip(" *`.|=")
+    return found
+
+
+def dates_in(text):
+    """Every date in a text: 2025-06-16, 16 June 2025 or June 16, 2025."""
+    found = re.findall(r"\d{4}-\d{2}-\d{2}", text)
+    written = re.findall(r"(\d{1,2}) ([A-Za-z]+),? (\d{4})", text)
+    written += [(d, m, y) for m, d, y in re.findall(r"([A-Za-z]+) (\d{1,2}),? (\d{4})", text)]
+    for parts in written:
+        try:
+            found.append(datetime.strptime(" ".join(parts), "%d %B %Y").date().isoformat())
+        except ValueError:                                     # not the name of a month
+            continue
     return found
 
 
 def is_right(truth, answer):
-    """Compare by the type of the truth: a date, a number, or a name."""
+    """Compare by the type of the truth: a date, a number, or a name. The form may vary, the value may not:
+    a remark in brackets at the end is dropped, and of `29 + 14 = 43` the result counts."""
     if answer is None:
         return False
+    answer = re.sub(r"\s*\((?![^)]*\bor\b)[^)]*\)\W*$", "", answer.translate(PLAIN))
     if isinstance(truth, date):
-        return re.findall(r"\d{4}-\d{2}-\d{2}", answer) == [truth.isoformat()]
+        return dates_in(answer.split("=")[-1]) == [truth.isoformat()]
     if isinstance(truth, (int, float)):
-        numbers = re.findall(r"-?\d+(?:\.\d+)?", answer.replace(",", ""))
+        numbers = re.findall(r"-?\d+(?:\.\d+)?", answer.split("=")[-1].replace(",", ""))
         return len(numbers) == 1 and abs(float(numbers[0]) - truth) < 0.005
-    return answer.strip().lower() == truth.lower()
+    same = lambda name: " ".join(name.lower().replace("&", " and ").split())                    # noqa: E731
+    return same(answer) == same(truth)
 
 
 def score(task, reply, max_tokens):

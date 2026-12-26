@@ -153,6 +153,14 @@ def test_the_full_run_fits_the_budget_even_if_its_last_sheet_is_the_worst(answer
     assert ch04_design.FEWEST_SHEETS <= plan["sheets"] <= 14
 
 
+def test_a_higher_limit_keeps_more_back():
+    """With 16,000 tokens for an answer the last sheet needs more room, or it would never start."""
+    spent = sum(r["prompt_tokens"] + 6000 for r in pilot_rows(6000))
+    plan = ch04_design.plan_full(pilot_rows(6000), spent, max_tokens=16_000)
+    prompts = sum(ch04_design.tokens_per_arm(ch04_design.FULL_SHEETS).values())
+    assert spent + (plan["sheets"] - 1) * (prompts + 5 * 6000) + prompts + 5 * 16_000 <= ch04_design.TOKEN_BUDGET
+
+
 def test_longer_answers_buy_fewer_sheets():
     sheets = [ch04_design.affordable_sheets(1_300_000, n) for n in (1000, 3000, 8000)]
     assert sheets == sorted(sheets, reverse=True) and sheets[0] > sheets[-1]
@@ -178,6 +186,7 @@ def test_the_rule_of_the_pilot():
     assert "'easier'" in say(60, 50) and "'full'" in say(90, 80) and "'harder'" in say(100, 100)
     assert "'ceiling'" in say(100, 100, 2, "harder") and "no loss seen" in say(100, 100, 6, "harder")
     assert "'full'" in say(100, 90, 6, "harder")
+    assert "16000" in ch04_design.advice({"short": 90, "similar_long": 80}, 2, "standard", cut=1)
 
 
 def test_place_is_an_estimate():
@@ -192,11 +201,24 @@ def test_read_answers():
     reply = "Here:\n1 = 28\n**2** = 2026-03-01\n3: $12.50\n4. Birch & Pine\n12 = 7 days\n1 = 30"
     assert text_experiment.read_answers(reply) == {
         1: "30", 2: "2026-03-01", 3: "$12.50", 4: "Birch & Pine", 12: "7 days"}
+    other_forms = "Q1: 28\nQuestion 2 = 5\n| 3 | 2026-03-01 |\n**4.** = Birch & Pine\n5) 7\n2026-03-01 = no question"
+    assert text_experiment.read_answers(other_forms) == {
+        1: "28", 2: "5", 3: "2026-03-01", 4: "Birch & Pine", 5: "7"}
+
+
+@pytest.mark.parametrize("truth, answer", [
+    (date(2026, 3, 1), "2026\u201103\u201101"), (date(2026, 3, 1), "1 March 2026"), (date(2026, 3, 1), "March 1, 2026"),
+    (43, "29 + 14 = 43"), (43, "43 (29 + 14)"), (28, "28\u202fdays"), ("Birch & Pine", "Birch and Pine"),
+    ("Birch & Pine", "Birch\u00a0& Pine ($12)")])
+def test_the_form_of_an_answer_does_not_count(truth, answer):
+    """The model may write a dash, a space or a date in its own way. gpt-oss often writes U+2011 for a hyphen."""
+    assert text_experiment.is_right(truth, text_experiment.read_answers(f"7 = {answer}")[7])
 
 
 @pytest.mark.parametrize("truth, answer, expected", [
     (28, "28", True), (28, "28 days", True), (28, "29", False), (28, "28 or 30", False), (28, None, False),
-    (28, "unknown", False), (date(2026, 3, 1), "2026-03-01", True), (date(2026, 3, 1), "2026-03-02", False),
+    (28, "unknown", False), (28, "28 (or 30)", False), (28, "28\u201330", False), (43, "29 + 14 = 44", False),
+    (date(2026, 3, 1), "2026-03-01 or 2026-03-02", False), (date(2026, 3, 1), "2026-03-01", True), (date(2026, 3, 1), "2026-03-02", False),
     (date(2026, 3, 1), "1 March", False), ("Birch & Pine", "birch & pine", True), ("Birch & Pine", "Birchwood", False)])
 def test_is_right(truth, answer, expected):
     assert text_experiment.is_right(truth, answer) is expected
@@ -280,6 +302,12 @@ def test_the_full_run_gets_its_size_from_the_pilot_and_hides_early_results(fake,
     assert text_experiment.tokens_spent(fake, "lakeshore_context.lab.text_answers", "ch04-") <= ch04_design.TOKEN_BUDGET
 
 
+def test_the_full_run_needs_a_pilot_with_its_own_limit(fake, monkeypatch):
+    run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel)
+    out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel, stage="full", max_tokens="16000"))
+    assert "this limit" in out["advice"] and FakeModel.calls == 10
+
+
 def test_the_ceiling_stage_continues_the_harder_pilot(fake, monkeypatch):
     out = json.loads(run_notebook(NOTEBOOK, fake, monkeypatch, FakeModel, level="harder"))
     assert out["new_calls"] == 4
@@ -346,6 +374,34 @@ def test_two_timeouts_stop_the_run_and_count(fake):
     assert len(waiting) == 1 and text_experiment.tokens_spent(fake, table, "x") > 20_000
     assert text_experiment.read(fake, table, "x", 8000) == []
     assert text_experiment.run(fake, table, "x", TASKS[:1], model, ["short"], guard=guard) == 1
+
+
+# ------------------------------------------------------------------------------- the daily limit
+def test_the_daily_limit_stops_at_once_and_loses_nothing(fake):
+    """Status 400 with this text means: come back tomorrow. No retry, every answer saved, no lost tokens."""
+    sent, limit = [], [2]
+
+    def post(url, **request):
+        sent.append(request["json"])
+        if len(sent) > limit[0]:
+            text = '{"error_code": "BAD_REQUEST", "message": "You have hit your free daily limit."}'
+            return types.SimpleNamespace(status_code=400, headers={}, text=text)
+        reply = {"choices": [{"message": {"content": "1 = 5"}, "finish_reason": "stop"}],
+                 "usage": {"prompt_tokens": 2500, "completion_tokens": 900}}
+        return types.SimpleNamespace(status_code=200, headers={}, text="", json=lambda: reply)
+    guard = text_experiment.TimeoutGuard(post)
+    client = types.SimpleNamespace(config=types.SimpleNamespace(host="https://example.com", authenticate=dict))
+    model = {"m": models.Model("m", client=client, post=guard, sleep=lambda s: None)}
+
+    def go():
+        return text_experiment.run(fake, "lakeshore_context.main.t", "x", TASKS[:1], model, ARMS, guard=guard,
+                                   options=ch04_design.OPTIONS, whole_tasks=True, save_every=1)
+    assert go() == 2 and len(sent) == 3
+    assert text_experiment.tokens_spent(fake, "lakeshore_context.main.t", "x") == 6800
+    limit[0] = 99
+    assert go() == 3 and go() == 0 and len(sent) == 6
+    assert {k: v for k, v in sent[0].items() if k != "messages"} == {
+        "model": "m", "max_tokens": 8000, "temperature": 0.7, "reasoning_effort": "medium"}
 
 
 # ------------------------------------------------------------------------------- the token budget
