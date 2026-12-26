@@ -5,21 +5,36 @@
 | `HYPOTHESIS.md` | what we expected and how we would judge it, written before the first run; then the changes after the pilot |
 | `06-data-as-context.py` | Experiment of Chapter 6: five contexts, same questions. Its first cells read the saved pilot |
 | `budget.py` | tokens per arm and the difference the run can detect, computed on your computer |
-| `results/` | the saved answers of the pilot, so you can do the analysis without quota |
+| `results/` | the saved answers of the pilot and of the full run, so you can do the analysis without quota |
 
 ## Run it
 
 1. Run `setup/00-setup`. If you ran it before, run it again: comments, metric views and questions have changed.
-2. Run `06-data-as-context`. The defaults ask for 728 answers. Free Edition has a daily limit for models: our pilot
-   stopped after 502 answers and 0.5 million tokens, so expect the run to need two days or more.
+2. Run `06-data-as-context`. The defaults ask for 728 answers. Free Edition has a daily limit for models. Our pilot
+   stopped after 502 answers and 0.5 million tokens, and our full run made all 728 in half an hour.
 3. If it stops, run it again the next day. It asks only what is missing, and it stops for good at `max_tokens`.
 
 To repeat the analysis of the pilot without a model, run the first two code cells of the notebook. They need only
 Python and this repository.
 
-## The full run: not done yet
+## The full run, 26 December 2026
 
-91 `heldout` questions from 46 templates, one repetition. Estimated tokens, from the prompts and from the length of
+91 `heldout` questions from 46 templates, one repetition, 728 answers, 899,586 tokens. It finished in one evening. The
+answers are in `results/full-answers.csv`, the tables in `results/full.json`.
+
+| Arm | gpt-oss-120b: right | qwen3-next-80b: right |
+|---|---|---|
+| `schema_only` | 27.5% | 28.6% |
+| `placebo` | 27.5% | not run |
+| `comments` | 62.6% | not run |
+| `metric_views` | 81.3% | 59.3% |
+| `pasted_facts` | 87.9% | 49.5% |
+
+Every arm with facts beats `schema_only` (Holm, p < 0.001), and the placebo changed no result. With gpt-oss-120b, `comments` is
+behind `pasted_facts` (-25 points, 95% interval -36 to -15) and behind `metric_views` (-19, -32 to -4). `pasted_facts` and
+`metric_views` are not separated in either model.
+
+What follows was written before the run. Estimated tokens, from the prompts and from the length of
 the answers in the pilot (`budget.py`):
 
 | Arm | Prompt (gpt, qwen) | Answer (gpt, qwen) | Total (gpt, qwen) |
