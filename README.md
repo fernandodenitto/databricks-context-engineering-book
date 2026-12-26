@@ -22,7 +22,7 @@ Run the notebooks from where they are: they look for the shared files in this fo
 |---|---|
 | `setup/` | `00-setup` creates every table the chapters read; two optional notebooks: search index, PDF text |
 | `datagen/` | the data generator: standard library only, same seed, same data |
-| `questions/` | the question bank: 298 questions, each with the SQL that computes its answer |
+| `questions/` | the question bank: 399 questions, each with the SQL that computes its answer |
 | `shared/` | the toolbox: model calls, safe SQL, scoring, statistics, experiments |
 | `chapters/` | one folder per chapter |
 | `tests/` | tests that run on your computer, without a workspace |

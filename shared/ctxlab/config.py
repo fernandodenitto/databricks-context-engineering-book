@@ -5,6 +5,7 @@
 MODEL = "system.ai.gpt-oss-120b"
 SECOND_MODEL = "system.ai.qwen3-next-80b-a3b-instruct"
 EMBEDDING_MODEL = "databricks-gte-large-en"        # AI Search takes the serving endpoint name
+EMBEDDING_SERVICE = "system.ai.gte-large-en"       # the same model, called through Unity Gateway
 GATEWAY_PATH = "/ai-gateway/mlflow/v1"             # comes after the workspace address
 SECONDS_BETWEEN_CALLS = 1.2                        # Free Edition refuses bursts
 

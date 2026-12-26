@@ -6,16 +6,18 @@ The same facts, written three times, once for each place a model can read them:
 2. COMMENTS       on the tables and columns of the schema `documented`
 3. METRIC_VIEWS   names, comments and formulas of four metric views
 
-Experiment 2 compares the places. That is fair only if no place has a fact the others lack, so a
-test checks FACT_MARKS: for each fact, words that must appear in each of the three.
+Experiment 2 compares the places. That is fair only if no place has a fact the others lack. Every fact
+has an id, and FACT_MARKS says which words prove that it is there. `tests/test_equal_facts.py` looks for
+them in the prompt of each arm, and looks for sentences that belong to no fact. What the metric views
+cannot say is written down in NOT_IN_METRIC_VIEWS, with the reason.
 """
 
 FACTS = {
     "status": "ord_hdr.sts is the order status: S = settled (paid), H = on hold, C = cancelled, "
               "F = payment failed. Only settled orders are sales: count revenue, discounts, units sold "
               "and buyers on settled orders only.",
-    "utc": "ord_hdr.ord_ts, rfd.rfd_ts and tkt.opn_ts are in UTC. Business days and months are in "
-           "America/Denver time.",
+    "utc": "ord_hdr.ord_ts and rfd.rfd_ts are in UTC. Business days and months are in America/Denver time.",
+    "ticket_clock": "tkt.opn_ts is in UTC too.",
     "discount": "ord_ln.prc is the price of one unit in dollars before the discount. ord_ln.dsc is the "
                 "discount in percent, 0 to 100. Gross revenue is the sum of qty * prc * (1 - dsc / 100).",
     "net": "Net revenue is gross revenue minus refunds. \"Revenue\" with no other word means net revenue. "
@@ -33,6 +35,14 @@ FACTS = {
     "discontinued": "prd.dsc_fl is 1 for a discontinued product and 0 for one we still sell. It has "
                     "nothing to do with discounts.",
     "decoy": "sales_export is a frozen copy made on 2 April 2026 with old definitions. Do not use it.",
+    "rows": "cst has one row per customer. ord_hdr has one row per order, in any status. ord_ln has one row "
+            "per product on an order.",
+    "one_refund": "An order has at most one refund in rfd.",
+    "other_rows": "prd has one row per product, tkt one per support ticket, rvw one per product review.",
+    "joins": "Joins: ord_hdr.cst_id, tkt.cst_id and rvw.cst_id to cst; ord_ln.ord_id, rfd.ord_id and tkt.ord_id "
+             "to ord_hdr; ord_ln.prd_id and rvw.prd_id to prd.",
+    "list_price": "prd.prc is the list price in dollars.",
+    "rating": "rvw.rtg is a number of stars, 1 to 5.",
 }
 
 # {table: (table comment, {column: comment})}
@@ -45,6 +55,7 @@ COMMENTS = {
         "prc": "List price in dollars.",
         "dsc_fl": "1 = discontinued, 0 = still sold. Nothing to do with discounts."}),
     "ord_hdr": ("Orders, one row each, in any status.", {
+        "cst_id": "Joins to cst.",
         "ord_ts": "When the order was placed, in UTC. Business days and months are in America/Denver time.",
         "sts": "Order status: S = settled (paid), H = on hold, C = cancelled, F = payment failed. Only "
                "settled orders are sales: count revenue, discounts, units sold and buyers on settled "
@@ -54,18 +65,22 @@ COMMENTS = {
     "ord_ln": ("Order lines, one row per product on an order. Gross revenue is the sum of "
                "qty * prc * (1 - dsc / 100). Figures by product or category are always gross: refunds "
                "belong to an order, not to a product.", {
+                   "ord_id": "Joins to ord_hdr.", "prd_id": "Joins to prd.",
                    "prc": "Price of one unit in dollars, before the discount.",
                    "dsc": "Discount in percent, 0 to 100."}),
     "rfd": ("Refunds, at most one per order. Net revenue is gross revenue minus refunds, and \"revenue\" "
             "with no other word means net revenue. A refund lowers the net revenue of the day its order "
             "was placed, not of the day the refund was issued.", {
+                "ord_id": "Joins to ord_hdr.",
                 "rfd_ts": "When the refund was issued, in UTC. Business days are in America/Denver time.",
                 "rf_amt": "Amount refunded, in cents.",
                 "rsn": "Reason: DM = damaged, WI = wrong item, TS = too small, TL = too large, "
                        "CM = changed mind."}),
     "tkt": ("Support tickets, one row each.", {
+        "cst_id": "Joins to cst.", "ord_id": "Joins to ord_hdr.",
         "opn_ts": "When the ticket was opened, in UTC. Business days are in America/Denver time."}),
-    "rvw": ("Product reviews, one row each.", {"rtg": "Stars, 1 to 5."}),
+    "rvw": ("Product reviews, one row each.", {
+        "prd_id": "Joins to prd.", "cst_id": "Joins to cst.", "rtg": "Stars, 1 to 5."}),
     "sales_export": ("Frozen copy made on 2 April 2026 with old definitions. Do not use it.", {}),
 }
 
@@ -85,31 +100,32 @@ _SIGNUP_DAY = "to_date(CAST(c.sgn_dt AS STRING), 'yyyyMMdd')"
 _ORDER_DIMENSIONS = f"""
   - name: order_date
     expr: order_date
-    comment: Business day the order was placed, America/Denver time (the tables store UTC)
+    comment: Business day the order was placed, America/Denver time (ord_hdr.ord_ts is in UTC)
   - name: order_month
     expr: date_trunc('MONTH', order_date)
     comment: First day of the business month the order was placed
   - name: status
     expr: status
-    comment: settled (paid), on_hold, cancelled or payment_failed. Only settled orders are sales
+    comment: settled (paid), on_hold, cancelled or payment_failed (S, H, C, F in ord_hdr.sts). Only settled orders are sales
   - name: channel
     expr: channel
-    comment: web, store or phone
+    comment: web, store or phone (W, S, P in ord_hdr.chn)
   - name: customer_id
     expr: customer_id
   - name: segment
     expr: segment
-    comment: retail or business
+    comment: retail or business (R, B in cst.seg)
   - name: state
     expr: state
-    comment: US state of the customer, two-letter code
+    comment: US state of the customer, two-letter code (cst.stt)
   - name: city
-    expr: city"""
+    expr: city
+    comment: City of the customer (cst.cty)"""
 
 # {name}: YAML 1.1. "{schema}" becomes the full name of the schema `documented`.
 METRIC_VIEWS = {
     "sales_metrics": f"""version: 1.1
-comment: Orders and revenue. Use it instead of sales_export, a frozen copy of 2 April 2026 with old definitions.
+comment: Orders and revenue. One row of the source is one order, with at most one refund. Use it instead of sales_export, a frozen copy of 2 April 2026 with old definitions.
 source: |
   SELECT o.ord_id AS order_id, o.cst_id AS customer_id, {_ORDER_DAY} AS order_date,
          {_STATUS} AS status, {_CHANNEL} AS channel,
@@ -125,7 +141,7 @@ source: |
 dimensions:{_ORDER_DIMENSIONS}
   - name: payment_method
     expr: payment_method
-    comment: credit_card, paypal, gift_card or bank_transfer
+    comment: credit_card, paypal, gift_card or bank_transfer (CC, PP, GC, BT in ord_hdr.pay_mt)
   - name: signup_date
     expr: signup_date
     comment: Day the customer signed up, as a date
@@ -138,7 +154,7 @@ measures:
     comment: Orders that are sales
   - name: gross_revenue
     expr: SUM(gross) FILTER (WHERE status = 'settled')
-    comment: Dollars after discounts and before refunds, settled orders only
+    comment: Dollars after discounts and before refunds, settled orders only. The sum of qty * prc * (1 - dsc / 100), where dsc is a percentage
   - name: refunds_on_orders
     expr: SUM(refund) FILTER (WHERE status = 'settled')
     comment: Dollars refunded, counted on the day the order was placed
@@ -150,13 +166,13 @@ measures:
     comment: Dollars of discount on settled orders
   - name: refunded_orders
     expr: COUNT(refunded_order) FILTER (WHERE status = 'settled')
-    comment: Settled orders with a full or partial refund
+    comment: Settled orders with a refund
   - name: buyers
     expr: COUNT(DISTINCT customer_id) FILTER (WHERE status = 'settled')
     comment: Different customers with at least one settled order
 """,
     "product_metrics": f"""version: 1.1
-comment: Sales by product and category. Always gross, because refunds belong to an order and not to a product.
+comment: Sales by product and category. One row of the source is one product on an order. Always gross, because refunds belong to an order and not to a product.
 source: |
   SELECT o.ord_id AS order_id, o.cst_id AS customer_id, {_ORDER_DAY} AS order_date,
          {_STATUS} AS status, {_CHANNEL} AS channel, {_SEGMENT} AS segment, c.stt AS state, c.cty AS city,
@@ -173,7 +189,7 @@ dimensions:
     expr: category
   - name: is_discontinued
     expr: is_discontinued
-    comment: True if we no longer sell the product. Nothing to do with discounts{_ORDER_DIMENSIONS}
+    comment: True if we no longer sell the product (1 in prd.dsc_fl). Nothing to do with discounts{_ORDER_DIMENSIONS}
 measures:
   - name: units_sold
     expr: SUM(quantity) FILTER (WHERE status = 'settled')
@@ -198,13 +214,13 @@ source: |
 dimensions:
   - name: refund_date
     expr: refund_date
-    comment: Business day the refund was issued, America/Denver time (the tables store UTC)
+    comment: Business day the refund was issued, America/Denver time (rfd.rfd_ts is in UTC)
   - name: refund_month
     expr: date_trunc('MONTH', refund_date)
     comment: First day of the business month the refund was issued
   - name: reason
     expr: reason
-    comment: damaged, wrong_item, too_small, too_large or changed_mind
+    comment: damaged, wrong_item, too_small, too_large or changed_mind (DM, WI, TS, TL, CM in rfd.rsn)
   - name: state
     expr: state
     comment: US state of the customer, two-letter code
@@ -213,10 +229,10 @@ measures:
     expr: COUNT(1)
   - name: refund_amount
     expr: SUM(amount)
-    comment: Dollars refunded (the table stores cents)
+    comment: Dollars refunded (rfd.rf_amt is in cents)
 """,
     "customer_metrics": f"""version: 1.1
-comment: Customers, with or without orders.
+comment: Customers, one row each, with or without orders.
 source: |
   SELECT c.cst_id AS customer_id, {_SIGNUP_DAY} AS signup_date, {_SEGMENT} AS segment,
          c.stt AS state, c.cty AS city
@@ -224,10 +240,10 @@ source: |
 dimensions:
   - name: signup_date
     expr: signup_date
-    comment: Day the customer signed up, as a date (the table stores an integer, yyyymmdd)
+    comment: Day the customer signed up, as a date (cst.sgn_dt is an integer, yyyymmdd)
   - name: segment
     expr: segment
-    comment: retail or business
+    comment: retail or business (R, B in cst.seg)
   - name: state
     expr: state
     comment: US state, two-letter code
@@ -241,23 +257,70 @@ measures:
 """,
 }
 
-# Words that prove a fact is there: (in FACTS, in COMMENTS, in METRIC_VIEWS).
+# What the metric views do not say: {fact: why}. No question of the bank depends on one of them.
+NOT_IN_METRIC_VIEWS = {
+    "ticket_clock": "no metric view reads the support tickets",
+    "other_rows": "no metric view has one row per product, ticket or review",
+    "joins": "the views perform the joins between orders, customers, products and refunds, and do not "
+             "describe them; no view reads tickets or reviews",
+    "list_price": "no metric view has the list price",
+    "rating": "no metric view reads the reviews",
+}
+
+# Words that prove a fact is there, all of them: {fact: (in FACTS, in COMMENTS, in METRIC_VIEWS)}.
 FACT_MARKS = {
-    "status": ("Only settled orders are sales", "Only settled orders are sales", "Only settled orders are sales"),
-    "utc": ("America/Denver", "America/Denver", "America/Denver"),
-    "discount": ("discount in percent", "Discount in percent", "after discounts"),
-    "net": ("no other word means net", "no other word means net", "no other word means this"),
-    "refund_date": ("not of the day the refund was issued", "not of the day the refund was issued",
-                    "not on the day it was issued"),
-    "cents": ("in cents", "in cents", "cents"),
-    "reason": ("wrong item", "wrong item", "wrong_item"),
-    "codes": ("W = website", "W = website", "web, store or phone"),
-    "segment": ("B = business", "B = business", "retail or business"),
-    "int_date": ("yyyymmdd", "yyyymmdd", "yyyymmdd"),
-    "state": ("two-letter code", "two-letter code", "two-letter code"),
-    "discontinued": ("nothing to do with discounts", "Nothing to do with discounts",
-                     "Nothing to do with discounts"),
-    "decoy": ("frozen copy", "Frozen copy", "frozen copy"),
+    "status": (("ord_hdr.sts", "S = settled (paid)", "H = on hold", "C = cancelled", "F = payment failed",
+                "Only settled orders are sales", "revenue, discounts, units sold and buyers"),
+               ("S = settled (paid)", "H = on hold", "C = cancelled", "F = payment failed",
+                "Only settled orders are sales", "revenue, discounts, units sold and buyers"),
+               ("settled (paid), on_hold, cancelled or payment_failed (S, H, C, F in ord_hdr.sts)",
+                "Only settled orders are sales", "before refunds, settled orders only",
+                "discount on settled orders", "Units on settled orders", "at least one settled order",
+                "Orders that are sales", "customers with a settled order")),
+    "utc": (("ord_hdr.ord_ts and rfd.rfd_ts are in UTC", "days and months are in America/Denver"),
+            ("When the order was placed, in UTC", "Business days and months are in America/Denver",
+             "When the refund was issued, in UTC", "Business days are in America/Denver"),
+            ("ord_hdr.ord_ts is in UTC", "rfd.rfd_ts is in UTC", "placed, America/Denver time",
+             "issued, America/Denver time", "First day of the business month")),
+    "ticket_clock": (("tkt.opn_ts is in UTC",), ("ticket was opened, in UTC",), ()),
+    "discount": (("ord_ln.prc", "before the discount", "discount in percent", "qty * prc * (1 - dsc / 100)"),
+                 ("before the discount", "Discount in percent", "qty * prc * (1 - dsc / 100)"),
+                 ("after discounts", "dsc is a percentage", "qty * prc * (1 - dsc / 100)")),
+    "net": (("gross revenue minus refunds", "no other word means net", "always gross: refunds belong to an order"),
+            ("gross revenue minus refunds", "no other word means net", "always gross: refunds belong to an order"),
+            ("Gross revenue minus refunds", "no other word means this",
+             "Always gross, because refunds belong to an order")),
+    "refund_date": (("not of the day the refund was issued",), ("not of the day the refund was issued",),
+                    ("not on the day it was issued", "counted on the day the order was placed")),
+    "cents": (("rfd.rf_amt is in cents",), ("refunded, in cents",), ("rfd.rf_amt is in cents",)),
+    "reason": (("DM = damaged", "WI = wrong item", "TS = too small", "TL = too large", "CM = changed mind"),
+               ("DM = damaged", "WI = wrong item", "TS = too small", "TL = too large", "CM = changed mind"),
+               ("damaged, wrong_item, too_small, too_large or changed_mind (DM, WI, TS, TL, CM in rfd.rsn)",)),
+    "codes": (("W = website, S = store, P = phone", "CC = credit card, PP = PayPal, GC = gift card, BT = bank transfer"),
+              ("W = website, S = store, P = phone", "CC = credit card, PP = PayPal, GC = gift card, BT = bank transfer"),
+              ("web, store or phone (W, S, P in ord_hdr.chn)",
+               "credit_card, paypal, gift_card or bank_transfer (CC, PP, GC, BT in ord_hdr.pay_mt)")),
+    "segment": (("R = retail, B = business",), ("R = retail, B = business",), ("retail or business (R, B in cst.seg)",)),
+    "int_date": (("yyyymmdd",), ("yyyymmdd",), ("cst.sgn_dt is an integer, yyyymmdd",)),
+    "state": (("two-letter code", "cst.cty is the city"), ("two-letter code", "City."),
+              ("two-letter code", "(cst.stt)", "(cst.cty)")),
+    "discontinued": (("prd.dsc_fl is 1 for a discontinued", "nothing to do with discounts"),
+                     ("1 = discontinued", "Nothing to do with discounts"),
+                     ("no longer sell the product (1 in prd.dsc_fl)", "Nothing to do with discounts")),
+    "decoy": (("frozen copy", "2 April 2026", "Do not use it"), ("Frozen copy", "2 April 2026", "Do not use it"),
+              ("instead of sales_export, a frozen copy", "2 April 2026")),
+    "rows": (("one row per customer", "one row per order, in any status", "one row per product on an order"),
+             ("Customers, one row each", "Orders, one row each, in any status", "one row per product on an order"),
+             ("Customers, one row each", "One row of the source is one order", "Orders placed, in any status",
+              "one product on an order")),
+    "one_refund": (("at most one refund",), ("at most one per order",), ("at most one refund",)),
+    "other_rows": (("prd has one row per product, tkt one per support ticket, rvw one per product review",),
+                   ("Products, one row each", "Support tickets, one row each", "Product reviews, one row each"), ()),
+    "joins": (("ord_hdr.cst_id, tkt.cst_id and rvw.cst_id to cst", "ord_ln.ord_id, rfd.ord_id and tkt.ord_id to ord_hdr",
+               "ord_ln.prd_id and rvw.prd_id to prd"),
+              ("Joins to cst.", "Joins to ord_hdr.", "Joins to prd."), ()),
+    "list_price": (("list price in dollars",), ("List price in dollars",), ()),
+    "rating": (("stars, 1 to 5",), ("Stars, 1 to 5",), ()),
 }
 
 

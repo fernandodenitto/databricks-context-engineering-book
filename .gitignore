@@ -4,3 +4,6 @@ __pycache__/
 .env
 .databricks/
 .venv/
+mlruns/
+mlflow.db
+.pytest_cache/

@@ -61,20 +61,6 @@ def test_documents():
     assert texts.build_pdf(docs[0]["content"]).startswith(b"%PDF")
 
 
-def test_every_fact_is_in_every_place():
-    comments = " ".join(t + " " + " ".join(c.values()) for t, c in business_facts.COMMENTS.values())
-    views = " ".join(re.findall(r"comment: (.*)", " ".join(
-        v + "\n" for v in business_facts.METRIC_VIEWS.values())))
-    assert set(business_facts.FACT_MARKS) == set(business_facts.FACTS)
-    for fact, (pasted, comment, view) in business_facts.FACT_MARKS.items():
-        assert pasted in business_facts.FACTS[fact], fact
-        assert comment in comments, fact
-        if fact == "reason":
-            assert view in business_facts.METRIC_VIEWS["refund_metrics"]
-        else:
-            assert view in views, fact
-
-
 def test_comments_name_real_columns():
     for table, (_, columns) in business_facts.COMMENTS.items():
         assert set(columns) <= set(RAW_COLUMNS[table])

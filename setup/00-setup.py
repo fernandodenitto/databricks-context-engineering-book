@@ -2,7 +2,8 @@
 # MAGIC %md
 # MAGIC # Setup: everything the chapters read
 # MAGIC
-# MAGIC Run this notebook once. It takes a few minutes on serverless compute and calls no model.
+# MAGIC Run this notebook once. It takes a few minutes on serverless compute. Only the last step calls a
+# MAGIC model: it embeds the 54 chunks, about 4,000 tokens.
 # MAGIC
 # MAGIC It is safe to run again: it writes the same tables with the same rows. It never touches your
 # MAGIC answers in `lab.answers`.
@@ -12,7 +13,7 @@
 # MAGIC | `bare` | eight source tables: short names, codes, no comments |
 # MAGIC | `documented` | the same tables with comments and keys, and four metric views |
 # MAGIC | `shop` | clean tables for the truth queries. A model must never see them |
-# MAGIC | `knowledge` | documents and chunks |
+# MAGIC | `knowledge` | documents, chunks and their embeddings |
 # MAGIC | `lab` | the question bank and the answers of your experiments |
 # MAGIC
 # MAGIC They go in a catalog called `lakeshore_context`. If you may not create a catalog, they go in the
@@ -31,7 +32,8 @@ import business_facts
 import raw_tables
 import shop
 import texts
-from ctxlab import config, experiment, notebook
+from ctxlab import config, experiment, notebook, search
+from ctxlab.models import Model, ModelUnavailable
 
 spark.conf.set("spark.sql.session.timeZone", "UTC")
 places = config.Places(spark, create=True)
@@ -157,6 +159,21 @@ for a, b, c in zip(by_shop, by_source, by_view):
     print(a.month, f"{a.net:>12,.2f}{b.net:>14,.2f}{c.net:>14,.2f}")
     assert abs(float(a.net) - float(b.net)) < 0.005 and abs(float(a.net) - float(c.net)) < 0.005
 assert len(by_shop) == len(by_source) == 6
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## The embeddings
+# MAGIC
+# MAGIC Eight chunks per call, because Free Edition refused sixteen. If the daily limit stops it, everything
+# MAGIC else is ready: run the notebook again tomorrow, and it embeds only what is missing.
+
+# COMMAND ----------
+
+try:
+    print(search.embed_chunks(spark, Model(config.EMBEDDING_SERVICE), knowledge), "chunks embedded now")
+except ModelUnavailable as error:
+    print("STOPPED, run this notebook again later:", error)
 
 # COMMAND ----------
 

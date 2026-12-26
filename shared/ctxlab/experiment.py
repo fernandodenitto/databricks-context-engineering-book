@@ -63,17 +63,19 @@ def plan(questions, models, arms, repetitions, seed=1):
 
 
 def run_experiment(spark, table, name, questions, models, arms, repetitions, decoy="sales_export",
-                   save_every=10, max_calls=None):
+                   save_every=10, max_calls=None, max_tokens=None):
     """Ask, score and save what is still missing. Returns the number of new answers.
 
     questions   from add_truths()
     models      {model name: Model}
     arms        {arm name: (schema to run in, function question text -> messages)}
+    max_tokens  stop when all saved answers of this experiment, old and new, have used this many
     """
     create_answers_table(spark, table)
-    done = {tuple(r) for r in spark.sql(
-        f"SELECT model, arm, question_id, repetition, prompt_hash FROM {table} "
-        f"WHERE experiment = '{name}'").collect()}
+    old = [tuple(r) for r in spark.sql(
+        f"SELECT model, arm, question_id, repetition, prompt_hash, prompt_tokens, completion_tokens "
+        f"FROM {table} WHERE experiment = '{name}'").collect()]
+    done, used = {r[:5] for r in old}, sum(r[5] + r[6] for r in old)
     waiting, saved = [], 0
 
     def save():
@@ -90,7 +92,11 @@ def run_experiment(spark, table, name, questions, models, arms, repetitions, dec
                 continue
             if max_calls is not None and saved + len(waiting) >= max_calls:
                 break
+            if max_tokens is not None and used >= max_tokens:
+                print(f"Stopped: {used} tokens used, the limit of this experiment is {max_tokens}.")
+                break
             reply = models[model].ask(messages)
+            used += reply["prompt_tokens"] + reply["completion_tokens"]
             row = {**question, **reply, **score(spark, question, reply["text"], schema, decoy),
                    "experiment": name, "model": model, "arm": arm, "repetition": repetition,
                    "prompt_hash": hash_of(messages), "answer": reply["text"],

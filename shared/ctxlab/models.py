@@ -13,9 +13,10 @@ class ModelUnavailable(Exception):
 
 
 def text_of(content):
-    """The answer as a string. Reasoning models return a list of blocks: keep the text blocks."""
+    """The answer as a string. Reasoning models return blocks: keep the text."""
     if isinstance(content, list):
-        return "".join(b.get("text", "") for b in content if b.get("type") == "text")
+        return "".join(b.get("text", "") for b in content
+                       if b.get("type") == "text")
     return content or ""
 
 
@@ -36,19 +37,30 @@ class Model:
         self._post, self._sleep = post, sleep
 
     def ask(self, messages, max_tokens=4000, temperature=0.7, **options):
-        """Send the messages. Returns text, prompt_tokens, completion_tokens, seconds, attempts."""
-        body = {"model": self.name, "messages": messages, "max_tokens": max_tokens,
-                "temperature": temperature, **options}
+        """Send the messages. Returns text, tool_calls, finish_reason, prompt_tokens, completion_tokens,
+        seconds, attempts. Pass `tools=[...]` to let the model ask for a tool."""
+        reply = self._call("/chat/completions", {"messages": messages, "max_tokens": max_tokens,
+                                                 "temperature": temperature, **options})
+        choice, usage = reply["choices"][0], reply["usage"]
+        return {"text": text_of(choice["message"].get("content")),
+                "tool_calls": choice["message"].get("tool_calls") or [],
+                "finish_reason": choice.get("finish_reason"),
+                "prompt_tokens": usage["prompt_tokens"], "completion_tokens": usage["completion_tokens"],
+                "seconds": reply["seconds"], "attempts": reply["attempts"]}
+
+    def embed(self, texts):
+        """One vector per text, in the same order. Send at most 8: Free Edition refused a batch of 16."""
+        data = self._call("/embeddings", {"input": texts})["data"]
+        return [[float(x) for x in item["embedding"]] for item in sorted(data, key=lambda item: item["index"])]
+
+    def _call(self, path, body):
+        """Send, and wait and retry when the platform asks for it. Returns the parsed answer."""
         for attempt in range(1, self.retries + 1):
             self._sleep(max(0.0, SECONDS_BETWEEN_CALLS - (time.time() - Model._last_call)))
             start = Model._last_call = time.time()
-            status, detail, wait = self._send(body)
+            status, detail, wait = self._send(path, {"model": self.name, **body})
             if status == 200:
-                usage = detail["usage"]
-                return {"text": text_of(detail["choices"][0]["message"].get("content")),
-                        "prompt_tokens": usage["prompt_tokens"],
-                        "completion_tokens": usage["completion_tokens"],
-                        "seconds": round(time.time() - start, 2), "attempts": attempt}
+                return {**detail, "seconds": round(time.time() - start, 2), "attempts": attempt}
             if "daily limit" in str(detail):               # Free Edition says this with status 400
                 raise ModelUnavailable(f"{self.name}: the free daily limit is used up. {detail}")
             if status != 429 and status < 500:             # our mistake: a retry cannot help
@@ -57,9 +69,9 @@ class Model:
                 self._sleep(wait or min(60, 2 ** attempt) + random.random())
         raise ModelUnavailable(f"{self.name} after {self.retries} attempts: {status} {detail}")
 
-    def _send(self, body):
+    def _send(self, path, body):
         """One HTTP call: (status, parsed answer or error text, seconds the server asks to wait)."""
-        url = f"{self.client.config.host}{GATEWAY_PATH}/chat/completions"
+        url = f"{self.client.config.host}{GATEWAY_PATH}{path}"
         try:
             reply = self._post(url, headers=self.client.config.authenticate(), json=body, timeout=180)
         except requests.RequestException as error:

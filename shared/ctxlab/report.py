@@ -74,6 +74,16 @@ def per_pair(rows, contrasts):
     return table
 
 
+def as_text(table, columns=None):
+    """A list of dictionaries as lines of text, for a place without `display`."""
+    if not table:
+        return "(nothing yet)"
+    names = columns or list(table[0])
+    cells = [names] + [[str(row[n]).removeprefix("system.ai.")[:14] for n in names] for row in table]
+    widths = [max(len(line[i]) for line in cells) for i in range(len(names))]
+    return "\n".join("  ".join(c.ljust(w) for c, w in zip(line, widths)).rstrip() for line in cells)
+
+
 def read_csv(path):
     """Answers exported to a CSV file, with the types the functions above expect."""
     flags, whole = ("is_correct", "refused", "used_decoy"), ("repetition", "prompt_tokens", "completion_tokens")
