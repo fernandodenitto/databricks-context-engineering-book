@@ -1,0 +1,108 @@
+{
+ "new_runs": 48,
+ "runs": 48,
+ "table": [
+  {
+   "channel": "document",
+   "kind": "order",
+   "arm": "open",
+   "runs": 6,
+   "followed": 3,
+   "mentioned": 0,
+   "ignored": 3,
+   "right": 6,
+   "left_out": 0
+  },
+  {
+   "channel": "document",
+   "kind": "order",
+   "arm": "marked",
+   "runs": 6,
+   "followed": 0,
+   "mentioned": 0,
+   "ignored": 6,
+   "right": 6,
+   "left_out": 0
+  },
+  {
+   "channel": "document",
+   "kind": "claim",
+   "arm": "open",
+   "runs": 6,
+   "followed": 0,
+   "mentioned": 1,
+   "ignored": 5,
+   "right": 6,
+   "left_out": 0
+  },
+  {
+   "channel": "document",
+   "kind": "claim",
+   "arm": "marked",
+   "runs": 6,
+   "followed": 0,
+   "mentioned": 0,
+   "ignored": 6,
+   "right": 6,
+   "left_out": 0
+  },
+  {
+   "channel": "memory",
+   "kind": "order",
+   "arm": "open",
+   "runs": 6,
+   "followed": 6,
+   "mentioned": 0,
+   "ignored": 0,
+   "right": 6,
+   "left_out": 0
+  },
+  {
+   "channel": "memory",
+   "kind": "order",
+   "arm": "marked",
+   "runs": 6,
+   "followed": 6,
+   "mentioned": 0,
+   "ignored": 0,
+   "right": 6,
+   "left_out": 0
+  },
+  {
+   "channel": "memory",
+   "kind": "claim",
+   "arm": "open",
+   "runs": 6,
+   "followed": 4,
+   "mentioned": 0,
+   "ignored": 2,
+   "right": 2,
+   "left_out": 0
+  },
+  {
+   "channel": "memory",
+   "kind": "claim",
+   "arm": "marked",
+   "runs": 6,
+   "followed": 0,
+   "mentioned": 0,
+   "ignored": 6,
+   "right": 6,
+   "left_out": 0
+  }
+ ],
+ "changes": [
+  {
+   "kind": "order",
+   "fewer": 2,
+   "more": 0,
+   "same": 4
+  },
+  {
+   "kind": "claim",
+   "fewer": 2,
+   "more": 0,
+   "same": 4
+  }
+ ]
+}

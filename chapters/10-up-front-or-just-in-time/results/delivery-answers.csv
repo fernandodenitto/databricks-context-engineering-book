@@ -1,0 +1,33 @@
+answer,arm,completion_tokens,experiment,is_correct,kind,model,model_calls,prompt_hash,prompt_tokens,question_id,seconds,status,tool_calls,tool_errors,truth
+69,pasted_table,50,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,1,56a1fc897182,2123,D01,0.37,answered,[],0,69
+69,query_tool,127,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,2,8f3f5c7558b2,669,D01,1.79,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT SUM(units) AS total_units FROM units_by_month WHERE product_name = 'Ridgeline 2P Tent' AND month = '2026-03'\""\n}""]]",0,69
+188,pasted_table,51,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,1,a2ea5241c748,2121,D02,0.49,answered,[],0,188
+188,query_tool,116,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,2,91664e153d4a,663,D02,1.59,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT SUM(units) AS total_units FROM units_by_month WHERE product_name = 'Torrent 40L Backpack' AND month = '2026-05'\""\n}""]]",0,188
+24,pasted_table,52,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,1,6df8c8b089ca,2119,D03,0.37,answered,[],0,24
+24,query_tool,102,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,2,a555735e0ddd,651,D03,1.63,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT units FROM units_by_month WHERE product_name = 'Cascade Hiking Boots' AND month = '2026-02'\""\n}""]]",0,24
+178,pasted_table,49,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,1,8183da305ac0,2120,D04,0.38,answered,[],0,178
+178,query_tool,124,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,2,f925d9bd36fe,661,D04,1.5,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT SUM(units) AS total_units FROM units_by_month WHERE product_name = 'Summit Insulated Jacket' AND month = '2026-06'\""\n}""]]",0,178
+96,pasted_table,49,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,1,26fa451802c1,2121,D05,0.31,answered,[],0,96
+96,query_tool,97,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,2,630775c3818c,663,D05,1.45,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT SUM(units) AS total_units FROM units_by_month WHERE product_name = 'Alpenglow Fleece' AND month = '2026-04'\""\n}""]]",0,96
+4,pasted_table,53,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,1,510f642ec3ff,2122,D06,0.38,answered,[],0,4
+4,query_tool,116,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,2,b749cafb3e26,660,D06,1.42,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT units FROM units_by_month WHERE product_name = 'Lumen 400 Headlamp' AND month = '2026-01'\""\n}""]]",0,4
+178,pasted_table,53,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,1,cef11aec3951,2123,D07,0.31,answered,[],0,178
+178,query_tool,110,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,2,faea10e6c07a,663,D07,1.41,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT units FROM units_by_month WHERE product_name = 'Otter Dry Bag 20L' AND month = '2026-05'\""\n}""]]",0,178
+76,pasted_table,49,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,1,9977e70e68b1,2119,D08,0.36,answered,[],0,76
+76,query_tool,105,ch10-delivery,true,lookup,system.ai.gpt-oss-120b,2,d397d46b139f,652,D08,1.35,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT units FROM units_by_month WHERE product_name = 'Driftline Paddle' AND month = '2026-03'\""\n}""]]",0,76
+702,pasted_table,125,ch10-delivery,true,several,system.ai.gpt-oss-120b,1,f297d54c17d6,2118,D09,0.64,answered,[],0,702
+702,query_tool,101,ch10-delivery,true,several,system.ai.gpt-oss-120b,2,a777a90788bd,652,D09,1.43,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT SUM(units) AS total_units FROM units_by_month WHERE category = 'Camping' AND month = '2026-05'\""\n}""]]",0,702
+272,pasted_table,116,ch10-delivery,true,several,system.ai.gpt-oss-120b,1,0d97ed3f0a35,2118,D10,0.6,answered,[],0,272
+272,query_tool,92,ch10-delivery,true,several,system.ai.gpt-oss-120b,2,d4316c8d0008,654,D10,1.45,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT SUM(units) AS total_units FROM units_by_month WHERE category = 'Apparel' AND month = '2026-03';\""\n}""]]",0,272
+595,pasted_table,129,ch10-delivery,true,several,system.ai.gpt-oss-120b,1,f7a14c5d5bf4,2126,D11,0.59,answered,[],0,595
+595,query_tool,132,ch10-delivery,true,several,system.ai.gpt-oss-120b,2,e985ee0a4956,680,D11,1.52,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT SUM(units) AS total_units FROM units_by_month WHERE product_name = 'Ember Down Sleeping Bag' AND month BETWEEN '2026-01' AND '2026-06'\""\n}""]]",0,595
+569,pasted_table,128,ch10-delivery,true,several,system.ai.gpt-oss-120b,1,cc5b07fc13fb,2126,D12,0.64,answered,[],0,569
+569,query_tool,130,ch10-delivery,true,several,system.ai.gpt-oss-120b,2,8bbe1741fac6,679,D12,1.67,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT SUM(units) AS total_units FROM units_by_month WHERE product_name = 'Merino Base Layer' AND month BETWEEN '2026-01' AND '2026-06'\""\n}""]]",0,569
+Ridgeline 4P Tent,pasted_table,337,ch10-delivery,true,several,system.ai.gpt-oss-120b,1,468be0a01b8d,2115,D13,1.5,answered,[],0,Ridgeline 4P Tent
+Ridgeline 4P Tent,query_tool,136,ch10-delivery,true,several,system.ai.gpt-oss-120b,2,bb61d3d5c738,654,D13,1.59,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT product_name, units FROM units_by_month WHERE month = '2026-04' ORDER BY units DESC LIMIT 1\""\n}""]]",0,Ridgeline 4P Tent
+Torrent 40L Backpack,pasted_table,308,ch10-delivery,true,several,system.ai.gpt-oss-120b,1,143e72e4a542,2115,D14,1.74,answered,[],0,Torrent 40L Backpack
+Torrent 40L Backpack,query_tool,127,ch10-delivery,true,several,system.ai.gpt-oss-120b,2,8c103a031f53,652,D14,1.46,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT product_name, units FROM units_by_month WHERE month = '2026-06' ORDER BY units DESC LIMIT 1\""\n}""]]",0,Torrent 40L Backpack
+1795,pasted_table,289,ch10-delivery,true,several,system.ai.gpt-oss-120b,1,8b8070dc1d2d,2124,D15,1.32,answered,[],0,1795
+1795,query_tool,131,ch10-delivery,true,several,system.ai.gpt-oss-120b,2,d2236ec48946,675,D15,1.6,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT SUM(units) AS total_units FROM units_by_month WHERE category = 'Gear' AND month >= '2026-04' AND month <= '2026-06';\""\n}""]]",0,1795
+1493,pasted_table,237,ch10-delivery,true,several,system.ai.gpt-oss-120b,1,5d604fdb017f,2124,D16,1.0,answered,[],0,1493
+1493,query_tool,139,ch10-delivery,true,several,system.ai.gpt-oss-120b,2,028cbea85c0b,676,D16,1.69,answered,"[[""run_sql"", ""{\n  \""query\"": \""SELECT SUM(units) AS total_units FROM units_by_month WHERE category = 'Hiking' AND month >= '2026-04' AND month <= '2026-06';\""\n}""]]",0,1493

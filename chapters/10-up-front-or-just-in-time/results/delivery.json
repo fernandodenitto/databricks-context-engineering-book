@@ -1,0 +1,55 @@
+{
+ "new": 32,
+ "pairs": 16,
+ "tool used fewer tokens": 16,
+ "more": 0,
+ "p": 0.0,
+ "right only when pasted": 0,
+ "right only with the tool": 0,
+ "arms": [
+  {
+   "kind": "lookup",
+   "arm": "pasted_table",
+   "questions": 8,
+   "right": 8,
+   "tokens in": 2121,
+   "tokens out": 51,
+   "model calls": 1,
+   "median seconds": 0.4,
+   "not answered": 0
+  },
+  {
+   "kind": "lookup",
+   "arm": "query_tool",
+   "questions": 8,
+   "right": 8,
+   "tokens in": 660,
+   "tokens out": 112,
+   "model calls": 2,
+   "median seconds": 1.5,
+   "not answered": 0
+  },
+  {
+   "kind": "several",
+   "arm": "pasted_table",
+   "questions": 8,
+   "right": 8,
+   "tokens in": 2121,
+   "tokens out": 209,
+   "model calls": 1,
+   "median seconds": 0.8,
+   "not answered": 0
+  },
+  {
+   "kind": "several",
+   "arm": "query_tool",
+   "questions": 8,
+   "right": 8,
+   "tokens in": 665,
+   "tokens out": 124,
+   "model calls": 2,
+   "median seconds": 1.6,
+   "not answered": 0
+  }
+ ]
+}
