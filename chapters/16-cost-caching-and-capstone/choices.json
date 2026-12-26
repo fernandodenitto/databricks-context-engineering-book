@@ -1,0 +1,51 @@
+[
+  {
+    "name": "data_facts", "chapter": 6, "rests_on": "experiment of Chapter 6",
+    "options": ["none", "comments", "pasted_facts", "metric_views"],
+    "value": "pasted_facts", "status": "open", "deciding": true,
+    "rule": "The place with the highest share of right answers on gpt-oss-120b. Places whose interval against it includes zero count as equal: of those, the one with the fewest prompt tokens. If none counts as better than schema_only: none.",
+    "evidence": null
+  },
+  {
+    "name": "work_rules", "chapter": 5, "rests_on": "experiment of Chapter 5",
+    "options": ["none", "rules"],
+    "value": "rules", "status": "open", "deciding": true,
+    "rule": "rules, if one_rule counts as better than hand on borderline tickets. Otherwise none.",
+    "evidence": null
+  },
+  {
+    "name": "ranking", "chapter": 9, "rests_on": "Chapter 9, stage vectors",
+    "options": ["meaning", "both"],
+    "value": "both", "status": "open", "deciding": true,
+    "rule": "both, if fusion has the answer in the first three passages for more of the 25 questions than meaning alone. Otherwise meaning.",
+    "evidence": null
+  },
+  {
+    "name": "old_documents", "chapter": 9, "rests_on": "Chapter 9, planted faults, offline",
+    "options": ["searchable", "hidden"],
+    "value": "hidden", "status": "decided", "deciding": true,
+    "rule": "A policy that is no longer in force must not be found.",
+    "evidence": "By design, not by a score: the owner of the documents wrote the date on which D09 ended."
+  },
+  {
+    "name": "tools", "chapter": 11, "rests_on": "no experiment needed",
+    "options": ["as_in_chapter_2"],
+    "value": "as_in_chapter_2", "status": "decided", "deciding": false,
+    "rule": "Four tools with clear, different texts. There is nothing to load on demand.",
+    "evidence": "Both arms get the same four tools, so the experiment of Chapter 11 decides nothing here."
+  },
+  {
+    "name": "delivery", "chapter": 10, "rests_on": "Chapter 10, token count",
+    "options": ["tools"],
+    "value": "tools", "status": "decided", "deciding": false,
+    "rule": "Rows and passages come through tools, when they are needed.",
+    "evidence": "3,000 orders do not fit in a prompt. Same in both arms."
+  },
+  {
+    "name": "not_tested_here", "chapter": 12, "rests_on": "experiments of Chapters 4 and 12 to 15",
+    "options": ["left_out"],
+    "value": "left_out", "status": "decided", "deciding": false,
+    "rule": "Memory, compaction, several agents, marked sources: with one question, one short run and no text from outside they have nothing to act on.",
+    "evidence": "The capstone says nothing about them."
+  }
+]
