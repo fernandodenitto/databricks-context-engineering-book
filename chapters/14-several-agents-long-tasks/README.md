@@ -1,18 +1,20 @@
 # Chapter 14: several agents, long tasks
 
-> **Run on 26 December 2026** on Databricks Free Edition: the pilot (6 jobs) and the full run (30 jobs, five points each).
-> Tables, and every leg with its messages, are in `results/`.
+> **Run on 26 December 2026** on Databricks Free Edition: a pilot (6 jobs), the full run (30 jobs, five points each) and a
+> pilot at level `harder` (6 jobs). Tables, and every leg with its messages, are in `results/`.
 
-| Full run | Points right | Tokens per job |
-|---|---|---|
-| Dependent, `one_agent` | 99% | 6,600 |
-| Dependent, `task_only` | 69% | 5,592 |
-| Dependent, `summary` | 99% | 7,898 |
-| Dependent, `notes` | 83% | 8,241 |
-| Separable, `one_agent` | 100% | 7,021 |
-| Separable, `task_only` | 92% | 5,864 |
+| Arm | Full run, right | Full run, tokens per job | Pilot `harder`, right | Tokens per job |
+|---|---|---|---|---|
+| Dependent, `one_agent` | 98.7% | 6,600 | 100% | 7,882 |
+| Dependent, `task_only` | 98.7% | 5,592 | 100% | 6,592 |
+| Dependent, `summary` | 98.7% | 7,898 | 100% | 9,616 |
+| Dependent, `notes` | 99.3% | 8,241 | 93.3% | 9,130 |
+| Separable, `one_agent` | 100% | 7,021 | 100% | 8,620 |
+| Separable, `task_only` | 98.7% | 5,864 | 96.7% | 7,974 |
 
-The one planned test, `notes` against `task_only`, is not significant: 14 points, 95% interval -4 to 32, p 0.18.
+With records this small a new agent reads them again and gets the same quality. The handoffs only add tokens. These are
+corrected scores: the first reader counted 16 right replies without line numbers as wrong, and with the right reader the rule
+of the first pilot would not have started the full run. See the last section of `HYPOTHESIS.md` and `results/first-scoring/`.
 
 | File | Content |
 |---|---|
