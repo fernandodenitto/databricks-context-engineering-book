@@ -1,0 +1,179 @@
+{
+ "new_calls": 10,
+ "answers": 120,
+ "sheets": 2,
+ "arms": [
+  {
+   "model": "system.ai.gpt-oss-120b",
+   "arm": "short",
+   "answers": 24,
+   "accuracy": 70.8,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 2611,
+   "completion_tokens": 6165,
+   "median_seconds": 29.4
+  },
+  {
+   "model": "system.ai.gpt-oss-120b",
+   "arm": "similar_long",
+   "answers": 24,
+   "accuracy": 0,
+   "missing": 0,
+   "cut": 24,
+   "prompt_tokens": 24746,
+   "completion_tokens": 8000,
+   "median_seconds": 41.2
+  },
+  {
+   "model": "system.ai.gpt-oss-120b",
+   "arm": "similar_long_moved",
+   "answers": 24,
+   "accuracy": 0,
+   "missing": 0,
+   "cut": 24,
+   "prompt_tokens": 24746,
+   "completion_tokens": 8000,
+   "median_seconds": 40.8
+  },
+  {
+   "model": "system.ai.gpt-oss-120b",
+   "arm": "similar_mid",
+   "answers": 24,
+   "accuracy": 54.2,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 8724,
+   "completion_tokens": 7311,
+   "median_seconds": 30.9
+  },
+  {
+   "model": "system.ai.gpt-oss-120b",
+   "arm": "unrelated_long",
+   "answers": 24,
+   "accuracy": 54.2,
+   "missing": 0,
+   "cut": 0,
+   "prompt_tokens": 24745,
+   "completion_tokens": 7389,
+   "median_seconds": 38.3
+  }
+ ],
+ "pairs": [
+  {
+   "A": "short",
+   "B": "unrelated_long",
+   "questions": 24,
+   "clusters": 2,
+   "mean_A": 0.708,
+   "mean_B": 0.542,
+   "difference": -0.167,
+   "low": -0.333,
+   "high": 0.0,
+   "p": 1.0,
+   "changed": 0.417,
+   "sd": 0.637,
+   "design_effect": 1.643,
+   "p_holm": 1.0
+  },
+  {
+   "A": "unrelated_long",
+   "B": "similar_long",
+   "questions": 24,
+   "clusters": 2,
+   "mean_A": 0.542,
+   "mean_B": 0.0,
+   "difference": -0.542,
+   "low": -0.583,
+   "high": -0.5,
+   "p": 0.5,
+   "changed": 0.542,
+   "sd": 0.509,
+   "design_effect": 0.161,
+   "p_holm": 1.0
+  },
+  {
+   "A": "edge",
+   "B": "middle",
+   "questions": 24,
+   "clusters": 2,
+   "mean_A": 0.0,
+   "mean_B": 0.0,
+   "difference": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "p": 1.0,
+   "changed": 0,
+   "sd": 0.0,
+   "design_effect": 1.0
+  },
+  {
+   "A": "short",
+   "B": "similar_mid",
+   "questions": 24,
+   "clusters": 2,
+   "mean_A": 0.708,
+   "mean_B": 0.542,
+   "difference": -0.167,
+   "low": -0.417,
+   "high": 0.083,
+   "p": 1.0,
+   "changed": 0.5,
+   "sd": 0.702,
+   "design_effect": 3.044
+  },
+  {
+   "A": "similar_mid",
+   "B": "similar_long",
+   "questions": 24,
+   "clusters": 2,
+   "mean_A": 0.542,
+   "mean_B": 0.0,
+   "difference": -0.542,
+   "low": -0.583,
+   "high": -0.5,
+   "p": 0.5,
+   "changed": 0.542,
+   "sd": 0.509,
+   "design_effect": 0.161
+  },
+  {
+   "A": "short",
+   "B": "similar_long",
+   "questions": 24,
+   "clusters": 2,
+   "mean_A": 0.708,
+   "mean_B": 0.0,
+   "difference": -0.708,
+   "low": -0.917,
+   "high": -0.5,
+   "p": 0.5,
+   "changed": 0.708,
+   "sd": 0.464,
+   "design_effect": 4.832
+  }
+ ],
+ "bounds": {
+  "short": [
+   0.479,
+   0.609
+  ],
+  "similar_mid": [
+   0.642,
+   0.755
+  ],
+  "unrelated_long": [
+   0.642,
+   0.755
+  ],
+  "similar_long": [
+   1.0,
+   1.0
+  ],
+  "similar_long_moved": [
+   1.0,
+   1.0
+  ]
+ },
+ "advice": "48 answers were cut at the limit. Set 'max_tokens' to 16000 and run this stage again before you read the accuracy."
+}

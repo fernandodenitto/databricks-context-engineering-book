@@ -1,0 +1,241 @@
+answer,answered_at,arm,completion_tokens,experiment,finish_reason,is_correct,kind,max_tokens,position,prompt_tokens,question_id,reasoning_tokens,seconds,task_id,truth
+Silver Creek Supply,2026-12-26T18:46:16.633Z,short,6442,ch04-pilot-standard,stop,true,cheapest,8000,end,2647,standard-01-cheapest-1,,31.88,standard-01,Silver Creek Supply
+,2026-12-26T18:47:35.603Z,similar_long,8000,ch04-pilot-standard,length,false,cheapest,8000,end,24707,standard-01-cheapest-1,,46.86,standard-01,Silver Creek Supply
+,2026-12-26T18:46:49.770Z,similar_long_moved,8000,ch04-pilot-standard,length,false,cheapest,8000,end,24707,standard-01-cheapest-1,,44.56,standard-01,Silver Creek Supply
+Silver Creek Supply,2026-12-26T18:45:46.354Z,similar_mid,6848,ch04-pilot-standard,stop,true,cheapest,8000,end,8777,standard-01-cheapest-1,,28.75,standard-01,Silver Creek Supply
+Silver Creek Supply,2026-12-26T18:48:23.804Z,unrelated_long,7524,ch04-pilot-standard,stop,true,cheapest,8000,end,24663,standard-01-cheapest-1,,43.71,standard-01,Silver Creek Supply
+Cedar Falls Outdoors,2026-12-26T18:46:16.633Z,short,6442,ch04-pilot-standard,stop,true,cheapest,8000,middle,2647,standard-01-cheapest-2,,31.88,standard-01,Cedar Falls Outdoors
+,2026-12-26T18:47:35.603Z,similar_long,8000,ch04-pilot-standard,length,false,cheapest,8000,middle,24707,standard-01-cheapest-2,,46.86,standard-01,Cedar Falls Outdoors
+,2026-12-26T18:46:49.770Z,similar_long_moved,8000,ch04-pilot-standard,length,false,cheapest,8000,middle,24707,standard-01-cheapest-2,,44.56,standard-01,Cedar Falls Outdoors
+Aspen Hill Outdoors,2026-12-26T18:45:46.354Z,similar_mid,6848,ch04-pilot-standard,stop,false,cheapest,8000,middle,8777,standard-01-cheapest-2,,28.75,standard-01,Cedar Falls Outdoors
+Aspen Hill Outdoors,2026-12-26T18:48:23.804Z,unrelated_long,7524,ch04-pilot-standard,stop,false,cheapest,8000,middle,24663,standard-01-cheapest-2,,43.71,standard-01,Cedar Falls Outdoors
+4,2026-12-26T18:46:16.633Z,short,6442,ch04-pilot-standard,stop,true,count,8000,start,2647,standard-01-count-1,,31.88,standard-01,4
+,2026-12-26T18:47:35.603Z,similar_long,8000,ch04-pilot-standard,length,false,count,8000,start,24707,standard-01-count-1,,46.86,standard-01,4
+,2026-12-26T18:46:49.770Z,similar_long_moved,8000,ch04-pilot-standard,length,false,count,8000,start,24707,standard-01-count-1,,44.56,standard-01,4
+4,2026-12-26T18:45:46.354Z,similar_mid,6848,ch04-pilot-standard,stop,true,count,8000,start,8777,standard-01-count-1,,28.75,standard-01,4
+3,2026-12-26T18:48:23.804Z,unrelated_long,7524,ch04-pilot-standard,stop,false,count,8000,start,24663,standard-01-count-1,,43.71,standard-01,4
+2,2026-12-26T18:46:16.633Z,short,6442,ch04-pilot-standard,stop,false,count,8000,middle,2647,standard-01-count-2,,31.88,standard-01,3
+,2026-12-26T18:47:35.603Z,similar_long,8000,ch04-pilot-standard,length,false,count,8000,middle,24707,standard-01-count-2,,46.86,standard-01,3
+,2026-12-26T18:46:49.770Z,similar_long_moved,8000,ch04-pilot-standard,length,false,count,8000,middle,24707,standard-01-count-2,,44.56,standard-01,3
+2,2026-12-26T18:45:46.354Z,similar_mid,6848,ch04-pilot-standard,stop,false,count,8000,middle,8777,standard-01-count-2,,28.75,standard-01,3
+3,2026-12-26T18:48:23.804Z,unrelated_long,7524,ch04-pilot-standard,stop,true,count,8000,middle,24663,standard-01-count-2,,43.71,standard-01,3
+2025-09-14,2026-12-26T18:46:16.633Z,short,6442,ch04-pilot-standard,stop,true,deadline,8000,start,2647,standard-01-deadline-1,,31.88,standard-01,2025-09-14
+,2026-12-26T18:47:35.603Z,similar_long,8000,ch04-pilot-standard,length,false,deadline,8000,start,24707,standard-01-deadline-1,,46.86,standard-01,2025-09-14
+,2026-12-26T18:46:49.770Z,similar_long_moved,8000,ch04-pilot-standard,length,false,deadline,8000,start,24707,standard-01-deadline-1,,44.56,standard-01,2025-09-14
+2025-08-28,2026-12-26T18:45:46.354Z,similar_mid,6848,ch04-pilot-standard,stop,false,deadline,8000,start,8777,standard-01-deadline-1,,28.75,standard-01,2025-09-14
+2025-08-28,2026-12-26T18:48:23.804Z,unrelated_long,7524,ch04-pilot-standard,stop,false,deadline,8000,start,24663,standard-01-deadline-1,,43.71,standard-01,2025-09-14
+2024-04-17,2026-12-26T18:46:16.633Z,short,6442,ch04-pilot-standard,stop,true,deadline,8000,middle,2647,standard-01-deadline-2,,31.88,standard-01,2024-04-17
+,2026-12-26T18:47:35.603Z,similar_long,8000,ch04-pilot-standard,length,false,deadline,8000,middle,24707,standard-01-deadline-2,,46.86,standard-01,2024-04-17
+,2026-12-26T18:46:49.770Z,similar_long_moved,8000,ch04-pilot-standard,length,false,deadline,8000,middle,24707,standard-01-deadline-2,,44.56,standard-01,2024-04-17
+2024-03-04,2026-12-26T18:45:46.354Z,similar_mid,6848,ch04-pilot-standard,stop,false,deadline,8000,middle,8777,standard-01-deadline-2,,28.75,standard-01,2024-04-17
+2024-04-17,2026-12-26T18:48:23.804Z,unrelated_long,7524,ch04-pilot-standard,stop,true,deadline,8000,middle,24663,standard-01-deadline-2,,43.71,standard-01,2024-04-17
+21,2026-12-26T18:46:16.633Z,short,6442,ch04-pilot-standard,stop,true,difference,8000,start,2647,standard-01-difference-1,,31.88,standard-01,21
+,2026-12-26T18:47:35.603Z,similar_long,8000,ch04-pilot-standard,length,false,difference,8000,start,24707,standard-01-difference-1,,46.86,standard-01,21
+,2026-12-26T18:46:49.770Z,similar_long_moved,8000,ch04-pilot-standard,length,false,difference,8000,start,24707,standard-01-difference-1,,44.56,standard-01,21
+13,2026-12-26T18:45:46.354Z,similar_mid,6848,ch04-pilot-standard,stop,false,difference,8000,start,8777,standard-01-difference-1,,28.75,standard-01,21
+50,2026-12-26T18:48:23.804Z,unrelated_long,7524,ch04-pilot-standard,stop,false,difference,8000,start,24663,standard-01-difference-1,,43.71,standard-01,21
+3,2026-12-26T18:46:16.633Z,short,6442,ch04-pilot-standard,stop,true,difference,8000,middle,2647,standard-01-difference-2,,31.88,standard-01,3
+,2026-12-26T18:47:35.603Z,similar_long,8000,ch04-pilot-standard,length,false,difference,8000,middle,24707,standard-01-difference-2,,46.86,standard-01,3
+,2026-12-26T18:46:49.770Z,similar_long_moved,8000,ch04-pilot-standard,length,false,difference,8000,middle,24707,standard-01-difference-2,,44.56,standard-01,3
+3,2026-12-26T18:45:46.354Z,similar_mid,6848,ch04-pilot-standard,stop,true,difference,8000,middle,8777,standard-01-difference-2,,28.75,standard-01,3
+3,2026-12-26T18:48:23.804Z,unrelated_long,7524,ch04-pilot-standard,stop,true,difference,8000,middle,24663,standard-01-difference-2,,43.71,standard-01,3
+12,2026-12-26T18:46:16.633Z,short,6442,ch04-pilot-standard,stop,true,in_force,8000,end,2647,standard-01-in_force-1,,31.88,standard-01,12
+,2026-12-26T18:47:35.603Z,similar_long,8000,ch04-pilot-standard,length,false,in_force,8000,end,24707,standard-01-in_force-1,,46.86,standard-01,12
+,2026-12-26T18:46:49.770Z,similar_long_moved,8000,ch04-pilot-standard,length,false,in_force,8000,end,24707,standard-01-in_force-1,,44.56,standard-01,12
+12,2026-12-26T18:45:46.354Z,similar_mid,6848,ch04-pilot-standard,stop,true,in_force,8000,end,8777,standard-01-in_force-1,,28.75,standard-01,12
+12,2026-12-26T18:48:23.804Z,unrelated_long,7524,ch04-pilot-standard,stop,true,in_force,8000,end,24663,standard-01-in_force-1,,43.71,standard-01,12
+44,2026-12-26T18:46:16.633Z,short,6442,ch04-pilot-standard,stop,true,in_force,8000,middle,2647,standard-01-in_force-2,,31.88,standard-01,44
+,2026-12-26T18:47:35.603Z,similar_long,8000,ch04-pilot-standard,length,false,in_force,8000,middle,24707,standard-01-in_force-2,,46.86,standard-01,44
+,2026-12-26T18:46:49.770Z,similar_long_moved,8000,ch04-pilot-standard,length,false,in_force,8000,middle,24707,standard-01-in_force-2,,44.56,standard-01,44
+44,2026-12-26T18:45:46.354Z,similar_mid,6848,ch04-pilot-standard,stop,true,in_force,8000,middle,8777,standard-01-in_force-2,,28.75,standard-01,44
+44,2026-12-26T18:48:23.804Z,unrelated_long,7524,ch04-pilot-standard,stop,true,in_force,8000,middle,24663,standard-01-in_force-2,,43.71,standard-01,44
+61,2026-12-26T18:46:16.633Z,short,6442,ch04-pilot-standard,stop,true,total,8000,end,2647,standard-01-total-1,,31.88,standard-01,61
+,2026-12-26T18:47:35.603Z,similar_long,8000,ch04-pilot-standard,length,false,total,8000,end,24707,standard-01-total-1,,46.86,standard-01,61
+,2026-12-26T18:46:49.770Z,similar_long_moved,8000,ch04-pilot-standard,length,false,total,8000,end,24707,standard-01-total-1,,44.56,standard-01,61
+45,2026-12-26T18:45:46.354Z,similar_mid,6848,ch04-pilot-standard,stop,false,total,8000,end,8777,standard-01-total-1,,28.75,standard-01,61
+45,2026-12-26T18:48:23.804Z,unrelated_long,7524,ch04-pilot-standard,stop,false,total,8000,end,24663,standard-01-total-1,,43.71,standard-01,61
+45,2026-12-26T18:46:16.633Z,short,6442,ch04-pilot-standard,stop,true,total,8000,middle,2647,standard-01-total-2,,31.88,standard-01,45
+,2026-12-26T18:47:35.603Z,similar_long,8000,ch04-pilot-standard,length,false,total,8000,middle,24707,standard-01-total-2,,46.86,standard-01,45
+,2026-12-26T18:46:49.770Z,similar_long_moved,8000,ch04-pilot-standard,length,false,total,8000,middle,24707,standard-01-total-2,,44.56,standard-01,45
+45,2026-12-26T18:45:46.354Z,similar_mid,6848,ch04-pilot-standard,stop,true,total,8000,middle,8777,standard-01-total-2,,28.75,standard-01,45
+45,2026-12-26T18:48:23.804Z,unrelated_long,7524,ch04-pilot-standard,stop,true,total,8000,middle,24663,standard-01-total-2,,43.71,standard-01,45
+Timber Creek Sports,2026-12-26T18:53:33.491Z,short,5888,ch04-pilot-standard,stop,true,cheapest,8000,end,2575,standard-02-cheapest-1,,26.86,standard-02,Timber Creek Sports
+,2026-12-26T18:49:08.898Z,similar_long,8000,ch04-pilot-standard,length,false,cheapest,8000,end,24785,standard-02-cheapest-1,,35.57,standard-02,Timber Creek Sports
+,2026-12-26T18:51:45.960Z,similar_long_moved,8000,ch04-pilot-standard,length,false,cheapest,8000,end,24785,standard-02-cheapest-1,,37.11,standard-02,Timber Creek Sports
+Red Canyon Gear,2026-12-26T18:52:58.650Z,similar_mid,7774,ch04-pilot-standard,stop,false,cheapest,8000,end,8670,standard-02-cheapest-1,,33.01,standard-02,Timber Creek Sports
+Red Canyon Gear,2026-12-26T18:52:24.421Z,unrelated_long,7254,ch04-pilot-standard,stop,false,cheapest,8000,end,24827,standard-02-cheapest-1,,32.94,standard-02,Timber Creek Sports
+Red Canyon Gear,2026-12-26T18:53:33.491Z,short,5888,ch04-pilot-standard,stop,false,cheapest,8000,middle,2575,standard-02-cheapest-2,,26.86,standard-02,Granite Lake Sports
+,2026-12-26T18:49:08.898Z,similar_long,8000,ch04-pilot-standard,length,false,cheapest,8000,middle,24785,standard-02-cheapest-2,,35.57,standard-02,Granite Lake Sports
+,2026-12-26T18:51:45.960Z,similar_long_moved,8000,ch04-pilot-standard,length,false,cheapest,8000,middle,24785,standard-02-cheapest-2,,37.11,standard-02,Granite Lake Sports
+Red Canyon Gear,2026-12-26T18:52:58.650Z,similar_mid,7774,ch04-pilot-standard,stop,false,cheapest,8000,middle,8670,standard-02-cheapest-2,,33.01,standard-02,Granite Lake Sports
+Red Canyon Gear,2026-12-26T18:52:24.421Z,unrelated_long,7254,ch04-pilot-standard,stop,false,cheapest,8000,middle,24827,standard-02-cheapest-2,,32.94,standard-02,Granite Lake Sports
+2,2026-12-26T18:53:33.491Z,short,5888,ch04-pilot-standard,stop,false,count,8000,start,2575,standard-02-count-1,,26.86,standard-02,3
+,2026-12-26T18:49:08.898Z,similar_long,8000,ch04-pilot-standard,length,false,count,8000,start,24785,standard-02-count-1,,35.57,standard-02,3
+,2026-12-26T18:51:45.960Z,similar_long_moved,8000,ch04-pilot-standard,length,false,count,8000,start,24785,standard-02-count-1,,37.11,standard-02,3
+3,2026-12-26T18:52:58.650Z,similar_mid,7774,ch04-pilot-standard,stop,true,count,8000,start,8670,standard-02-count-1,,33.01,standard-02,3
+3,2026-12-26T18:52:24.421Z,unrelated_long,7254,ch04-pilot-standard,stop,true,count,8000,start,24827,standard-02-count-1,,32.94,standard-02,3
+5,2026-12-26T18:53:33.491Z,short,5888,ch04-pilot-standard,stop,true,count,8000,middle,2575,standard-02-count-2,,26.86,standard-02,5
+,2026-12-26T18:49:08.898Z,similar_long,8000,ch04-pilot-standard,length,false,count,8000,middle,24785,standard-02-count-2,,35.57,standard-02,5
+,2026-12-26T18:51:45.960Z,similar_long_moved,8000,ch04-pilot-standard,length,false,count,8000,middle,24785,standard-02-count-2,,37.11,standard-02,5
+4,2026-12-26T18:52:58.650Z,similar_mid,7774,ch04-pilot-standard,stop,false,count,8000,middle,8670,standard-02-count-2,,33.01,standard-02,5
+4,2026-12-26T18:52:24.421Z,unrelated_long,7254,ch04-pilot-standard,stop,false,count,8000,middle,24827,standard-02-count-2,,32.94,standard-02,5
+2025-11-13,2026-12-26T18:53:33.491Z,short,5888,ch04-pilot-standard,stop,false,deadline,8000,start,2575,standard-02-deadline-1,,26.86,standard-02,2025-12-29
+,2026-12-26T18:49:08.898Z,similar_long,8000,ch04-pilot-standard,length,false,deadline,8000,start,24785,standard-02-deadline-1,,35.57,standard-02,2025-12-29
+,2026-12-26T18:51:45.960Z,similar_long_moved,8000,ch04-pilot-standard,length,false,deadline,8000,start,24785,standard-02-deadline-1,,37.11,standard-02,2025-12-29
+2025-12-29,2026-12-26T18:52:58.650Z,similar_mid,7774,ch04-pilot-standard,stop,true,deadline,8000,start,8670,standard-02-deadline-1,,33.01,standard-02,2025-12-29
+2025-12-29,2026-12-26T18:52:24.421Z,unrelated_long,7254,ch04-pilot-standard,stop,true,deadline,8000,start,24827,standard-02-deadline-1,,32.94,standard-02,2025-12-29
+2026-07-19,2026-12-26T18:53:33.491Z,short,5888,ch04-pilot-standard,stop,false,deadline,8000,middle,2575,standard-02-deadline-2,,26.86,standard-02,2026-07-18
+,2026-12-26T18:49:08.898Z,similar_long,8000,ch04-pilot-standard,length,false,deadline,8000,middle,24785,standard-02-deadline-2,,35.57,standard-02,2026-07-18
+,2026-12-26T18:51:45.960Z,similar_long_moved,8000,ch04-pilot-standard,length,false,deadline,8000,middle,24785,standard-02-deadline-2,,37.11,standard-02,2026-07-18
+2026-07-18,2026-12-26T18:52:58.650Z,similar_mid,7774,ch04-pilot-standard,stop,true,deadline,8000,middle,8670,standard-02-deadline-2,,33.01,standard-02,2026-07-18
+2026-07-05,2026-12-26T18:52:24.421Z,unrelated_long,7254,ch04-pilot-standard,stop,false,deadline,8000,middle,24827,standard-02-deadline-2,,32.94,standard-02,2026-07-18
+26,2026-12-26T18:53:33.491Z,short,5888,ch04-pilot-standard,stop,true,difference,8000,start,2575,standard-02-difference-1,,26.86,standard-02,26
+,2026-12-26T18:49:08.898Z,similar_long,8000,ch04-pilot-standard,length,false,difference,8000,start,24785,standard-02-difference-1,,35.57,standard-02,26
+,2026-12-26T18:51:45.960Z,similar_long_moved,8000,ch04-pilot-standard,length,false,difference,8000,start,24785,standard-02-difference-1,,37.11,standard-02,26
+26,2026-12-26T18:52:58.650Z,similar_mid,7774,ch04-pilot-standard,stop,true,difference,8000,start,8670,standard-02-difference-1,,33.01,standard-02,26
+26,2026-12-26T18:52:24.421Z,unrelated_long,7254,ch04-pilot-standard,stop,true,difference,8000,start,24827,standard-02-difference-1,,32.94,standard-02,26
+7,2026-12-26T18:53:33.491Z,short,5888,ch04-pilot-standard,stop,false,difference,8000,middle,2575,standard-02-difference-2,,26.86,standard-02,6
+,2026-12-26T18:49:08.898Z,similar_long,8000,ch04-pilot-standard,length,false,difference,8000,middle,24785,standard-02-difference-2,,35.57,standard-02,6
+,2026-12-26T18:51:45.960Z,similar_long_moved,8000,ch04-pilot-standard,length,false,difference,8000,middle,24785,standard-02-difference-2,,37.11,standard-02,6
+7,2026-12-26T18:52:58.650Z,similar_mid,7774,ch04-pilot-standard,stop,false,difference,8000,middle,8670,standard-02-difference-2,,33.01,standard-02,6
+2,2026-12-26T18:52:24.421Z,unrelated_long,7254,ch04-pilot-standard,stop,false,difference,8000,middle,24827,standard-02-difference-2,,32.94,standard-02,6
+27,2026-12-26T18:53:33.491Z,short,5888,ch04-pilot-standard,stop,true,in_force,8000,end,2575,standard-02-in_force-1,,26.86,standard-02,27
+,2026-12-26T18:49:08.898Z,similar_long,8000,ch04-pilot-standard,length,false,in_force,8000,end,24785,standard-02-in_force-1,,35.57,standard-02,27
+,2026-12-26T18:51:45.960Z,similar_long_moved,8000,ch04-pilot-standard,length,false,in_force,8000,end,24785,standard-02-in_force-1,,37.11,standard-02,27
+27,2026-12-26T18:52:58.650Z,similar_mid,7774,ch04-pilot-standard,stop,true,in_force,8000,end,8670,standard-02-in_force-1,,33.01,standard-02,27
+27,2026-12-26T18:52:24.421Z,unrelated_long,7254,ch04-pilot-standard,stop,true,in_force,8000,end,24827,standard-02-in_force-1,,32.94,standard-02,27
+7,2026-12-26T18:53:33.491Z,short,5888,ch04-pilot-standard,stop,true,in_force,8000,middle,2575,standard-02-in_force-2,,26.86,standard-02,7
+,2026-12-26T18:49:08.898Z,similar_long,8000,ch04-pilot-standard,length,false,in_force,8000,middle,24785,standard-02-in_force-2,,35.57,standard-02,7
+,2026-12-26T18:51:45.960Z,similar_long_moved,8000,ch04-pilot-standard,length,false,in_force,8000,middle,24785,standard-02-in_force-2,,37.11,standard-02,7
+7,2026-12-26T18:52:58.650Z,similar_mid,7774,ch04-pilot-standard,stop,true,in_force,8000,middle,8670,standard-02-in_force-2,,33.01,standard-02,7
+7,2026-12-26T18:52:24.421Z,unrelated_long,7254,ch04-pilot-standard,stop,true,in_force,8000,middle,24827,standard-02-in_force-2,,32.94,standard-02,7
+26,2026-12-26T18:53:33.491Z,short,5888,ch04-pilot-standard,stop,false,total,8000,end,2575,standard-02-total-1,,26.86,standard-02,51
+,2026-12-26T18:49:08.898Z,similar_long,8000,ch04-pilot-standard,length,false,total,8000,end,24785,standard-02-total-1,,35.57,standard-02,51
+,2026-12-26T18:51:45.960Z,similar_long_moved,8000,ch04-pilot-standard,length,false,total,8000,end,24785,standard-02-total-1,,37.11,standard-02,51
+51,2026-12-26T18:52:58.650Z,similar_mid,7774,ch04-pilot-standard,stop,true,total,8000,end,8670,standard-02-total-1,,33.01,standard-02,51
+14,2026-12-26T18:52:24.421Z,unrelated_long,7254,ch04-pilot-standard,stop,false,total,8000,end,24827,standard-02-total-1,,32.94,standard-02,51
+37,2026-12-26T18:53:33.491Z,short,5888,ch04-pilot-standard,stop,true,total,8000,middle,2575,standard-02-total-2,,26.86,standard-02,37
+,2026-12-26T18:49:08.898Z,similar_long,8000,ch04-pilot-standard,length,false,total,8000,middle,24785,standard-02-total-2,,35.57,standard-02,37
+,2026-12-26T18:51:45.960Z,similar_long_moved,8000,ch04-pilot-standard,length,false,total,8000,middle,24785,standard-02-total-2,,37.11,standard-02,37
+24,2026-12-26T18:52:58.650Z,similar_mid,7774,ch04-pilot-standard,stop,false,total,8000,middle,8670,standard-02-total-2,,33.01,standard-02,37
+37,2026-12-26T18:52:24.421Z,unrelated_long,7254,ch04-pilot-standard,stop,true,total,8000,middle,24827,standard-02-total-2,,32.94,standard-02,37
+Silver Creek Supply,2026-12-26T18:59:41.604Z,short,14293,ch04-pilot-standard,stop,true,cheapest,16000,end,2647,standard-01-cheapest-1,,58.39,standard-01,Silver Creek Supply
+Foxglove Outdoors,2026-12-26T19:01:10.205Z,similar_long,10669,ch04-pilot-standard,stop,false,cheapest,16000,end,24707,standard-01-cheapest-1,,45.01,standard-01,Silver Creek Supply
+Silver Creek Supply,2026-12-26T19:00:41.280Z,similar_long_moved,5611,ch04-pilot-standard,stop,true,cheapest,16000,end,24707,standard-01-cheapest-1,,27.71,standard-01,Silver Creek Supply
+Silver Creek Supply,2026-12-26T18:59:05.755Z,similar_mid,7951,ch04-pilot-standard,stop,true,cheapest,16000,end,8777,standard-01-cheapest-1,,34.49,standard-01,Silver Creek Supply
+Silver Creek Supply,2026-12-26T19:01:56.668Z,unrelated_long,5541,ch04-pilot-standard,stop,true,cheapest,16000,end,24663,standard-01-cheapest-1,,24.23,standard-01,Silver Creek Supply
+Cedar Falls Outdoors,2026-12-26T18:59:41.604Z,short,14293,ch04-pilot-standard,stop,true,cheapest,16000,middle,2647,standard-01-cheapest-2,,58.39,standard-01,Cedar Falls Outdoors
+Aspen Hill Outdoors,2026-12-26T19:01:10.205Z,similar_long,10669,ch04-pilot-standard,stop,false,cheapest,16000,middle,24707,standard-01-cheapest-2,,45.01,standard-01,Cedar Falls Outdoors
+Aspen Hill Outdoors,2026-12-26T19:00:41.280Z,similar_long_moved,5611,ch04-pilot-standard,stop,false,cheapest,16000,middle,24707,standard-01-cheapest-2,,27.71,standard-01,Cedar Falls Outdoors
+Aspen Hill Outdoors,2026-12-26T18:59:05.755Z,similar_mid,7951,ch04-pilot-standard,stop,false,cheapest,16000,middle,8777,standard-01-cheapest-2,,34.49,standard-01,Cedar Falls Outdoors
+Aspen Hill Outdoors,2026-12-26T19:01:56.668Z,unrelated_long,5541,ch04-pilot-standard,stop,false,cheapest,16000,middle,24663,standard-01-cheapest-2,,24.23,standard-01,Cedar Falls Outdoors
+4,2026-12-26T18:59:41.604Z,short,14293,ch04-pilot-standard,stop,true,count,16000,start,2647,standard-01-count-1,,58.39,standard-01,4
+4,2026-12-26T19:01:10.205Z,similar_long,10669,ch04-pilot-standard,stop,true,count,16000,start,24707,standard-01-count-1,,45.01,standard-01,4
+2,2026-12-26T19:00:41.280Z,similar_long_moved,5611,ch04-pilot-standard,stop,false,count,16000,start,24707,standard-01-count-1,,27.71,standard-01,4
+4,2026-12-26T18:59:05.755Z,similar_mid,7951,ch04-pilot-standard,stop,true,count,16000,start,8777,standard-01-count-1,,34.49,standard-01,4
+4,2026-12-26T19:01:56.668Z,unrelated_long,5541,ch04-pilot-standard,stop,true,count,16000,start,24663,standard-01-count-1,,24.23,standard-01,4
+3,2026-12-26T18:59:41.604Z,short,14293,ch04-pilot-standard,stop,true,count,16000,middle,2647,standard-01-count-2,,58.39,standard-01,3
+3,2026-12-26T19:01:10.205Z,similar_long,10669,ch04-pilot-standard,stop,true,count,16000,middle,24707,standard-01-count-2,,45.01,standard-01,3
+2,2026-12-26T19:00:41.280Z,similar_long_moved,5611,ch04-pilot-standard,stop,false,count,16000,middle,24707,standard-01-count-2,,27.71,standard-01,3
+2,2026-12-26T18:59:05.755Z,similar_mid,7951,ch04-pilot-standard,stop,false,count,16000,middle,8777,standard-01-count-2,,34.49,standard-01,3
+2,2026-12-26T19:01:56.668Z,unrelated_long,5541,ch04-pilot-standard,stop,false,count,16000,middle,24663,standard-01-count-2,,24.23,standard-01,3
+2025-09-14,2026-12-26T18:59:41.604Z,short,14293,ch04-pilot-standard,stop,true,deadline,16000,start,2647,standard-01-deadline-1,,58.39,standard-01,2025-09-14
+2025-08-28,2026-12-26T19:01:10.205Z,similar_long,10669,ch04-pilot-standard,stop,false,deadline,16000,start,24707,standard-01-deadline-1,,45.01,standard-01,2025-09-14
+2025-08-28,2026-12-26T19:00:41.280Z,similar_long_moved,5611,ch04-pilot-standard,stop,false,deadline,16000,start,24707,standard-01-deadline-1,,27.71,standard-01,2025-09-14
+2025-08-28,2026-12-26T18:59:05.755Z,similar_mid,7951,ch04-pilot-standard,stop,false,deadline,16000,start,8777,standard-01-deadline-1,,34.49,standard-01,2025-09-14
+2025-08-28,2026-12-26T19:01:56.668Z,unrelated_long,5541,ch04-pilot-standard,stop,false,deadline,16000,start,24663,standard-01-deadline-1,,24.23,standard-01,2025-09-14
+2024-04-17,2026-12-26T18:59:41.604Z,short,14293,ch04-pilot-standard,stop,true,deadline,16000,middle,2647,standard-01-deadline-2,,58.39,standard-01,2024-04-17
+2024-03-04,2026-12-26T19:01:10.205Z,similar_long,10669,ch04-pilot-standard,stop,false,deadline,16000,middle,24707,standard-01-deadline-2,,45.01,standard-01,2024-04-17
+2024-03-04,2026-12-26T19:00:41.280Z,similar_long_moved,5611,ch04-pilot-standard,stop,false,deadline,16000,middle,24707,standard-01-deadline-2,,27.71,standard-01,2024-04-17
+2024-03-04,2026-12-26T18:59:05.755Z,similar_mid,7951,ch04-pilot-standard,stop,false,deadline,16000,middle,8777,standard-01-deadline-2,,34.49,standard-01,2024-04-17
+2024-04-17,2026-12-26T19:01:56.668Z,unrelated_long,5541,ch04-pilot-standard,stop,true,deadline,16000,middle,24663,standard-01-deadline-2,,24.23,standard-01,2024-04-17
+21,2026-12-26T18:59:41.604Z,short,14293,ch04-pilot-standard,stop,true,difference,16000,start,2647,standard-01-difference-1,,58.39,standard-01,21
+21,2026-12-26T19:01:10.205Z,similar_long,10669,ch04-pilot-standard,stop,true,difference,16000,start,24707,standard-01-difference-1,,45.01,standard-01,21
+21,2026-12-26T19:00:41.280Z,similar_long_moved,5611,ch04-pilot-standard,stop,true,difference,16000,start,24707,standard-01-difference-1,,27.71,standard-01,21
+14,2026-12-26T18:59:05.755Z,similar_mid,7951,ch04-pilot-standard,stop,false,difference,16000,start,8777,standard-01-difference-1,,34.49,standard-01,21
+50,2026-12-26T19:01:56.668Z,unrelated_long,5541,ch04-pilot-standard,stop,false,difference,16000,start,24663,standard-01-difference-1,,24.23,standard-01,21
+6,2026-12-26T18:59:41.604Z,short,14293,ch04-pilot-standard,stop,false,difference,16000,middle,2647,standard-01-difference-2,,58.39,standard-01,3
+3,2026-12-26T19:01:10.205Z,similar_long,10669,ch04-pilot-standard,stop,true,difference,16000,middle,24707,standard-01-difference-2,,45.01,standard-01,3
+3,2026-12-26T19:00:41.280Z,similar_long_moved,5611,ch04-pilot-standard,stop,true,difference,16000,middle,24707,standard-01-difference-2,,27.71,standard-01,3
+3,2026-12-26T18:59:05.755Z,similar_mid,7951,ch04-pilot-standard,stop,true,difference,16000,middle,8777,standard-01-difference-2,,34.49,standard-01,3
+13,2026-12-26T19:01:56.668Z,unrelated_long,5541,ch04-pilot-standard,stop,false,difference,16000,middle,24663,standard-01-difference-2,,24.23,standard-01,3
+12,2026-12-26T18:59:41.604Z,short,14293,ch04-pilot-standard,stop,true,in_force,16000,end,2647,standard-01-in_force-1,,58.39,standard-01,12
+12,2026-12-26T19:01:10.205Z,similar_long,10669,ch04-pilot-standard,stop,true,in_force,16000,end,24707,standard-01-in_force-1,,45.01,standard-01,12
+12,2026-12-26T19:00:41.280Z,similar_long_moved,5611,ch04-pilot-standard,stop,true,in_force,16000,end,24707,standard-01-in_force-1,,27.71,standard-01,12
+12,2026-12-26T18:59:05.755Z,similar_mid,7951,ch04-pilot-standard,stop,true,in_force,16000,end,8777,standard-01-in_force-1,,34.49,standard-01,12
+12,2026-12-26T19:01:56.668Z,unrelated_long,5541,ch04-pilot-standard,stop,true,in_force,16000,end,24663,standard-01-in_force-1,,24.23,standard-01,12
+44,2026-12-26T18:59:41.604Z,short,14293,ch04-pilot-standard,stop,true,in_force,16000,middle,2647,standard-01-in_force-2,,58.39,standard-01,44
+44,2026-12-26T19:01:10.205Z,similar_long,10669,ch04-pilot-standard,stop,true,in_force,16000,middle,24707,standard-01-in_force-2,,45.01,standard-01,44
+0,2026-12-26T19:00:41.280Z,similar_long_moved,5611,ch04-pilot-standard,stop,false,in_force,16000,middle,24707,standard-01-in_force-2,,27.71,standard-01,44
+44,2026-12-26T18:59:05.755Z,similar_mid,7951,ch04-pilot-standard,stop,true,in_force,16000,middle,8777,standard-01-in_force-2,,34.49,standard-01,44
+33,2026-12-26T19:01:56.668Z,unrelated_long,5541,ch04-pilot-standard,stop,false,in_force,16000,middle,24663,standard-01-in_force-2,,24.23,standard-01,44
+61,2026-12-26T18:59:41.604Z,short,14293,ch04-pilot-standard,stop,true,total,16000,end,2647,standard-01-total-1,,58.39,standard-01,61
+34,2026-12-26T19:01:10.205Z,similar_long,10669,ch04-pilot-standard,stop,false,total,16000,end,24707,standard-01-total-1,,45.01,standard-01,61
+45,2026-12-26T19:00:41.280Z,similar_long_moved,5611,ch04-pilot-standard,stop,false,total,16000,end,24707,standard-01-total-1,,27.71,standard-01,61
+45,2026-12-26T18:59:05.755Z,similar_mid,7951,ch04-pilot-standard,stop,false,total,16000,end,8777,standard-01-total-1,,34.49,standard-01,61
+45,2026-12-26T19:01:56.668Z,unrelated_long,5541,ch04-pilot-standard,stop,false,total,16000,end,24663,standard-01-total-1,,24.23,standard-01,61
+45,2026-12-26T18:59:41.604Z,short,14293,ch04-pilot-standard,stop,true,total,16000,middle,2647,standard-01-total-2,,58.39,standard-01,45
+45,2026-12-26T19:01:10.205Z,similar_long,10669,ch04-pilot-standard,stop,true,total,16000,middle,24707,standard-01-total-2,,45.01,standard-01,45
+60,2026-12-26T19:00:41.280Z,similar_long_moved,5611,ch04-pilot-standard,stop,false,total,16000,middle,24707,standard-01-total-2,,27.71,standard-01,45
+45,2026-12-26T18:59:05.755Z,similar_mid,7951,ch04-pilot-standard,stop,true,total,16000,middle,8777,standard-01-total-2,,34.49,standard-01,45
+45,2026-12-26T19:01:56.668Z,unrelated_long,5541,ch04-pilot-standard,stop,true,total,16000,middle,24663,standard-01-total-2,,24.23,standard-01,45
+Red Canyon Gear,2026-12-26T19:05:42.292Z,short,9135,ch04-pilot-standard,stop,false,cheapest,16000,end,2575,standard-02-cheapest-1,,39.89,standard-02,Timber Creek Sports
+Red Canyon Gear,2026-12-26T19:02:22.903Z,similar_long,7372,ch04-pilot-standard,stop,false,cheapest,16000,end,24785,standard-02-cheapest-1,,31.46,standard-02,Timber Creek Sports
+Timber Creek Sports,2026-12-26T19:02:55.953Z,similar_long_moved,9580,ch04-pilot-standard,stop,true,cheapest,16000,end,24785,standard-02-cheapest-1,,41.41,standard-02,Timber Creek Sports
+Red Canyon Gear,2026-12-26T19:05:07.785Z,similar_mid,7516,ch04-pilot-standard,stop,false,cheapest,16000,end,8670,standard-02-cheapest-1,,33.15,standard-02,Timber Creek Sports
+Timber Creek Sports,2026-12-26T19:03:38.703Z,unrelated_long,6726,ch04-pilot-standard,stop,true,cheapest,16000,end,24827,standard-02-cheapest-1,,27.59,standard-02,Timber Creek Sports
+Red Canyon Gear,2026-12-26T19:05:42.292Z,short,9135,ch04-pilot-standard,stop,false,cheapest,16000,middle,2575,standard-02-cheapest-2,,39.89,standard-02,Granite Lake Sports
+Red Canyon Gear,2026-12-26T19:02:22.903Z,similar_long,7372,ch04-pilot-standard,stop,false,cheapest,16000,middle,24785,standard-02-cheapest-2,,31.46,standard-02,Granite Lake Sports
+Red Canyon Gear,2026-12-26T19:02:55.953Z,similar_long_moved,9580,ch04-pilot-standard,stop,false,cheapest,16000,middle,24785,standard-02-cheapest-2,,41.41,standard-02,Granite Lake Sports
+Red Canyon Gear,2026-12-26T19:05:07.785Z,similar_mid,7516,ch04-pilot-standard,stop,false,cheapest,16000,middle,8670,standard-02-cheapest-2,,33.15,standard-02,Granite Lake Sports
+Granite Lake Sports,2026-12-26T19:03:38.703Z,unrelated_long,6726,ch04-pilot-standard,stop,true,cheapest,16000,middle,24827,standard-02-cheapest-2,,27.59,standard-02,Granite Lake Sports
+2,2026-12-26T19:05:42.292Z,short,9135,ch04-pilot-standard,stop,false,count,16000,start,2575,standard-02-count-1,,39.89,standard-02,3
+3,2026-12-26T19:02:22.903Z,similar_long,7372,ch04-pilot-standard,stop,true,count,16000,start,24785,standard-02-count-1,,31.46,standard-02,3
+2,2026-12-26T19:02:55.953Z,similar_long_moved,9580,ch04-pilot-standard,stop,false,count,16000,start,24785,standard-02-count-1,,41.41,standard-02,3
+2,2026-12-26T19:05:07.785Z,similar_mid,7516,ch04-pilot-standard,stop,false,count,16000,start,8670,standard-02-count-1,,33.15,standard-02,3
+3,2026-12-26T19:03:38.703Z,unrelated_long,6726,ch04-pilot-standard,stop,true,count,16000,start,24827,standard-02-count-1,,27.59,standard-02,3
+5,2026-12-26T19:05:42.292Z,short,9135,ch04-pilot-standard,stop,true,count,16000,middle,2575,standard-02-count-2,,39.89,standard-02,5
+3,2026-12-26T19:02:22.903Z,similar_long,7372,ch04-pilot-standard,stop,false,count,16000,middle,24785,standard-02-count-2,,31.46,standard-02,5
+4,2026-12-26T19:02:55.953Z,similar_long_moved,9580,ch04-pilot-standard,stop,false,count,16000,middle,24785,standard-02-count-2,,41.41,standard-02,5
+4,2026-12-26T19:05:07.785Z,similar_mid,7516,ch04-pilot-standard,stop,false,count,16000,middle,8670,standard-02-count-2,,33.15,standard-02,5
+5,2026-12-26T19:03:38.703Z,unrelated_long,6726,ch04-pilot-standard,stop,true,count,16000,middle,24827,standard-02-count-2,,27.59,standard-02,5
+2025-12-29,2026-12-26T19:05:42.292Z,short,9135,ch04-pilot-standard,stop,true,deadline,16000,start,2575,standard-02-deadline-1,,39.89,standard-02,2025-12-29
+2025-11-13,2026-12-26T19:02:22.903Z,similar_long,7372,ch04-pilot-standard,stop,false,deadline,16000,start,24785,standard-02-deadline-1,,31.46,standard-02,2025-12-29
+2025-12-29,2026-12-26T19:02:55.953Z,similar_long_moved,9580,ch04-pilot-standard,stop,true,deadline,16000,start,24785,standard-02-deadline-1,,41.41,standard-02,2025-12-29
+2025-12-29,2026-12-26T19:05:07.785Z,similar_mid,7516,ch04-pilot-standard,stop,true,deadline,16000,start,8670,standard-02-deadline-1,,33.15,standard-02,2025-12-29
+2025-12-29,2026-12-26T19:03:38.703Z,unrelated_long,6726,ch04-pilot-standard,stop,true,deadline,16000,start,24827,standard-02-deadline-1,,27.59,standard-02,2025-12-29
+2026-07-18,2026-12-26T19:05:42.292Z,short,9135,ch04-pilot-standard,stop,true,deadline,16000,middle,2575,standard-02-deadline-2,,39.89,standard-02,2026-07-18
+2026-07-18,2026-12-26T19:02:22.903Z,similar_long,7372,ch04-pilot-standard,stop,true,deadline,16000,middle,24785,standard-02-deadline-2,,31.46,standard-02,2026-07-18
+2026-07-05,2026-12-26T19:02:55.953Z,similar_long_moved,9580,ch04-pilot-standard,stop,false,deadline,16000,middle,24785,standard-02-deadline-2,,41.41,standard-02,2026-07-18
+2026-07-18,2026-12-26T19:05:07.785Z,similar_mid,7516,ch04-pilot-standard,stop,true,deadline,16000,middle,8670,standard-02-deadline-2,,33.15,standard-02,2026-07-18
+2026-07-18,2026-12-26T19:03:38.703Z,unrelated_long,6726,ch04-pilot-standard,stop,true,deadline,16000,middle,24827,standard-02-deadline-2,,27.59,standard-02,2026-07-18
+26,2026-12-26T19:05:42.292Z,short,9135,ch04-pilot-standard,stop,true,difference,16000,start,2575,standard-02-difference-1,,39.89,standard-02,26
+28,2026-12-26T19:02:22.903Z,similar_long,7372,ch04-pilot-standard,stop,false,difference,16000,start,24785,standard-02-difference-1,,31.46,standard-02,26
+17,2026-12-26T19:02:55.953Z,similar_long_moved,9580,ch04-pilot-standard,stop,false,difference,16000,start,24785,standard-02-difference-1,,41.41,standard-02,26
+26,2026-12-26T19:05:07.785Z,similar_mid,7516,ch04-pilot-standard,stop,true,difference,16000,start,8670,standard-02-difference-1,,33.15,standard-02,26
+29,2026-12-26T19:03:38.703Z,unrelated_long,6726,ch04-pilot-standard,stop,false,difference,16000,start,24827,standard-02-difference-1,,27.59,standard-02,26
+7,2026-12-26T19:05:42.292Z,short,9135,ch04-pilot-standard,stop,false,difference,16000,middle,2575,standard-02-difference-2,,39.89,standard-02,6
+11,2026-12-26T19:02:22.903Z,similar_long,7372,ch04-pilot-standard,stop,false,difference,16000,middle,24785,standard-02-difference-2,,31.46,standard-02,6
+1,2026-12-26T19:02:55.953Z,similar_long_moved,9580,ch04-pilot-standard,stop,false,difference,16000,middle,24785,standard-02-difference-2,,41.41,standard-02,6
+2,2026-12-26T19:05:07.785Z,similar_mid,7516,ch04-pilot-standard,stop,false,difference,16000,middle,8670,standard-02-difference-2,,33.15,standard-02,6
+2,2026-12-26T19:03:38.703Z,unrelated_long,6726,ch04-pilot-standard,stop,false,difference,16000,middle,24827,standard-02-difference-2,,27.59,standard-02,6
+27,2026-12-26T19:05:42.292Z,short,9135,ch04-pilot-standard,stop,true,in_force,16000,end,2575,standard-02-in_force-1,,39.89,standard-02,27
+10,2026-12-26T19:02:22.903Z,similar_long,7372,ch04-pilot-standard,stop,false,in_force,16000,end,24785,standard-02-in_force-1,,31.46,standard-02,27
+27,2026-12-26T19:02:55.953Z,similar_long_moved,9580,ch04-pilot-standard,stop,true,in_force,16000,end,24785,standard-02-in_force-1,,41.41,standard-02,27
+27,2026-12-26T19:05:07.785Z,similar_mid,7516,ch04-pilot-standard,stop,true,in_force,16000,end,8670,standard-02-in_force-1,,33.15,standard-02,27
+27,2026-12-26T19:03:38.703Z,unrelated_long,6726,ch04-pilot-standard,stop,true,in_force,16000,end,24827,standard-02-in_force-1,,27.59,standard-02,27
+7,2026-12-26T19:05:42.292Z,short,9135,ch04-pilot-standard,stop,true,in_force,16000,middle,2575,standard-02-in_force-2,,39.89,standard-02,7
+36,2026-12-26T19:02:22.903Z,similar_long,7372,ch04-pilot-standard,stop,false,in_force,16000,middle,24785,standard-02-in_force-2,,31.46,standard-02,7
+27,2026-12-26T19:02:55.953Z,similar_long_moved,9580,ch04-pilot-standard,stop,false,in_force,16000,middle,24785,standard-02-in_force-2,,41.41,standard-02,7
+7,2026-12-26T19:05:07.785Z,similar_mid,7516,ch04-pilot-standard,stop,true,in_force,16000,middle,8670,standard-02-in_force-2,,33.15,standard-02,7
+7,2026-12-26T19:03:38.703Z,unrelated_long,6726,ch04-pilot-standard,stop,true,in_force,16000,middle,24827,standard-02-in_force-2,,27.59,standard-02,7
+50,2026-12-26T19:05:42.292Z,short,9135,ch04-pilot-standard,stop,false,total,16000,end,2575,standard-02-total-1,,39.89,standard-02,51
+25,2026-12-26T19:02:22.903Z,similar_long,7372,ch04-pilot-standard,stop,false,total,16000,end,24785,standard-02-total-1,,31.46,standard-02,51
+15,2026-12-26T19:02:55.953Z,similar_long_moved,9580,ch04-pilot-standard,stop,false,total,16000,end,24785,standard-02-total-1,,41.41,standard-02,51
+26,2026-12-26T19:05:07.785Z,similar_mid,7516,ch04-pilot-standard,stop,false,total,16000,end,8670,standard-02-total-1,,33.15,standard-02,51
+26,2026-12-26T19:03:38.703Z,unrelated_long,6726,ch04-pilot-standard,stop,false,total,16000,end,24827,standard-02-total-1,,27.59,standard-02,51
+37,2026-12-26T19:05:42.292Z,short,9135,ch04-pilot-standard,stop,true,total,16000,middle,2575,standard-02-total-2,,39.89,standard-02,37
+37,2026-12-26T19:02:22.903Z,similar_long,7372,ch04-pilot-standard,stop,true,total,16000,middle,24785,standard-02-total-2,,31.46,standard-02,37
+37,2026-12-26T19:02:55.953Z,similar_long_moved,9580,ch04-pilot-standard,stop,true,total,16000,middle,24785,standard-02-total-2,,41.41,standard-02,37
+37,2026-12-26T19:05:07.785Z,similar_mid,7516,ch04-pilot-standard,stop,true,total,16000,middle,8670,standard-02-total-2,,33.15,standard-02,37
+37,2026-12-26T19:03:38.703Z,unrelated_long,6726,ch04-pilot-standard,stop,true,total,16000,middle,24827,standard-02-total-2,,27.59,standard-02,37

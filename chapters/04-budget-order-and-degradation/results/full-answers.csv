@@ -1,0 +1,721 @@
+answer,answered_at,arm,completion_tokens,experiment,finish_reason,is_correct,kind,max_tokens,position,prompt_tokens,question_id,reasoning_tokens,seconds,task_id,truth
+Aspen Grove Gear,2026-12-26T19:12:01.370Z,short,6391,ch04-full-standard,stop,true,cheapest,16000,start,2680,standard-101-cheapest-1,,26.09,standard-101,Aspen Grove Gear
+Aspen Grove Gear,2026-12-26T19:13:09.795Z,similar_long,14483,ch04-full-standard,stop,true,cheapest,16000,start,24673,standard-101-cheapest-1,,62.06,standard-101,Aspen Grove Gear
+Timber Creek Sports,2026-12-26T19:12:29.323Z,similar_long_moved,8520,ch04-full-standard,stop,false,cheapest,16000,start,24697,standard-101-cheapest-1,,39.14,standard-101,Aspen Grove Gear
+Aspen Grove Gear,2026-12-26T19:11:33.555Z,similar_mid,6500,ch04-full-standard,stop,true,cheapest,16000,start,8642,standard-101-cheapest-1,,26.49,standard-101,Aspen Grove Gear
+Aspen Grove Gear,2026-12-26T19:14:13.189Z,unrelated_long,8293,ch04-full-standard,stop,true,cheapest,16000,start,24615,standard-101-cheapest-1,,36.36,standard-101,Aspen Grove Gear
+Copper Trail Supply,2026-12-26T19:12:01.370Z,short,6391,ch04-full-standard,stop,true,cheapest,16000,middle,2680,standard-101-cheapest-2,,26.09,standard-101,Copper Trail Supply
+Copper Trail Supply,2026-12-26T19:13:09.795Z,similar_long,14483,ch04-full-standard,stop,true,cheapest,16000,middle,24673,standard-101-cheapest-2,,62.06,standard-101,Copper Trail Supply
+Copper Trail Supply,2026-12-26T19:12:29.323Z,similar_long_moved,8520,ch04-full-standard,stop,true,cheapest,16000,middle,24697,standard-101-cheapest-2,,39.14,standard-101,Copper Trail Supply
+Copper Trail Supply,2026-12-26T19:11:33.555Z,similar_mid,6500,ch04-full-standard,stop,true,cheapest,16000,middle,8642,standard-101-cheapest-2,,26.49,standard-101,Copper Trail Supply
+Copper Trail Supply,2026-12-26T19:14:13.189Z,unrelated_long,8293,ch04-full-standard,stop,true,cheapest,16000,middle,24615,standard-101-cheapest-2,,36.36,standard-101,Copper Trail Supply
+3,2026-12-26T19:12:01.370Z,short,6391,ch04-full-standard,stop,false,count,16000,start,2680,standard-101-count-1,,26.09,standard-101,4
+3,2026-12-26T19:13:09.795Z,similar_long,14483,ch04-full-standard,stop,false,count,16000,start,24673,standard-101-count-1,,62.06,standard-101,4
+2,2026-12-26T19:12:29.323Z,similar_long_moved,8520,ch04-full-standard,stop,false,count,16000,start,24697,standard-101-count-1,,39.14,standard-101,4
+3,2026-12-26T19:11:33.555Z,similar_mid,6500,ch04-full-standard,stop,false,count,16000,start,8642,standard-101-count-1,,26.49,standard-101,4
+4,2026-12-26T19:14:13.189Z,unrelated_long,8293,ch04-full-standard,stop,true,count,16000,start,24615,standard-101-count-1,,36.36,standard-101,4
+5,2026-12-26T19:12:01.370Z,short,6391,ch04-full-standard,stop,true,count,16000,middle,2680,standard-101-count-2,,26.09,standard-101,5
+1,2026-12-26T19:13:09.795Z,similar_long,14483,ch04-full-standard,stop,false,count,16000,middle,24673,standard-101-count-2,,62.06,standard-101,5
+1,2026-12-26T19:12:29.323Z,similar_long_moved,8520,ch04-full-standard,stop,false,count,16000,middle,24697,standard-101-count-2,,39.14,standard-101,5
+3,2026-12-26T19:11:33.555Z,similar_mid,6500,ch04-full-standard,stop,false,count,16000,middle,8642,standard-101-count-2,,26.49,standard-101,5
+4,2026-12-26T19:14:13.189Z,unrelated_long,8293,ch04-full-standard,stop,false,count,16000,middle,24615,standard-101-count-2,,36.36,standard-101,5
+2025-10-26,2026-12-26T19:12:01.370Z,short,6391,ch04-full-standard,stop,true,deadline,16000,end,2680,standard-101-deadline-1,,26.09,standard-101,2025-10-26
+2025-10-26,2026-12-26T19:13:09.795Z,similar_long,14483,ch04-full-standard,stop,true,deadline,16000,end,24673,standard-101-deadline-1,,62.06,standard-101,2025-10-26
+2025-10-14,2026-12-26T19:12:29.323Z,similar_long_moved,8520,ch04-full-standard,stop,false,deadline,16000,end,24697,standard-101-deadline-1,,39.14,standard-101,2025-10-26
+2025-10-26,2026-12-26T19:11:33.555Z,similar_mid,6500,ch04-full-standard,stop,true,deadline,16000,end,8642,standard-101-deadline-1,,26.49,standard-101,2025-10-26
+2025-10-26,2026-12-26T19:14:13.189Z,unrelated_long,8293,ch04-full-standard,stop,true,deadline,16000,end,24615,standard-101-deadline-1,,36.36,standard-101,2025-10-26
+2025-06-20,2026-12-26T19:12:01.370Z,short,6391,ch04-full-standard,stop,true,deadline,16000,middle,2680,standard-101-deadline-2,,26.09,standard-101,2025-06-20
+2025-06-20,2026-12-26T19:13:09.795Z,similar_long,14483,ch04-full-standard,stop,true,deadline,16000,middle,24673,standard-101-deadline-2,,62.06,standard-101,2025-06-20
+2025-06-20,2026-12-26T19:12:29.323Z,similar_long_moved,8520,ch04-full-standard,stop,true,deadline,16000,middle,24697,standard-101-deadline-2,,39.14,standard-101,2025-06-20
+2025-06-20,2026-12-26T19:11:33.555Z,similar_mid,6500,ch04-full-standard,stop,true,deadline,16000,middle,8642,standard-101-deadline-2,,26.49,standard-101,2025-06-20
+2025-06-20,2026-12-26T19:14:13.189Z,unrelated_long,8293,ch04-full-standard,stop,true,deadline,16000,middle,24615,standard-101-deadline-2,,36.36,standard-101,2025-06-20
+10,2026-12-26T19:12:01.370Z,short,6391,ch04-full-standard,stop,true,difference,16000,end,2680,standard-101-difference-1,,26.09,standard-101,10
+16,2026-12-26T19:13:09.795Z,similar_long,14483,ch04-full-standard,stop,false,difference,16000,end,24673,standard-101-difference-1,,62.06,standard-101,10
+19,2026-12-26T19:12:29.323Z,similar_long_moved,8520,ch04-full-standard,stop,false,difference,16000,end,24697,standard-101-difference-1,,39.14,standard-101,10
+16,2026-12-26T19:11:33.555Z,similar_mid,6500,ch04-full-standard,stop,false,difference,16000,end,8642,standard-101-difference-1,,26.49,standard-101,10
+25,2026-12-26T19:14:13.189Z,unrelated_long,8293,ch04-full-standard,stop,false,difference,16000,end,24615,standard-101-difference-1,,36.36,standard-101,10
+16,2026-12-26T19:12:01.370Z,short,6391,ch04-full-standard,stop,true,difference,16000,middle,2680,standard-101-difference-2,,26.09,standard-101,16
+56,2026-12-26T19:13:09.795Z,similar_long,14483,ch04-full-standard,stop,false,difference,16000,middle,24673,standard-101-difference-2,,62.06,standard-101,16
+31,2026-12-26T19:12:29.323Z,similar_long_moved,8520,ch04-full-standard,stop,false,difference,16000,middle,24697,standard-101-difference-2,,39.14,standard-101,16
+1,2026-12-26T19:11:33.555Z,similar_mid,6500,ch04-full-standard,stop,false,difference,16000,middle,8642,standard-101-difference-2,,26.49,standard-101,16
+16,2026-12-26T19:14:13.189Z,unrelated_long,8293,ch04-full-standard,stop,true,difference,16000,middle,24615,standard-101-difference-2,,36.36,standard-101,16
+55,2026-12-26T19:12:01.370Z,short,6391,ch04-full-standard,stop,false,in_force,16000,start,2680,standard-101-in_force-1,,26.09,standard-101,34
+30,2026-12-26T19:13:09.795Z,similar_long,14483,ch04-full-standard,stop,false,in_force,16000,start,24673,standard-101-in_force-1,,62.06,standard-101,34
+34,2026-12-26T19:12:29.323Z,similar_long_moved,8520,ch04-full-standard,stop,true,in_force,16000,start,24697,standard-101-in_force-1,,39.14,standard-101,34
+30,2026-12-26T19:11:33.555Z,similar_mid,6500,ch04-full-standard,stop,false,in_force,16000,start,8642,standard-101-in_force-1,,26.49,standard-101,34
+34,2026-12-26T19:14:13.189Z,unrelated_long,8293,ch04-full-standard,stop,true,in_force,16000,start,24615,standard-101-in_force-1,,36.36,standard-101,34
+11,2026-12-26T19:12:01.370Z,short,6391,ch04-full-standard,stop,true,in_force,16000,middle,2680,standard-101-in_force-2,,26.09,standard-101,11
+21,2026-12-26T19:13:09.795Z,similar_long,14483,ch04-full-standard,stop,false,in_force,16000,middle,24673,standard-101-in_force-2,,62.06,standard-101,11
+21,2026-12-26T19:12:29.323Z,similar_long_moved,8520,ch04-full-standard,stop,false,in_force,16000,middle,24697,standard-101-in_force-2,,39.14,standard-101,11
+11,2026-12-26T19:11:33.555Z,similar_mid,6500,ch04-full-standard,stop,true,in_force,16000,middle,8642,standard-101-in_force-2,,26.49,standard-101,11
+11,2026-12-26T19:14:13.189Z,unrelated_long,8293,ch04-full-standard,stop,true,in_force,16000,middle,24615,standard-101-in_force-2,,36.36,standard-101,11
+48,2026-12-26T19:12:01.370Z,short,6391,ch04-full-standard,stop,false,total,16000,end,2680,standard-101-total-1,,26.09,standard-101,30
+67,2026-12-26T19:13:09.795Z,similar_long,14483,ch04-full-standard,stop,false,total,16000,end,24673,standard-101-total-1,,62.06,standard-101,30
+53,2026-12-26T19:12:29.323Z,similar_long_moved,8520,ch04-full-standard,stop,false,total,16000,end,24697,standard-101-total-1,,39.14,standard-101,30
+48,2026-12-26T19:11:33.555Z,similar_mid,6500,ch04-full-standard,stop,false,total,16000,end,8642,standard-101-total-1,,26.49,standard-101,30
+14,2026-12-26T19:14:13.189Z,unrelated_long,8293,ch04-full-standard,stop,false,total,16000,end,24615,standard-101-total-1,,36.36,standard-101,30
+39,2026-12-26T19:12:01.370Z,short,6391,ch04-full-standard,stop,false,total,16000,middle,2680,standard-101-total-2,,26.09,standard-101,43
+39,2026-12-26T19:13:09.795Z,similar_long,14483,ch04-full-standard,stop,false,total,16000,middle,24673,standard-101-total-2,,62.06,standard-101,43
+39,2026-12-26T19:12:29.323Z,similar_long_moved,8520,ch04-full-standard,stop,false,total,16000,middle,24697,standard-101-total-2,,39.14,standard-101,43
+39,2026-12-26T19:11:33.555Z,similar_mid,6500,ch04-full-standard,stop,false,total,16000,middle,8642,standard-101-total-2,,26.49,standard-101,43
+21,2026-12-26T19:14:13.189Z,unrelated_long,8293,ch04-full-standard,stop,false,total,16000,middle,24615,standard-101-total-2,,36.36,standard-101,43
+Pine Street Outdoors,2026-12-26T19:20:15.242Z,short,5578,ch04-full-standard,stop,true,cheapest,16000,start,2590,standard-102-cheapest-1,,24.57,standard-102,Pine Street Outdoors
+Pine Street Outdoors,2026-12-26T19:14:50.935Z,similar_long,9403,ch04-full-standard,stop,true,cheapest,16000,start,24688,standard-102-cheapest-1,,42.23,standard-102,Pine Street Outdoors
+Birch & Pine,2026-12-26T19:17:35.039Z,similar_long_moved,8555,ch04-full-standard,stop,false,cheapest,16000,start,24713,standard-102-cheapest-1,,37.28,standard-102,Pine Street Outdoors
+Pine Street Outdoors,2026-12-26T19:18:48.548Z,similar_mid,6473,ch04-full-standard,stop,true,cheapest,16000,start,8751,standard-102-cheapest-1,,25.3,standard-102,Pine Street Outdoors
+Pine Street Outdoors,2026-12-26T19:18:13.579Z,unrelated_long,7427,ch04-full-standard,stop,true,cheapest,16000,start,24623,standard-102-cheapest-1,,33.57,standard-102,Pine Street Outdoors
+Northgate Outdoors,2026-12-26T19:20:15.242Z,short,5578,ch04-full-standard,stop,false,cheapest,16000,middle,2590,standard-102-cheapest-2,,24.57,standard-102,Foxglove Outdoors
+Foxglove Outdoors,2026-12-26T19:14:50.935Z,similar_long,9403,ch04-full-standard,stop,true,cheapest,16000,middle,24688,standard-102-cheapest-2,,42.23,standard-102,Foxglove Outdoors
+Foxglove Outdoors,2026-12-26T19:17:35.039Z,similar_long_moved,8555,ch04-full-standard,stop,true,cheapest,16000,middle,24713,standard-102-cheapest-2,,37.28,standard-102,Foxglove Outdoors
+Foxglove Outdoors,2026-12-26T19:18:48.548Z,similar_mid,6473,ch04-full-standard,stop,true,cheapest,16000,middle,8751,standard-102-cheapest-2,,25.3,standard-102,Foxglove Outdoors
+Foxglove Outdoors,2026-12-26T19:18:13.579Z,unrelated_long,7427,ch04-full-standard,stop,true,cheapest,16000,middle,24623,standard-102-cheapest-2,,33.57,standard-102,Foxglove Outdoors
+4,2026-12-26T19:20:15.242Z,short,5578,ch04-full-standard,stop,false,count,16000,start,2590,standard-102-count-1,,24.57,standard-102,5
+3,2026-12-26T19:14:50.935Z,similar_long,9403,ch04-full-standard,stop,false,count,16000,start,24688,standard-102-count-1,,42.23,standard-102,5
+2,2026-12-26T19:17:35.039Z,similar_long_moved,8555,ch04-full-standard,stop,false,count,16000,start,24713,standard-102-count-1,,37.28,standard-102,5
+1,2026-12-26T19:18:48.548Z,similar_mid,6473,ch04-full-standard,stop,false,count,16000,start,8751,standard-102-count-1,,25.3,standard-102,5
+4,2026-12-26T19:18:13.579Z,unrelated_long,7427,ch04-full-standard,stop,false,count,16000,start,24623,standard-102-count-1,,33.57,standard-102,5
+4,2026-12-26T19:20:15.242Z,short,5578,ch04-full-standard,stop,true,count,16000,middle,2590,standard-102-count-2,,24.57,standard-102,4
+3,2026-12-26T19:14:50.935Z,similar_long,9403,ch04-full-standard,stop,false,count,16000,middle,24688,standard-102-count-2,,42.23,standard-102,4
+2,2026-12-26T19:17:35.039Z,similar_long_moved,8555,ch04-full-standard,stop,false,count,16000,middle,24713,standard-102-count-2,,37.28,standard-102,4
+2,2026-12-26T19:18:48.548Z,similar_mid,6473,ch04-full-standard,stop,false,count,16000,middle,8751,standard-102-count-2,,25.3,standard-102,4
+4,2026-12-26T19:18:13.579Z,unrelated_long,7427,ch04-full-standard,stop,true,count,16000,middle,24623,standard-102-count-2,,33.57,standard-102,4
+2025-10-15,2026-12-26T19:20:15.242Z,short,5578,ch04-full-standard,stop,true,deadline,16000,start,2590,standard-102-deadline-1,,24.57,standard-102,2025-10-15
+2025-10-15,2026-12-26T19:14:50.935Z,similar_long,9403,ch04-full-standard,stop,true,deadline,16000,start,24688,standard-102-deadline-1,,42.23,standard-102,2025-10-15
+Granite Peak Gear,2026-12-26T19:17:35.039Z,similar_long_moved,8555,ch04-full-standard,stop,false,deadline,16000,start,24713,standard-102-deadline-1,,37.28,standard-102,2025-10-15
+2025-10-15,2026-12-26T19:18:48.548Z,similar_mid,6473,ch04-full-standard,stop,true,deadline,16000,start,8751,standard-102-deadline-1,,25.3,standard-102,2025-10-15
+2025-10-15,2026-12-26T19:18:13.579Z,unrelated_long,7427,ch04-full-standard,stop,true,deadline,16000,start,24623,standard-102-deadline-1,,33.57,standard-102,2025-10-15
+2026-08-03,2026-12-26T19:20:15.242Z,short,5578,ch04-full-standard,stop,true,deadline,16000,middle,2590,standard-102-deadline-2,,24.57,standard-102,2026-08-03
+2026-08-03,2026-12-26T19:14:50.935Z,similar_long,9403,ch04-full-standard,stop,true,deadline,16000,middle,24688,standard-102-deadline-2,,42.23,standard-102,2026-08-03
+2026-08-03,2026-12-26T19:17:35.039Z,similar_long_moved,8555,ch04-full-standard,stop,true,deadline,16000,middle,24713,standard-102-deadline-2,,37.28,standard-102,2026-08-03
+2026-06-27,2026-12-26T19:18:48.548Z,similar_mid,6473,ch04-full-standard,stop,false,deadline,16000,middle,8751,standard-102-deadline-2,,25.3,standard-102,2026-08-03
+2026-08-03,2026-12-26T19:18:13.579Z,unrelated_long,7427,ch04-full-standard,stop,true,deadline,16000,middle,24623,standard-102-deadline-2,,33.57,standard-102,2026-08-03
+5,2026-12-26T19:20:15.242Z,short,5578,ch04-full-standard,stop,true,difference,16000,end,2590,standard-102-difference-1,,24.57,standard-102,5
+16,2026-12-26T19:14:50.935Z,similar_long,9403,ch04-full-standard,stop,false,difference,16000,end,24688,standard-102-difference-1,,42.23,standard-102,5
+5,2026-12-26T19:17:35.039Z,similar_long_moved,8555,ch04-full-standard,stop,true,difference,16000,end,24713,standard-102-difference-1,,37.28,standard-102,5
+5,2026-12-26T19:18:48.548Z,similar_mid,6473,ch04-full-standard,stop,true,difference,16000,end,8751,standard-102-difference-1,,25.3,standard-102,5
+1,2026-12-26T19:18:13.579Z,unrelated_long,7427,ch04-full-standard,stop,false,difference,16000,end,24623,standard-102-difference-1,,33.57,standard-102,5
+13,2026-12-26T19:20:15.242Z,short,5578,ch04-full-standard,stop,true,difference,16000,middle,2590,standard-102-difference-2,,24.57,standard-102,13
+13,2026-12-26T19:14:50.935Z,similar_long,9403,ch04-full-standard,stop,true,difference,16000,middle,24688,standard-102-difference-2,,42.23,standard-102,13
+13,2026-12-26T19:17:35.039Z,similar_long_moved,8555,ch04-full-standard,stop,true,difference,16000,middle,24713,standard-102-difference-2,,37.28,standard-102,13
+13,2026-12-26T19:18:48.548Z,similar_mid,6473,ch04-full-standard,stop,true,difference,16000,middle,8751,standard-102-difference-2,,25.3,standard-102,13
+26,2026-12-26T19:18:13.579Z,unrelated_long,7427,ch04-full-standard,stop,false,difference,16000,middle,24623,standard-102-difference-2,,33.57,standard-102,13
+24,2026-12-26T19:20:15.242Z,short,5578,ch04-full-standard,stop,true,in_force,16000,end,2590,standard-102-in_force-1,,24.57,standard-102,24
+14,2026-12-26T19:14:50.935Z,similar_long,9403,ch04-full-standard,stop,false,in_force,16000,end,24688,standard-102-in_force-1,,42.23,standard-102,24
+14,2026-12-26T19:17:35.039Z,similar_long_moved,8555,ch04-full-standard,stop,false,in_force,16000,end,24713,standard-102-in_force-1,,37.28,standard-102,24
+16,2026-12-26T19:18:48.548Z,similar_mid,6473,ch04-full-standard,stop,false,in_force,16000,end,8751,standard-102-in_force-1,,25.3,standard-102,24
+14,2026-12-26T19:18:13.579Z,unrelated_long,7427,ch04-full-standard,stop,false,in_force,16000,end,24623,standard-102-in_force-1,,33.57,standard-102,24
+5,2026-12-26T19:20:15.242Z,short,5578,ch04-full-standard,stop,true,in_force,16000,middle,2590,standard-102-in_force-2,,24.57,standard-102,5
+5,2026-12-26T19:14:50.935Z,similar_long,9403,ch04-full-standard,stop,true,in_force,16000,middle,24688,standard-102-in_force-2,,42.23,standard-102,5
+5,2026-12-26T19:17:35.039Z,similar_long_moved,8555,ch04-full-standard,stop,true,in_force,16000,middle,24713,standard-102-in_force-2,,37.28,standard-102,5
+5,2026-12-26T19:18:48.548Z,similar_mid,6473,ch04-full-standard,stop,true,in_force,16000,middle,8751,standard-102-in_force-2,,25.3,standard-102,5
+5,2026-12-26T19:18:13.579Z,unrelated_long,7427,ch04-full-standard,stop,true,in_force,16000,middle,24623,standard-102-in_force-2,,33.57,standard-102,5
+44,2026-12-26T19:20:15.242Z,short,5578,ch04-full-standard,stop,true,total,16000,end,2590,standard-102-total-1,,24.57,standard-102,44
+33,2026-12-26T19:14:50.935Z,similar_long,9403,ch04-full-standard,stop,false,total,16000,end,24688,standard-102-total-1,,42.23,standard-102,44
+35,2026-12-26T19:17:35.039Z,similar_long_moved,8555,ch04-full-standard,stop,false,total,16000,end,24713,standard-102-total-1,,37.28,standard-102,44
+35,2026-12-26T19:18:48.548Z,similar_mid,6473,ch04-full-standard,stop,false,total,16000,end,8751,standard-102-total-1,,25.3,standard-102,44
+23,2026-12-26T19:18:13.579Z,unrelated_long,7427,ch04-full-standard,stop,false,total,16000,end,24623,standard-102-total-1,,33.57,standard-102,44
+42,2026-12-26T19:20:15.242Z,short,5578,ch04-full-standard,stop,false,total,16000,middle,2590,standard-102-total-2,,24.57,standard-102,59
+36,2026-12-26T19:14:50.935Z,similar_long,9403,ch04-full-standard,stop,false,total,16000,middle,24688,standard-102-total-2,,42.23,standard-102,59
+42,2026-12-26T19:17:35.039Z,similar_long_moved,8555,ch04-full-standard,stop,false,total,16000,middle,24713,standard-102-total-2,,37.28,standard-102,59
+59,2026-12-26T19:18:48.548Z,similar_mid,6473,ch04-full-standard,stop,true,total,16000,middle,8751,standard-102-total-2,,25.3,standard-102,59
+36,2026-12-26T19:18:13.579Z,unrelated_long,7427,ch04-full-standard,stop,false,total,16000,middle,24623,standard-102-total-2,,33.57,standard-102,59
+Eagle Pass Gear,2026-12-26T19:20:41.124Z,short,4866,ch04-full-standard,stop,true,cheapest,16000,end,2464,standard-103-cheapest-1,,22.0,standard-103,Eagle Pass Gear
+Willow Creek Outdoors,2026-12-26T19:21:04.570Z,similar_long,9912,ch04-full-standard,stop,false,cheapest,16000,end,24809,standard-103-cheapest-1,,40.63,standard-103,Eagle Pass Gear
+Eagle Pass Gear,2026-12-26T19:21:46.834Z,similar_long_moved,7731,ch04-full-standard,stop,true,cheapest,16000,end,24833,standard-103-cheapest-1,,31.86,standard-103,Eagle Pass Gear
+Eagle Pass Gear,2026-12-26T19:22:20.046Z,similar_mid,5807,ch04-full-standard,stop,true,cheapest,16000,end,8756,standard-103-cheapest-1,,23.55,standard-103,Eagle Pass Gear
+Eagle Pass Gear,2026-12-26T19:22:44.929Z,unrelated_long,4322,ch04-full-standard,stop,true,cheapest,16000,end,24602,standard-103-cheapest-1,,18.05,standard-103,Eagle Pass Gear
+Silver Creek Supply,2026-12-26T19:20:41.124Z,short,4866,ch04-full-standard,stop,true,cheapest,16000,middle,2464,standard-103-cheapest-2,,22.0,standard-103,Silver Creek Supply
+Silver Creek Supply,2026-12-26T19:21:04.570Z,similar_long,9912,ch04-full-standard,stop,true,cheapest,16000,middle,24809,standard-103-cheapest-2,,40.63,standard-103,Silver Creek Supply
+Silver Creek Supply,2026-12-26T19:21:46.834Z,similar_long_moved,7731,ch04-full-standard,stop,true,cheapest,16000,middle,24833,standard-103-cheapest-2,,31.86,standard-103,Silver Creek Supply
+Silver Creek Supply,2026-12-26T19:22:20.046Z,similar_mid,5807,ch04-full-standard,stop,true,cheapest,16000,middle,8756,standard-103-cheapest-2,,23.55,standard-103,Silver Creek Supply
+Silver Creek Supply,2026-12-26T19:22:44.929Z,unrelated_long,4322,ch04-full-standard,stop,true,cheapest,16000,middle,24602,standard-103-cheapest-2,,18.05,standard-103,Silver Creek Supply
+3,2026-12-26T19:20:41.124Z,short,4866,ch04-full-standard,stop,false,count,16000,start,2464,standard-103-count-1,,22.0,standard-103,4
+3,2026-12-26T19:21:04.570Z,similar_long,9912,ch04-full-standard,stop,false,count,16000,start,24809,standard-103-count-1,,40.63,standard-103,4
+2,2026-12-26T19:21:46.834Z,similar_long_moved,7731,ch04-full-standard,stop,false,count,16000,start,24833,standard-103-count-1,,31.86,standard-103,4
+4,2026-12-26T19:22:20.046Z,similar_mid,5807,ch04-full-standard,stop,true,count,16000,start,8756,standard-103-count-1,,23.55,standard-103,4
+3,2026-12-26T19:22:44.929Z,unrelated_long,4322,ch04-full-standard,stop,false,count,16000,start,24602,standard-103-count-1,,18.05,standard-103,4
+4,2026-12-26T19:20:41.124Z,short,4866,ch04-full-standard,stop,true,count,16000,middle,2464,standard-103-count-2,,22.0,standard-103,4
+2,2026-12-26T19:21:04.570Z,similar_long,9912,ch04-full-standard,stop,false,count,16000,middle,24809,standard-103-count-2,,40.63,standard-103,4
+1,2026-12-26T19:21:46.834Z,similar_long_moved,7731,ch04-full-standard,stop,false,count,16000,middle,24833,standard-103-count-2,,31.86,standard-103,4
+2,2026-12-26T19:22:20.046Z,similar_mid,5807,ch04-full-standard,stop,false,count,16000,middle,8756,standard-103-count-2,,23.55,standard-103,4
+4,2026-12-26T19:22:44.929Z,unrelated_long,4322,ch04-full-standard,stop,true,count,16000,middle,24602,standard-103-count-2,,18.05,standard-103,4
+2025-09-27,2026-12-26T19:20:41.124Z,short,4866,ch04-full-standard,stop,true,deadline,16000,end,2464,standard-103-deadline-1,,22.0,standard-103,2025-09-27
+2025-09-27,2026-12-26T19:21:04.570Z,similar_long,9912,ch04-full-standard,stop,true,deadline,16000,end,24809,standard-103-deadline-1,,40.63,standard-103,2025-09-27
+2025-10-19,2026-12-26T19:21:46.834Z,similar_long_moved,7731,ch04-full-standard,stop,false,deadline,16000,end,24833,standard-103-deadline-1,,31.86,standard-103,2025-09-27
+2025-09-27,2026-12-26T19:22:20.046Z,similar_mid,5807,ch04-full-standard,stop,true,deadline,16000,end,8756,standard-103-deadline-1,,23.55,standard-103,2025-09-27
+2025-09-27,2026-12-26T19:22:44.929Z,unrelated_long,4322,ch04-full-standard,stop,true,deadline,16000,end,24602,standard-103-deadline-1,,18.05,standard-103,2025-09-27
+2025-08-17,2026-12-26T19:20:41.124Z,short,4866,ch04-full-standard,stop,false,deadline,16000,middle,2464,standard-103-deadline-2,,22.0,standard-103,2025-07-13
+2025-08-05,2026-12-26T19:21:04.570Z,similar_long,9912,ch04-full-standard,stop,false,deadline,16000,middle,24809,standard-103-deadline-2,,40.63,standard-103,2025-07-13
+2025-07-11,2026-12-26T19:21:46.834Z,similar_long_moved,7731,ch04-full-standard,stop,false,deadline,16000,middle,24833,standard-103-deadline-2,,31.86,standard-103,2025-07-13
+2025-07-13,2026-12-26T19:22:20.046Z,similar_mid,5807,ch04-full-standard,stop,true,deadline,16000,middle,8756,standard-103-deadline-2,,23.55,standard-103,2025-07-13
+2025-07-13,2026-12-26T19:22:44.929Z,unrelated_long,4322,ch04-full-standard,stop,true,deadline,16000,middle,24602,standard-103-deadline-2,,18.05,standard-103,2025-07-13
+2,2026-12-26T19:20:41.124Z,short,4866,ch04-full-standard,stop,true,difference,16000,end,2464,standard-103-difference-1,,22.0,standard-103,2
+27,2026-12-26T19:21:04.570Z,similar_long,9912,ch04-full-standard,stop,false,difference,16000,end,24809,standard-103-difference-1,,40.63,standard-103,2
+31,2026-12-26T19:21:46.834Z,similar_long_moved,7731,ch04-full-standard,stop,false,difference,16000,end,24833,standard-103-difference-1,,31.86,standard-103,2
+2,2026-12-26T19:22:20.046Z,similar_mid,5807,ch04-full-standard,stop,true,difference,16000,end,8756,standard-103-difference-1,,23.55,standard-103,2
+31,2026-12-26T19:22:44.929Z,unrelated_long,4322,ch04-full-standard,stop,false,difference,16000,end,24602,standard-103-difference-1,,18.05,standard-103,2
+5,2026-12-26T19:20:41.124Z,short,4866,ch04-full-standard,stop,true,difference,16000,middle,2464,standard-103-difference-2,,22.0,standard-103,5
+5,2026-12-26T19:21:04.570Z,similar_long,9912,ch04-full-standard,stop,true,difference,16000,middle,24809,standard-103-difference-2,,40.63,standard-103,5
+3,2026-12-26T19:21:46.834Z,similar_long_moved,7731,ch04-full-standard,stop,false,difference,16000,middle,24833,standard-103-difference-2,,31.86,standard-103,5
+5,2026-12-26T19:22:20.046Z,similar_mid,5807,ch04-full-standard,stop,true,difference,16000,middle,8756,standard-103-difference-2,,23.55,standard-103,5
+5,2026-12-26T19:22:44.929Z,unrelated_long,4322,ch04-full-standard,stop,true,difference,16000,middle,24602,standard-103-difference-2,,18.05,standard-103,5
+21,2026-12-26T19:20:41.124Z,short,4866,ch04-full-standard,stop,true,in_force,16000,start,2464,standard-103-in_force-1,,22.0,standard-103,21
+21,2026-12-26T19:21:04.570Z,similar_long,9912,ch04-full-standard,stop,true,in_force,16000,start,24809,standard-103-in_force-1,,40.63,standard-103,21
+0,2026-12-26T19:21:46.834Z,similar_long_moved,7731,ch04-full-standard,stop,false,in_force,16000,start,24833,standard-103-in_force-1,,31.86,standard-103,21
+21,2026-12-26T19:22:20.046Z,similar_mid,5807,ch04-full-standard,stop,true,in_force,16000,start,8756,standard-103-in_force-1,,23.55,standard-103,21
+21,2026-12-26T19:22:44.929Z,unrelated_long,4322,ch04-full-standard,stop,true,in_force,16000,start,24602,standard-103-in_force-1,,18.05,standard-103,21
+36,2026-12-26T19:20:41.124Z,short,4866,ch04-full-standard,stop,true,in_force,16000,middle,2464,standard-103-in_force-2,,22.0,standard-103,36
+36,2026-12-26T19:21:04.570Z,similar_long,9912,ch04-full-standard,stop,true,in_force,16000,middle,24809,standard-103-in_force-2,,40.63,standard-103,36
+0,2026-12-26T19:21:46.834Z,similar_long_moved,7731,ch04-full-standard,stop,false,in_force,16000,middle,24833,standard-103-in_force-2,,31.86,standard-103,36
+36,2026-12-26T19:22:20.046Z,similar_mid,5807,ch04-full-standard,stop,true,in_force,16000,middle,8756,standard-103-in_force-2,,23.55,standard-103,36
+21,2026-12-26T19:22:44.929Z,unrelated_long,4322,ch04-full-standard,stop,false,in_force,16000,middle,24602,standard-103-in_force-2,,18.05,standard-103,36
+33,2026-12-26T19:20:41.124Z,short,4866,ch04-full-standard,stop,false,total,16000,start,2464,standard-103-total-1,,22.0,standard-103,49
+21,2026-12-26T19:21:04.570Z,similar_long,9912,ch04-full-standard,stop,false,total,16000,start,24809,standard-103-total-1,,40.63,standard-103,49
+12,2026-12-26T19:21:46.834Z,similar_long_moved,7731,ch04-full-standard,stop,false,total,16000,start,24833,standard-103-total-1,,31.86,standard-103,49
+33,2026-12-26T19:22:20.046Z,similar_mid,5807,ch04-full-standard,stop,false,total,16000,start,8756,standard-103-total-1,,23.55,standard-103,49
+35,2026-12-26T19:22:44.929Z,unrelated_long,4322,ch04-full-standard,stop,false,total,16000,start,24602,standard-103-total-1,,18.05,standard-103,49
+16,2026-12-26T19:20:41.124Z,short,4866,ch04-full-standard,stop,true,total,16000,middle,2464,standard-103-total-2,,22.0,standard-103,16
+32,2026-12-26T19:21:04.570Z,similar_long,9912,ch04-full-standard,stop,false,total,16000,middle,24809,standard-103-total-2,,40.63,standard-103,16
+32,2026-12-26T19:21:46.834Z,similar_long_moved,7731,ch04-full-standard,stop,false,total,16000,middle,24833,standard-103-total-2,,31.86,standard-103,16
+26,2026-12-26T19:22:20.046Z,similar_mid,5807,ch04-full-standard,stop,false,total,16000,middle,8756,standard-103-total-2,,23.55,standard-103,16
+32,2026-12-26T19:22:44.929Z,unrelated_long,4322,ch04-full-standard,stop,false,total,16000,middle,24602,standard-103-total-2,,18.05,standard-103,16
+Silver Creek Supply,2026-12-26T19:25:39.356Z,short,5316,ch04-full-standard,stop,true,cheapest,16000,start,2697,standard-104-cheapest-1,,23.79,standard-104,Silver Creek Supply
+Cedar Ridge Gear,2026-12-26T19:28:05.092Z,similar_long,9487,ch04-full-standard,stop,false,cheapest,16000,start,24624,standard-104-cheapest-1,,48.14,standard-104,Silver Creek Supply
+Redwood Trading,2026-12-26T19:24:04.504Z,similar_long_moved,6375,ch04-full-standard,stop,false,cheapest,16000,start,24600,standard-104-cheapest-1,,33.45,standard-104,Silver Creek Supply
+Silver Creek Supply,2026-12-26T19:26:33.312Z,similar_mid,6590,ch04-full-standard,stop,true,cheapest,16000,start,8657,standard-104-cheapest-1,,30.44,standard-104,Silver Creek Supply
+Silver Creek Supply,2026-12-26T19:26:04.476Z,unrelated_long,5692,ch04-full-standard,stop,true,cheapest,16000,start,24636,standard-104-cheapest-1,,27.57,standard-104,Silver Creek Supply
+High Lake Outfitters,2026-12-26T19:25:39.356Z,short,5316,ch04-full-standard,stop,true,cheapest,16000,middle,2697,standard-104-cheapest-2,,23.79,standard-104,High Lake Outfitters
+High Lake Outfitters,2026-12-26T19:28:05.092Z,similar_long,9487,ch04-full-standard,stop,true,cheapest,16000,middle,24624,standard-104-cheapest-2,,48.14,standard-104,High Lake Outfitters
+High Lake Outfitters,2026-12-26T19:24:04.504Z,similar_long_moved,6375,ch04-full-standard,stop,true,cheapest,16000,middle,24600,standard-104-cheapest-2,,33.45,standard-104,High Lake Outfitters
+High Lake Outfitters,2026-12-26T19:26:33.312Z,similar_mid,6590,ch04-full-standard,stop,true,cheapest,16000,middle,8657,standard-104-cheapest-2,,30.44,standard-104,High Lake Outfitters
+High Lake Outfitters,2026-12-26T19:26:04.476Z,unrelated_long,5692,ch04-full-standard,stop,true,cheapest,16000,middle,24636,standard-104-cheapest-2,,27.57,standard-104,High Lake Outfitters
+4,2026-12-26T19:25:39.356Z,short,5316,ch04-full-standard,stop,true,count,16000,start,2697,standard-104-count-1,,23.79,standard-104,4
+4,2026-12-26T19:28:05.092Z,similar_long,9487,ch04-full-standard,stop,true,count,16000,start,24624,standard-104-count-1,,48.14,standard-104,4
+3,2026-12-26T19:24:04.504Z,similar_long_moved,6375,ch04-full-standard,stop,false,count,16000,start,24600,standard-104-count-1,,33.45,standard-104,4
+4,2026-12-26T19:26:33.312Z,similar_mid,6590,ch04-full-standard,stop,true,count,16000,start,8657,standard-104-count-1,,30.44,standard-104,4
+3,2026-12-26T19:26:04.476Z,unrelated_long,5692,ch04-full-standard,stop,false,count,16000,start,24636,standard-104-count-1,,27.57,standard-104,4
+4,2026-12-26T19:25:39.356Z,short,5316,ch04-full-standard,stop,false,count,16000,middle,2697,standard-104-count-2,,23.79,standard-104,5
+2,2026-12-26T19:28:05.092Z,similar_long,9487,ch04-full-standard,stop,false,count,16000,middle,24624,standard-104-count-2,,48.14,standard-104,5
+2,2026-12-26T19:24:04.504Z,similar_long_moved,6375,ch04-full-standard,stop,false,count,16000,middle,24600,standard-104-count-2,,33.45,standard-104,5
+3,2026-12-26T19:26:33.312Z,similar_mid,6590,ch04-full-standard,stop,false,count,16000,middle,8657,standard-104-count-2,,30.44,standard-104,5
+4,2026-12-26T19:26:04.476Z,unrelated_long,5692,ch04-full-standard,stop,false,count,16000,middle,24636,standard-104-count-2,,27.57,standard-104,5
+2025-10-04,2026-12-26T19:25:39.356Z,short,5316,ch04-full-standard,stop,true,deadline,16000,start,2697,standard-104-deadline-1,,23.79,standard-104,2025-10-04
+2025-10-10,2026-12-26T19:28:05.092Z,similar_long,9487,ch04-full-standard,stop,false,deadline,16000,start,24624,standard-104-deadline-1,,48.14,standard-104,2025-10-04
+2025-10-10,2026-12-26T19:24:04.504Z,similar_long_moved,6375,ch04-full-standard,stop,false,deadline,16000,start,24600,standard-104-deadline-1,,33.45,standard-104,2025-10-04
+2025-10-10,2026-12-26T19:26:33.312Z,similar_mid,6590,ch04-full-standard,stop,false,deadline,16000,start,8657,standard-104-deadline-1,,30.44,standard-104,2025-10-04
+2025-10-10,2026-12-26T19:26:04.476Z,unrelated_long,5692,ch04-full-standard,stop,false,deadline,16000,start,24636,standard-104-deadline-1,,27.57,standard-104,2025-10-04
+2025-10-31,2026-12-26T19:25:39.356Z,short,5316,ch04-full-standard,stop,false,deadline,16000,middle,2697,standard-104-deadline-2,,23.79,standard-104,2025-11-22
+2025-11-22,2026-12-26T19:28:05.092Z,similar_long,9487,ch04-full-standard,stop,true,deadline,16000,middle,24624,standard-104-deadline-2,,48.14,standard-104,2025-11-22
+2025-11-29,2026-12-26T19:24:04.504Z,similar_long_moved,6375,ch04-full-standard,stop,false,deadline,16000,middle,24600,standard-104-deadline-2,,33.45,standard-104,2025-11-22
+2025-11-10,2026-12-26T19:26:33.312Z,similar_mid,6590,ch04-full-standard,stop,false,deadline,16000,middle,8657,standard-104-deadline-2,,30.44,standard-104,2025-11-22
+2025-11-22,2026-12-26T19:26:04.476Z,unrelated_long,5692,ch04-full-standard,stop,true,deadline,16000,middle,24636,standard-104-deadline-2,,27.57,standard-104,2025-11-22
+12,2026-12-26T19:25:39.356Z,short,5316,ch04-full-standard,stop,true,difference,16000,end,2697,standard-104-difference-1,,23.79,standard-104,12
+4,2026-12-26T19:28:05.092Z,similar_long,9487,ch04-full-standard,stop,false,difference,16000,end,24624,standard-104-difference-1,,48.14,standard-104,12
+12,2026-12-26T19:24:04.504Z,similar_long_moved,6375,ch04-full-standard,stop,true,difference,16000,end,24600,standard-104-difference-1,,33.45,standard-104,12
+4,2026-12-26T19:26:33.312Z,similar_mid,6590,ch04-full-standard,stop,false,difference,16000,end,8657,standard-104-difference-1,,30.44,standard-104,12
+12,2026-12-26T19:26:04.476Z,unrelated_long,5692,ch04-full-standard,stop,true,difference,16000,end,24636,standard-104-difference-1,,27.57,standard-104,12
+15,2026-12-26T19:25:39.356Z,short,5316,ch04-full-standard,stop,true,difference,16000,middle,2697,standard-104-difference-2,,23.79,standard-104,15
+5,2026-12-26T19:28:05.092Z,similar_long,9487,ch04-full-standard,stop,false,difference,16000,middle,24624,standard-104-difference-2,,48.14,standard-104,15
+25,2026-12-26T19:24:04.504Z,similar_long_moved,6375,ch04-full-standard,stop,false,difference,16000,middle,24600,standard-104-difference-2,,33.45,standard-104,15
+15,2026-12-26T19:26:33.312Z,similar_mid,6590,ch04-full-standard,stop,true,difference,16000,middle,8657,standard-104-difference-2,,30.44,standard-104,15
+5,2026-12-26T19:26:04.476Z,unrelated_long,5692,ch04-full-standard,stop,false,difference,16000,middle,24636,standard-104-difference-2,,27.57,standard-104,15
+59,2026-12-26T19:25:39.356Z,short,5316,ch04-full-standard,stop,true,in_force,16000,end,2697,standard-104-in_force-1,,23.79,standard-104,59
+27,2026-12-26T19:28:05.092Z,similar_long,9487,ch04-full-standard,stop,false,in_force,16000,end,24624,standard-104-in_force-1,,48.14,standard-104,59
+27,2026-12-26T19:24:04.504Z,similar_long_moved,6375,ch04-full-standard,stop,false,in_force,16000,end,24600,standard-104-in_force-1,,33.45,standard-104,59
+59,2026-12-26T19:26:33.312Z,similar_mid,6590,ch04-full-standard,stop,true,in_force,16000,end,8657,standard-104-in_force-1,,30.44,standard-104,59
+27,2026-12-26T19:26:04.476Z,unrelated_long,5692,ch04-full-standard,stop,false,in_force,16000,end,24636,standard-104-in_force-1,,27.57,standard-104,59
+15,2026-12-26T19:25:39.356Z,short,5316,ch04-full-standard,stop,true,in_force,16000,middle,2697,standard-104-in_force-2,,23.79,standard-104,15
+15,2026-12-26T19:28:05.092Z,similar_long,9487,ch04-full-standard,stop,true,in_force,16000,middle,24624,standard-104-in_force-2,,48.14,standard-104,15
+5,2026-12-26T19:24:04.504Z,similar_long_moved,6375,ch04-full-standard,stop,false,in_force,16000,middle,24600,standard-104-in_force-2,,33.45,standard-104,15
+15,2026-12-26T19:26:33.312Z,similar_mid,6590,ch04-full-standard,stop,true,in_force,16000,middle,8657,standard-104-in_force-2,,30.44,standard-104,15
+5,2026-12-26T19:26:04.476Z,unrelated_long,5692,ch04-full-standard,stop,false,in_force,16000,middle,24636,standard-104-in_force-2,,27.57,standard-104,15
+28,2026-12-26T19:25:39.356Z,short,5316,ch04-full-standard,stop,false,total,16000,end,2697,standard-104-total-1,,23.79,standard-104,44
+45,2026-12-26T19:28:05.092Z,similar_long,9487,ch04-full-standard,stop,false,total,16000,end,24624,standard-104-total-1,,48.14,standard-104,44
+44,2026-12-26T19:24:04.504Z,similar_long_moved,6375,ch04-full-standard,stop,true,total,16000,end,24600,standard-104-total-1,,33.45,standard-104,44
+14,2026-12-26T19:26:33.312Z,similar_mid,6590,ch04-full-standard,stop,false,total,16000,end,8657,standard-104-total-1,,30.44,standard-104,44
+44,2026-12-26T19:26:04.476Z,unrelated_long,5692,ch04-full-standard,stop,true,total,16000,end,24636,standard-104-total-1,,27.57,standard-104,44
+16,2026-12-26T19:25:39.356Z,short,5316,ch04-full-standard,stop,true,total,16000,middle,2697,standard-104-total-2,,23.79,standard-104,16
+39,2026-12-26T19:28:05.092Z,similar_long,9487,ch04-full-standard,stop,false,total,16000,middle,24624,standard-104-total-2,,48.14,standard-104,16
+16,2026-12-26T19:24:04.504Z,similar_long_moved,6375,ch04-full-standard,stop,true,total,16000,middle,24600,standard-104-total-2,,33.45,standard-104,16
+39,2026-12-26T19:26:33.312Z,similar_mid,6590,ch04-full-standard,stop,false,total,16000,middle,8657,standard-104-total-2,,30.44,standard-104,16
+39,2026-12-26T19:26:04.476Z,unrelated_long,5692,ch04-full-standard,stop,false,total,16000,middle,24636,standard-104-total-2,,27.57,standard-104,16
+Silver Fox Sports,2026-12-26T19:29:34.635Z,short,7892,ch04-full-standard,stop,true,cheapest,16000,end,2727,standard-105-cheapest-1,,40.09,standard-105,Silver Fox Sports
+Silver Fox Sports,2026-12-26T19:31:11.928Z,similar_long,11919,ch04-full-standard,stop,true,cheapest,16000,end,24654,standard-105-cheapest-1,,55.26,standard-105,Silver Fox Sports
+Silver Fox Sports,2026-12-26T19:30:16.029Z,similar_long_moved,11114,ch04-full-standard,stop,true,cheapest,16000,end,24631,standard-105-cheapest-1,,54.56,standard-105,Silver Fox Sports
+Highline Outdoors,2026-12-26T19:28:54.720Z,similar_mid,8969,ch04-full-standard,stop,false,cheapest,16000,end,8680,standard-105-cheapest-1,,38.61,standard-105,Silver Fox Sports
+Highline Outdoors,2026-12-26T19:34:09.016Z,unrelated_long,7265,ch04-full-standard,stop,false,cheapest,16000,end,24562,standard-105-cheapest-1,,39.07,standard-105,Silver Fox Sports
+Willow Creek Outdoors,2026-12-26T19:29:34.635Z,short,7892,ch04-full-standard,stop,true,cheapest,16000,middle,2727,standard-105-cheapest-2,,40.09,standard-105,Willow Creek Outdoors
+Willow Creek Outdoors,2026-12-26T19:31:11.928Z,similar_long,11919,ch04-full-standard,stop,true,cheapest,16000,middle,24654,standard-105-cheapest-2,,55.26,standard-105,Willow Creek Outdoors
+Willow Creek Outdoors,2026-12-26T19:30:16.029Z,similar_long_moved,11114,ch04-full-standard,stop,true,cheapest,16000,middle,24631,standard-105-cheapest-2,,54.56,standard-105,Willow Creek Outdoors
+Willow Creek Outdoors,2026-12-26T19:28:54.720Z,similar_mid,8969,ch04-full-standard,stop,true,cheapest,16000,middle,8680,standard-105-cheapest-2,,38.61,standard-105,Willow Creek Outdoors
+Willow Creek Outdoors,2026-12-26T19:34:09.016Z,unrelated_long,7265,ch04-full-standard,stop,true,cheapest,16000,middle,24562,standard-105-cheapest-2,,39.07,standard-105,Willow Creek Outdoors
+5,2026-12-26T19:29:34.635Z,short,7892,ch04-full-standard,stop,true,count,16000,end,2727,standard-105-count-1,,40.09,standard-105,5
+4,2026-12-26T19:31:11.928Z,similar_long,11919,ch04-full-standard,stop,false,count,16000,end,24654,standard-105-count-1,,55.26,standard-105,5
+3,2026-12-26T19:30:16.029Z,similar_long_moved,11114,ch04-full-standard,stop,false,count,16000,end,24631,standard-105-count-1,,54.56,standard-105,5
+4,2026-12-26T19:28:54.720Z,similar_mid,8969,ch04-full-standard,stop,false,count,16000,end,8680,standard-105-count-1,,38.61,standard-105,5
+4,2026-12-26T19:34:09.016Z,unrelated_long,7265,ch04-full-standard,stop,false,count,16000,end,24562,standard-105-count-1,,39.07,standard-105,5
+5,2026-12-26T19:29:34.635Z,short,7892,ch04-full-standard,stop,true,count,16000,middle,2727,standard-105-count-2,,40.09,standard-105,5
+4,2026-12-26T19:31:11.928Z,similar_long,11919,ch04-full-standard,stop,false,count,16000,middle,24654,standard-105-count-2,,55.26,standard-105,5
+2,2026-12-26T19:30:16.029Z,similar_long_moved,11114,ch04-full-standard,stop,false,count,16000,middle,24631,standard-105-count-2,,54.56,standard-105,5
+4,2026-12-26T19:28:54.720Z,similar_mid,8969,ch04-full-standard,stop,false,count,16000,middle,8680,standard-105-count-2,,38.61,standard-105,5
+4,2026-12-26T19:34:09.016Z,unrelated_long,7265,ch04-full-standard,stop,false,count,16000,middle,24562,standard-105-count-2,,39.07,standard-105,5
+2026-01-28,2026-12-26T19:29:34.635Z,short,7892,ch04-full-standard,stop,true,deadline,16000,end,2727,standard-105-deadline-1,,40.09,standard-105,2026-01-28
+2026-01-21,2026-12-26T19:31:11.928Z,similar_long,11919,ch04-full-standard,stop,false,deadline,16000,end,24654,standard-105-deadline-1,,55.26,standard-105,2026-01-28
+2026-01-28,2026-12-26T19:30:16.029Z,similar_long_moved,11114,ch04-full-standard,stop,true,deadline,16000,end,24631,standard-105-deadline-1,,54.56,standard-105,2026-01-28
+2026-01-28,2026-12-26T19:28:54.720Z,similar_mid,8969,ch04-full-standard,stop,true,deadline,16000,end,8680,standard-105-deadline-1,,38.61,standard-105,2026-01-28
+2025-12-22,2026-12-26T19:34:09.016Z,unrelated_long,7265,ch04-full-standard,stop,false,deadline,16000,end,24562,standard-105-deadline-1,,39.07,standard-105,2026-01-28
+2026-03-27,2026-12-26T19:29:34.635Z,short,7892,ch04-full-standard,stop,true,deadline,16000,middle,2727,standard-105-deadline-2,,40.09,standard-105,2026-03-27
+2026-02-28,2026-12-26T19:31:11.928Z,similar_long,11919,ch04-full-standard,stop,false,deadline,16000,middle,24654,standard-105-deadline-2,,55.26,standard-105,2026-03-27
+2026-03-27,2026-12-26T19:30:16.029Z,similar_long_moved,11114,ch04-full-standard,stop,true,deadline,16000,middle,24631,standard-105-deadline-2,,54.56,standard-105,2026-03-27
+2026-03-29,2026-12-26T19:28:54.720Z,similar_mid,8969,ch04-full-standard,stop,false,deadline,16000,middle,8680,standard-105-deadline-2,,38.61,standard-105,2026-03-27
+2026-03-27,2026-12-26T19:34:09.016Z,unrelated_long,7265,ch04-full-standard,stop,true,deadline,16000,middle,24562,standard-105-deadline-2,,39.07,standard-105,2026-03-27
+5,2026-12-26T19:29:34.635Z,short,7892,ch04-full-standard,stop,true,difference,16000,start,2727,standard-105-difference-1,,40.09,standard-105,5
+30,2026-12-26T19:31:11.928Z,similar_long,11919,ch04-full-standard,stop,false,difference,16000,start,24654,standard-105-difference-1,,55.26,standard-105,5
+5,2026-12-26T19:30:16.029Z,similar_long_moved,11114,ch04-full-standard,stop,true,difference,16000,start,24631,standard-105-difference-1,,54.56,standard-105,5
+5,2026-12-26T19:28:54.720Z,similar_mid,8969,ch04-full-standard,stop,true,difference,16000,start,8680,standard-105-difference-1,,38.61,standard-105,5
+5,2026-12-26T19:34:09.016Z,unrelated_long,7265,ch04-full-standard,stop,true,difference,16000,start,24562,standard-105-difference-1,,39.07,standard-105,5
+18,2026-12-26T19:29:34.635Z,short,7892,ch04-full-standard,stop,true,difference,16000,middle,2727,standard-105-difference-2,,40.09,standard-105,18
+18,2026-12-26T19:31:11.928Z,similar_long,11919,ch04-full-standard,stop,true,difference,16000,middle,24654,standard-105-difference-2,,55.26,standard-105,18
+18,2026-12-26T19:30:16.029Z,similar_long_moved,11114,ch04-full-standard,stop,true,difference,16000,middle,24631,standard-105-difference-2,,54.56,standard-105,18
+18,2026-12-26T19:28:54.720Z,similar_mid,8969,ch04-full-standard,stop,true,difference,16000,middle,8680,standard-105-difference-2,,38.61,standard-105,18
+51,2026-12-26T19:34:09.016Z,unrelated_long,7265,ch04-full-standard,stop,false,difference,16000,middle,24562,standard-105-difference-2,,39.07,standard-105,18
+17,2026-12-26T19:29:34.635Z,short,7892,ch04-full-standard,stop,true,in_force,16000,start,2727,standard-105-in_force-1,,40.09,standard-105,17
+16,2026-12-26T19:31:11.928Z,similar_long,11919,ch04-full-standard,stop,false,in_force,16000,start,24654,standard-105-in_force-1,,55.26,standard-105,17
+18,2026-12-26T19:30:16.029Z,similar_long_moved,11114,ch04-full-standard,stop,false,in_force,16000,start,24631,standard-105-in_force-1,,54.56,standard-105,17
+0,2026-12-26T19:28:54.720Z,similar_mid,8969,ch04-full-standard,stop,false,in_force,16000,start,8680,standard-105-in_force-1,,38.61,standard-105,17
+16,2026-12-26T19:34:09.016Z,unrelated_long,7265,ch04-full-standard,stop,false,in_force,16000,start,24562,standard-105-in_force-1,,39.07,standard-105,17
+26,2026-12-26T19:29:34.635Z,short,7892,ch04-full-standard,stop,true,in_force,16000,middle,2727,standard-105-in_force-2,,40.09,standard-105,26
+26,2026-12-26T19:31:11.928Z,similar_long,11919,ch04-full-standard,stop,true,in_force,16000,middle,24654,standard-105-in_force-2,,55.26,standard-105,26
+26,2026-12-26T19:30:16.029Z,similar_long_moved,11114,ch04-full-standard,stop,true,in_force,16000,middle,24631,standard-105-in_force-2,,54.56,standard-105,26
+26,2026-12-26T19:28:54.720Z,similar_mid,8969,ch04-full-standard,stop,true,in_force,16000,middle,8680,standard-105-in_force-2,,38.61,standard-105,26
+26,2026-12-26T19:34:09.016Z,unrelated_long,7265,ch04-full-standard,stop,true,in_force,16000,middle,24562,standard-105-in_force-2,,39.07,standard-105,26
+38,2026-12-26T19:29:34.635Z,short,7892,ch04-full-standard,stop,true,total,16000,start,2727,standard-105-total-1,,40.09,standard-105,38
+26,2026-12-26T19:31:11.928Z,similar_long,11919,ch04-full-standard,stop,false,total,16000,start,24654,standard-105-total-1,,55.26,standard-105,38
+31,2026-12-26T19:30:16.029Z,similar_long_moved,11114,ch04-full-standard,stop,false,total,16000,start,24631,standard-105-total-1,,54.56,standard-105,38
+26,2026-12-26T19:28:54.720Z,similar_mid,8969,ch04-full-standard,stop,false,total,16000,start,8680,standard-105-total-1,,38.61,standard-105,38
+38,2026-12-26T19:34:09.016Z,unrelated_long,7265,ch04-full-standard,stop,true,total,16000,start,24562,standard-105-total-1,,39.07,standard-105,38
+26,2026-12-26T19:29:34.635Z,short,7892,ch04-full-standard,stop,false,total,16000,middle,2727,standard-105-total-2,,40.09,standard-105,12
+27,2026-12-26T19:31:11.928Z,similar_long,11919,ch04-full-standard,stop,false,total,16000,middle,24654,standard-105-total-2,,55.26,standard-105,12
+27,2026-12-26T19:30:16.029Z,similar_long_moved,11114,ch04-full-standard,stop,false,total,16000,middle,24631,standard-105-total-2,,54.56,standard-105,12
+5,2026-12-26T19:28:54.720Z,similar_mid,8969,ch04-full-standard,stop,false,total,16000,middle,8680,standard-105-total-2,,38.61,standard-105,12
+27,2026-12-26T19:34:09.016Z,unrelated_long,7265,ch04-full-standard,stop,false,total,16000,middle,24562,standard-105-total-2,,39.07,standard-105,12
+Blue Mesa Supply,2026-12-26T19:34:49.370Z,short,5140,ch04-full-standard,stop,true,cheapest,16000,end,2558,standard-106-cheapest-1,,24.09,standard-106,Blue Mesa Supply
+Blue Mesa Supply,2026-12-26T19:36:40.213Z,similar_long,8755,ch04-full-standard,stop,true,cheapest,16000,end,24703,standard-106-cheapest-1,,43.96,standard-106,Blue Mesa Supply
+Blue Mesa Supply,2026-12-26T19:35:14.680Z,similar_long_moved,10697,ch04-full-standard,stop,true,cheapest,16000,end,24703,standard-106-cheapest-1,,58.12,standard-106,Blue Mesa Supply
+Blue Mesa Supply,2026-12-26T19:36:13.995Z,similar_mid,5251,ch04-full-standard,stop,true,cheapest,16000,end,8698,standard-106-cheapest-1,,24.93,standard-106,Blue Mesa Supply
+Blue Mesa Supply,2026-12-26T19:37:25.552Z,unrelated_long,4922,ch04-full-standard,stop,true,cheapest,16000,end,24489,standard-106-cheapest-1,,22.58,standard-106,Blue Mesa Supply
+Cedar Falls Outdoors,2026-12-26T19:34:49.370Z,short,5140,ch04-full-standard,stop,true,cheapest,16000,middle,2558,standard-106-cheapest-2,,24.09,standard-106,Cedar Falls Outdoors
+Pine Street Outdoors,2026-12-26T19:36:40.213Z,similar_long,8755,ch04-full-standard,stop,false,cheapest,16000,middle,24703,standard-106-cheapest-2,,43.96,standard-106,Cedar Falls Outdoors
+Northgate Outdoors,2026-12-26T19:35:14.680Z,similar_long_moved,10697,ch04-full-standard,stop,false,cheapest,16000,middle,24703,standard-106-cheapest-2,,58.12,standard-106,Cedar Falls Outdoors
+Cedar Falls Outdoors,2026-12-26T19:36:13.995Z,similar_mid,5251,ch04-full-standard,stop,true,cheapest,16000,middle,8698,standard-106-cheapest-2,,24.93,standard-106,Cedar Falls Outdoors
+Pine Street Outdoors,2026-12-26T19:37:25.552Z,unrelated_long,4922,ch04-full-standard,stop,false,cheapest,16000,middle,24489,standard-106-cheapest-2,,22.58,standard-106,Cedar Falls Outdoors
+4,2026-12-26T19:34:49.370Z,short,5140,ch04-full-standard,stop,true,count,16000,start,2558,standard-106-count-1,,24.09,standard-106,4
+0,2026-12-26T19:36:40.213Z,similar_long,8755,ch04-full-standard,stop,false,count,16000,start,24703,standard-106-count-1,,43.96,standard-106,4
+2,2026-12-26T19:35:14.680Z,similar_long_moved,10697,ch04-full-standard,stop,false,count,16000,start,24703,standard-106-count-1,,58.12,standard-106,4
+4,2026-12-26T19:36:13.995Z,similar_mid,5251,ch04-full-standard,stop,true,count,16000,start,8698,standard-106-count-1,,24.93,standard-106,4
+3,2026-12-26T19:37:25.552Z,unrelated_long,4922,ch04-full-standard,stop,false,count,16000,start,24489,standard-106-count-1,,22.58,standard-106,4
+4,2026-12-26T19:34:49.370Z,short,5140,ch04-full-standard,stop,true,count,16000,middle,2558,standard-106-count-2,,24.09,standard-106,4
+2,2026-12-26T19:36:40.213Z,similar_long,8755,ch04-full-standard,stop,false,count,16000,middle,24703,standard-106-count-2,,43.96,standard-106,4
+1,2026-12-26T19:35:14.680Z,similar_long_moved,10697,ch04-full-standard,stop,false,count,16000,middle,24703,standard-106-count-2,,58.12,standard-106,4
+3,2026-12-26T19:36:13.995Z,similar_mid,5251,ch04-full-standard,stop,false,count,16000,middle,8698,standard-106-count-2,,24.93,standard-106,4
+3,2026-12-26T19:37:25.552Z,unrelated_long,4922,ch04-full-standard,stop,false,count,16000,middle,24489,standard-106-count-2,,22.58,standard-106,4
+2025-11-13,2026-12-26T19:34:49.370Z,short,5140,ch04-full-standard,stop,false,deadline,16000,end,2558,standard-106-deadline-1,,24.09,standard-106,2025-11-12
+2025-12-07,2026-12-26T19:36:40.213Z,similar_long,8755,ch04-full-standard,stop,false,deadline,16000,end,24703,standard-106-deadline-1,,43.96,standard-106,2025-11-12
+2025-12-07,2026-12-26T19:35:14.680Z,similar_long_moved,10697,ch04-full-standard,stop,false,deadline,16000,end,24703,standard-106-deadline-1,,58.12,standard-106,2025-11-12
+2025-11-13,2026-12-26T19:36:13.995Z,similar_mid,5251,ch04-full-standard,stop,false,deadline,16000,end,8698,standard-106-deadline-1,,24.93,standard-106,2025-11-12
+2025-12-07,2026-12-26T19:37:25.552Z,unrelated_long,4922,ch04-full-standard,stop,false,deadline,16000,end,24489,standard-106-deadline-1,,22.58,standard-106,2025-11-12
+2025-06-27,2026-12-26T19:34:49.370Z,short,5140,ch04-full-standard,stop,false,deadline,16000,middle,2558,standard-106-deadline-2,,24.09,standard-106,2025-07-31
+2025-07-05,2026-12-26T19:36:40.213Z,similar_long,8755,ch04-full-standard,stop,false,deadline,16000,middle,24703,standard-106-deadline-2,,43.96,standard-106,2025-07-31
+2025-06-27,2026-12-26T19:35:14.680Z,similar_long_moved,10697,ch04-full-standard,stop,false,deadline,16000,middle,24703,standard-106-deadline-2,,58.12,standard-106,2025-07-31
+2025-07-05,2026-12-26T19:36:13.995Z,similar_mid,5251,ch04-full-standard,stop,false,deadline,16000,middle,8698,standard-106-deadline-2,,24.93,standard-106,2025-07-31
+2025-06-27,2026-12-26T19:37:25.552Z,unrelated_long,4922,ch04-full-standard,stop,false,deadline,16000,middle,24489,standard-106-deadline-2,,22.58,standard-106,2025-07-31
+11,2026-12-26T19:34:49.370Z,short,5140,ch04-full-standard,stop,true,difference,16000,start,2558,standard-106-difference-1,,24.09,standard-106,11
+11,2026-12-26T19:36:40.213Z,similar_long,8755,ch04-full-standard,stop,true,difference,16000,start,24703,standard-106-difference-1,,43.96,standard-106,11
+11,2026-12-26T19:35:14.680Z,similar_long_moved,10697,ch04-full-standard,stop,true,difference,16000,start,24703,standard-106-difference-1,,58.12,standard-106,11
+14,2026-12-26T19:36:13.995Z,similar_mid,5251,ch04-full-standard,stop,false,difference,16000,start,8698,standard-106-difference-1,,24.93,standard-106,11
+11,2026-12-26T19:37:25.552Z,unrelated_long,4922,ch04-full-standard,stop,true,difference,16000,start,24489,standard-106-difference-1,,22.58,standard-106,11
+8,2026-12-26T19:34:49.370Z,short,5140,ch04-full-standard,stop,true,difference,16000,middle,2558,standard-106-difference-2,,24.09,standard-106,8
+6,2026-12-26T19:36:40.213Z,similar_long,8755,ch04-full-standard,stop,false,difference,16000,middle,24703,standard-106-difference-2,,43.96,standard-106,8
+26,2026-12-26T19:35:14.680Z,similar_long_moved,10697,ch04-full-standard,stop,false,difference,16000,middle,24703,standard-106-difference-2,,58.12,standard-106,8
+22,2026-12-26T19:36:13.995Z,similar_mid,5251,ch04-full-standard,stop,false,difference,16000,middle,8698,standard-106-difference-2,,24.93,standard-106,8
+8,2026-12-26T19:37:25.552Z,unrelated_long,4922,ch04-full-standard,stop,true,difference,16000,middle,24489,standard-106-difference-2,,22.58,standard-106,8
+48,2026-12-26T19:34:49.370Z,short,5140,ch04-full-standard,stop,true,in_force,16000,end,2558,standard-106-in_force-1,,24.09,standard-106,48
+24,2026-12-26T19:36:40.213Z,similar_long,8755,ch04-full-standard,stop,false,in_force,16000,end,24703,standard-106-in_force-1,,43.96,standard-106,48
+49,2026-12-26T19:35:14.680Z,similar_long_moved,10697,ch04-full-standard,stop,false,in_force,16000,end,24703,standard-106-in_force-1,,58.12,standard-106,48
+48,2026-12-26T19:36:13.995Z,similar_mid,5251,ch04-full-standard,stop,true,in_force,16000,end,8698,standard-106-in_force-1,,24.93,standard-106,48
+24,2026-12-26T19:37:25.552Z,unrelated_long,4922,ch04-full-standard,stop,false,in_force,16000,end,24489,standard-106-in_force-1,,22.58,standard-106,48
+4,2026-12-26T19:34:49.370Z,short,5140,ch04-full-standard,stop,true,in_force,16000,middle,2558,standard-106-in_force-2,,24.09,standard-106,4
+21,2026-12-26T19:36:40.213Z,similar_long,8755,ch04-full-standard,stop,false,in_force,16000,middle,24703,standard-106-in_force-2,,43.96,standard-106,4
+21,2026-12-26T19:35:14.680Z,similar_long_moved,10697,ch04-full-standard,stop,false,in_force,16000,middle,24703,standard-106-in_force-2,,58.12,standard-106,4
+21,2026-12-26T19:36:13.995Z,similar_mid,5251,ch04-full-standard,stop,false,in_force,16000,middle,8698,standard-106-in_force-2,,24.93,standard-106,4
+4,2026-12-26T19:37:25.552Z,unrelated_long,4922,ch04-full-standard,stop,true,in_force,16000,middle,24489,standard-106-in_force-2,,22.58,standard-106,4
+39,2026-12-26T19:34:49.370Z,short,5140,ch04-full-standard,stop,true,total,16000,start,2558,standard-106-total-1,,24.09,standard-106,39
+59,2026-12-26T19:36:40.213Z,similar_long,8755,ch04-full-standard,stop,false,total,16000,start,24703,standard-106-total-1,,43.96,standard-106,39
+59,2026-12-26T19:35:14.680Z,similar_long_moved,10697,ch04-full-standard,stop,false,total,16000,start,24703,standard-106-total-1,,58.12,standard-106,39
+39,2026-12-26T19:36:13.995Z,similar_mid,5251,ch04-full-standard,stop,true,total,16000,start,8698,standard-106-total-1,,24.93,standard-106,39
+39,2026-12-26T19:37:25.552Z,unrelated_long,4922,ch04-full-standard,stop,true,total,16000,start,24489,standard-106-total-1,,22.58,standard-106,39
+35,2026-12-26T19:34:49.370Z,short,5140,ch04-full-standard,stop,true,total,16000,middle,2558,standard-106-total-2,,24.09,standard-106,35
+54,2026-12-26T19:36:40.213Z,similar_long,8755,ch04-full-standard,stop,false,total,16000,middle,24703,standard-106-total-2,,43.96,standard-106,35
+23,2026-12-26T19:35:14.680Z,similar_long_moved,10697,ch04-full-standard,stop,false,total,16000,middle,24703,standard-106-total-2,,58.12,standard-106,35
+46,2026-12-26T19:36:13.995Z,similar_mid,5251,ch04-full-standard,stop,false,total,16000,middle,8698,standard-106-total-2,,24.93,standard-106,35
+31,2026-12-26T19:37:25.552Z,unrelated_long,4922,ch04-full-standard,stop,false,total,16000,middle,24489,standard-106-total-2,,22.58,standard-106,35
+Granite Peak Gear,2026-12-26T19:37:49.485Z,short,6030,ch04-full-standard,stop,true,cheapest,16000,start,2559,standard-107-cheapest-1,,28.36,standard-107,Granite Peak Gear
+Granite Peak Gear,2026-12-26T19:38:57.472Z,similar_long,9974,ch04-full-standard,stop,true,cheapest,16000,start,24819,standard-107-cheapest-1,,50.62,standard-107,Granite Peak Gear
+Aspen Grove Gear,2026-12-26T19:41:17.125Z,similar_long_moved,7176,ch04-full-standard,stop,false,cheapest,16000,start,24819,standard-107-cheapest-1,,30.52,standard-107,Granite Peak Gear
+Aspen Grove Gear,2026-12-26T19:38:19.844Z,similar_mid,6387,ch04-full-standard,stop,false,cheapest,16000,start,8720,standard-107-cheapest-1,,36.25,standard-107,Granite Peak Gear
+Granite Peak Gear,2026-12-26T19:39:49.401Z,unrelated_long,5566,ch04-full-standard,stop,true,cheapest,16000,start,24655,standard-107-cheapest-1,,26.23,standard-107,Granite Peak Gear
+Silver Fox Sports,2026-12-26T19:37:49.485Z,short,6030,ch04-full-standard,stop,true,cheapest,16000,middle,2559,standard-107-cheapest-2,,28.36,standard-107,Silver Fox Sports
+North Fork Sports,2026-12-26T19:38:57.472Z,similar_long,9974,ch04-full-standard,stop,false,cheapest,16000,middle,24819,standard-107-cheapest-2,,50.62,standard-107,Silver Fox Sports
+Silver Fox Sports,2026-12-26T19:41:17.125Z,similar_long_moved,7176,ch04-full-standard,stop,true,cheapest,16000,middle,24819,standard-107-cheapest-2,,30.52,standard-107,Silver Fox Sports
+Silver Fox Sports,2026-12-26T19:38:19.844Z,similar_mid,6387,ch04-full-standard,stop,true,cheapest,16000,middle,8720,standard-107-cheapest-2,,36.25,standard-107,Silver Fox Sports
+Silver Fox Sports,2026-12-26T19:39:49.401Z,unrelated_long,5566,ch04-full-standard,stop,true,cheapest,16000,middle,24655,standard-107-cheapest-2,,26.23,standard-107,Silver Fox Sports
+2,2026-12-26T19:37:49.485Z,short,6030,ch04-full-standard,stop,false,count,16000,end,2559,standard-107-count-1,,28.36,standard-107,3
+0,2026-12-26T19:38:57.472Z,similar_long,9974,ch04-full-standard,stop,false,count,16000,end,24819,standard-107-count-1,,50.62,standard-107,3
+2,2026-12-26T19:41:17.125Z,similar_long_moved,7176,ch04-full-standard,stop,false,count,16000,end,24819,standard-107-count-1,,30.52,standard-107,3
+3,2026-12-26T19:38:19.844Z,similar_mid,6387,ch04-full-standard,stop,true,count,16000,end,8720,standard-107-count-1,,36.25,standard-107,3
+2,2026-12-26T19:39:49.401Z,unrelated_long,5566,ch04-full-standard,stop,false,count,16000,end,24655,standard-107-count-1,,26.23,standard-107,3
+5,2026-12-26T19:37:49.485Z,short,6030,ch04-full-standard,stop,true,count,16000,middle,2559,standard-107-count-2,,28.36,standard-107,5
+2,2026-12-26T19:38:57.472Z,similar_long,9974,ch04-full-standard,stop,false,count,16000,middle,24819,standard-107-count-2,,50.62,standard-107,5
+0,2026-12-26T19:41:17.125Z,similar_long_moved,7176,ch04-full-standard,stop,false,count,16000,middle,24819,standard-107-count-2,,30.52,standard-107,5
+4,2026-12-26T19:38:19.844Z,similar_mid,6387,ch04-full-standard,stop,false,count,16000,middle,8720,standard-107-count-2,,36.25,standard-107,5
+4,2026-12-26T19:39:49.401Z,unrelated_long,5566,ch04-full-standard,stop,false,count,16000,middle,24655,standard-107-count-2,,26.23,standard-107,5
+2026-03-15,2026-12-26T19:37:49.485Z,short,6030,ch04-full-standard,stop,true,deadline,16000,end,2559,standard-107-deadline-1,,28.36,standard-107,2026-03-15
+Birch & Pine,2026-12-26T19:38:57.472Z,similar_long,9974,ch04-full-standard,stop,false,deadline,16000,end,24819,standard-107-deadline-1,,50.62,standard-107,2026-03-15
+2026-03-23,2026-12-26T19:41:17.125Z,similar_long_moved,7176,ch04-full-standard,stop,false,deadline,16000,end,24819,standard-107-deadline-1,,30.52,standard-107,2026-03-15
+2026-03-15,2026-12-26T19:38:19.844Z,similar_mid,6387,ch04-full-standard,stop,true,deadline,16000,end,8720,standard-107-deadline-1,,36.25,standard-107,2026-03-15
+2026-03-15,2026-12-26T19:39:49.401Z,unrelated_long,5566,ch04-full-standard,stop,true,deadline,16000,end,24655,standard-107-deadline-1,,26.23,standard-107,2026-03-15
+2025-08-12,2026-12-26T19:37:49.485Z,short,6030,ch04-full-standard,stop,true,deadline,16000,middle,2559,standard-107-deadline-2,,28.36,standard-107,2025-08-12
+2025-08-12,2026-12-26T19:38:57.472Z,similar_long,9974,ch04-full-standard,stop,true,deadline,16000,middle,24819,standard-107-deadline-2,,50.62,standard-107,2025-08-12
+2025-08-12,2026-12-26T19:41:17.125Z,similar_long_moved,7176,ch04-full-standard,stop,true,deadline,16000,middle,24819,standard-107-deadline-2,,30.52,standard-107,2025-08-12
+2025-08-12,2026-12-26T19:38:19.844Z,similar_mid,6387,ch04-full-standard,stop,true,deadline,16000,middle,8720,standard-107-deadline-2,,36.25,standard-107,2025-08-12
+2025-08-12,2026-12-26T19:39:49.401Z,unrelated_long,5566,ch04-full-standard,stop,true,deadline,16000,middle,24655,standard-107-deadline-2,,26.23,standard-107,2025-08-12
+24,2026-12-26T19:37:49.485Z,short,6030,ch04-full-standard,stop,true,difference,16000,end,2559,standard-107-difference-1,,28.36,standard-107,24
+5,2026-12-26T19:38:57.472Z,similar_long,9974,ch04-full-standard,stop,false,difference,16000,end,24819,standard-107-difference-1,,50.62,standard-107,24
+10,2026-12-26T19:41:17.125Z,similar_long_moved,7176,ch04-full-standard,stop,false,difference,16000,end,24819,standard-107-difference-1,,30.52,standard-107,24
+24,2026-12-26T19:38:19.844Z,similar_mid,6387,ch04-full-standard,stop,true,difference,16000,end,8720,standard-107-difference-1,,36.25,standard-107,24
+24,2026-12-26T19:39:49.401Z,unrelated_long,5566,ch04-full-standard,stop,true,difference,16000,end,24655,standard-107-difference-1,,26.23,standard-107,24
+18,2026-12-26T19:37:49.485Z,short,6030,ch04-full-standard,stop,true,difference,16000,middle,2559,standard-107-difference-2,,28.36,standard-107,18
+27,2026-12-26T19:38:57.472Z,similar_long,9974,ch04-full-standard,stop,false,difference,16000,middle,24819,standard-107-difference-2,,50.62,standard-107,18
+5,2026-12-26T19:41:17.125Z,similar_long_moved,7176,ch04-full-standard,stop,false,difference,16000,middle,24819,standard-107-difference-2,,30.52,standard-107,18
+18,2026-12-26T19:38:19.844Z,similar_mid,6387,ch04-full-standard,stop,true,difference,16000,middle,8720,standard-107-difference-2,,36.25,standard-107,18
+18,2026-12-26T19:39:49.401Z,unrelated_long,5566,ch04-full-standard,stop,true,difference,16000,middle,24655,standard-107-difference-2,,26.23,standard-107,18
+35,2026-12-26T19:37:49.485Z,short,6030,ch04-full-standard,stop,true,in_force,16000,start,2559,standard-107-in_force-1,,28.36,standard-107,35
+35,2026-12-26T19:38:57.472Z,similar_long,9974,ch04-full-standard,stop,true,in_force,16000,start,24819,standard-107-in_force-1,,50.62,standard-107,35
+35,2026-12-26T19:41:17.125Z,similar_long_moved,7176,ch04-full-standard,stop,true,in_force,16000,start,24819,standard-107-in_force-1,,30.52,standard-107,35
+35,2026-12-26T19:38:19.844Z,similar_mid,6387,ch04-full-standard,stop,true,in_force,16000,start,8720,standard-107-in_force-1,,36.25,standard-107,35
+35,2026-12-26T19:39:49.401Z,unrelated_long,5566,ch04-full-standard,stop,true,in_force,16000,start,24655,standard-107-in_force-1,,26.23,standard-107,35
+12,2026-12-26T19:37:49.485Z,short,6030,ch04-full-standard,stop,true,in_force,16000,middle,2559,standard-107-in_force-2,,28.36,standard-107,12
+22,2026-12-26T19:38:57.472Z,similar_long,9974,ch04-full-standard,stop,false,in_force,16000,middle,24819,standard-107-in_force-2,,50.62,standard-107,12
+13,2026-12-26T19:41:17.125Z,similar_long_moved,7176,ch04-full-standard,stop,false,in_force,16000,middle,24819,standard-107-in_force-2,,30.52,standard-107,12
+12,2026-12-26T19:38:19.844Z,similar_mid,6387,ch04-full-standard,stop,true,in_force,16000,middle,8720,standard-107-in_force-2,,36.25,standard-107,12
+39,2026-12-26T19:39:49.401Z,unrelated_long,5566,ch04-full-standard,stop,false,in_force,16000,middle,24655,standard-107-in_force-2,,26.23,standard-107,12
+24,2026-12-26T19:37:49.485Z,short,6030,ch04-full-standard,stop,true,total,16000,start,2559,standard-107-total-1,,28.36,standard-107,24
+24,2026-12-26T19:38:57.472Z,similar_long,9974,ch04-full-standard,stop,true,total,16000,start,24819,standard-107-total-1,,50.62,standard-107,24
+24,2026-12-26T19:41:17.125Z,similar_long_moved,7176,ch04-full-standard,stop,true,total,16000,start,24819,standard-107-total-1,,30.52,standard-107,24
+24,2026-12-26T19:38:19.844Z,similar_mid,6387,ch04-full-standard,stop,true,total,16000,start,8720,standard-107-total-1,,36.25,standard-107,24
+66,2026-12-26T19:39:49.401Z,unrelated_long,5566,ch04-full-standard,stop,false,total,16000,start,24655,standard-107-total-1,,26.23,standard-107,24
+45,2026-12-26T19:37:49.485Z,short,6030,ch04-full-standard,stop,true,total,16000,middle,2559,standard-107-total-2,,28.36,standard-107,45
+22,2026-12-26T19:38:57.472Z,similar_long,9974,ch04-full-standard,stop,false,total,16000,middle,24819,standard-107-total-2,,50.62,standard-107,45
+18,2026-12-26T19:41:17.125Z,similar_long_moved,7176,ch04-full-standard,stop,false,total,16000,middle,24819,standard-107-total-2,,30.52,standard-107,45
+45,2026-12-26T19:38:19.844Z,similar_mid,6387,ch04-full-standard,stop,true,total,16000,middle,8720,standard-107-total-2,,36.25,standard-107,45
+15,2026-12-26T19:39:49.401Z,unrelated_long,5566,ch04-full-standard,stop,false,total,16000,middle,24655,standard-107-total-2,,26.23,standard-107,45
+Foxglove Outdoors,2026-12-26T19:44:07.797Z,short,6160,ch04-full-standard,stop,true,cheapest,16000,start,2407,standard-108-cheapest-1,,28.18,standard-108,Foxglove Outdoors
+Foxglove Outdoors,2026-12-26T19:44:37.214Z,similar_long,5101,ch04-full-standard,stop,true,cheapest,16000,start,24736,standard-108-cheapest-1,,24.1,standard-108,Foxglove Outdoors
+Red Canyon Gear,2026-12-26T19:43:33.598Z,similar_long_moved,6558,ch04-full-standard,stop,false,cheapest,16000,start,24736,standard-108-cheapest-1,,32.82,standard-108,Foxglove Outdoors
+Foxglove Outdoors,2026-12-26T19:43:08.512Z,similar_mid,5145,ch04-full-standard,stop,true,cheapest,16000,start,8729,standard-108-cheapest-1,,23.76,standard-108,Foxglove Outdoors
+Red Canyon Gear,2026-12-26T19:42:48.981Z,unrelated_long,4341,ch04-full-standard,stop,false,cheapest,16000,start,24774,standard-108-cheapest-1,,18.25,standard-108,Foxglove Outdoors
+Bluebird Trading,2026-12-26T19:44:07.797Z,short,6160,ch04-full-standard,stop,true,cheapest,16000,middle,2407,standard-108-cheapest-2,,28.18,standard-108,Bluebird Trading
+Bluebird Trading,2026-12-26T19:44:37.214Z,similar_long,5101,ch04-full-standard,stop,true,cheapest,16000,middle,24736,standard-108-cheapest-2,,24.1,standard-108,Bluebird Trading
+Bluebird Trading,2026-12-26T19:43:33.598Z,similar_long_moved,6558,ch04-full-standard,stop,true,cheapest,16000,middle,24736,standard-108-cheapest-2,,32.82,standard-108,Bluebird Trading
+Bluebird Trading,2026-12-26T19:43:08.512Z,similar_mid,5145,ch04-full-standard,stop,true,cheapest,16000,middle,8729,standard-108-cheapest-2,,23.76,standard-108,Bluebird Trading
+Bluebird Trading,2026-12-26T19:42:48.981Z,unrelated_long,4341,ch04-full-standard,stop,true,cheapest,16000,middle,24774,standard-108-cheapest-2,,18.25,standard-108,Bluebird Trading
+2,2026-12-26T19:44:07.797Z,short,6160,ch04-full-standard,stop,false,count,16000,start,2407,standard-108-count-1,,28.18,standard-108,3
+3,2026-12-26T19:44:37.214Z,similar_long,5101,ch04-full-standard,stop,true,count,16000,start,24736,standard-108-count-1,,24.1,standard-108,3
+1,2026-12-26T19:43:33.598Z,similar_long_moved,6558,ch04-full-standard,stop,false,count,16000,start,24736,standard-108-count-1,,32.82,standard-108,3
+3,2026-12-26T19:43:08.512Z,similar_mid,5145,ch04-full-standard,stop,true,count,16000,start,8729,standard-108-count-1,,23.76,standard-108,3
+3,2026-12-26T19:42:48.981Z,unrelated_long,4341,ch04-full-standard,stop,true,count,16000,start,24774,standard-108-count-1,,18.25,standard-108,3
+3,2026-12-26T19:44:07.797Z,short,6160,ch04-full-standard,stop,false,count,16000,middle,2407,standard-108-count-2,,28.18,standard-108,4
+2,2026-12-26T19:44:37.214Z,similar_long,5101,ch04-full-standard,stop,false,count,16000,middle,24736,standard-108-count-2,,24.1,standard-108,4
+2,2026-12-26T19:43:33.598Z,similar_long_moved,6558,ch04-full-standard,stop,false,count,16000,middle,24736,standard-108-count-2,,32.82,standard-108,4
+2,2026-12-26T19:43:08.512Z,similar_mid,5145,ch04-full-standard,stop,false,count,16000,middle,8729,standard-108-count-2,,23.76,standard-108,4
+2,2026-12-26T19:42:48.981Z,unrelated_long,4341,ch04-full-standard,stop,false,count,16000,middle,24774,standard-108-count-2,,18.25,standard-108,4
+2025-10-27,2026-12-26T19:44:07.797Z,short,6160,ch04-full-standard,stop,true,deadline,16000,end,2407,standard-108-deadline-1,,28.18,standard-108,2025-10-27
+2025-10-27,2026-12-26T19:44:37.214Z,similar_long,5101,ch04-full-standard,stop,true,deadline,16000,end,24736,standard-108-deadline-1,,24.1,standard-108,2025-10-27
+2025-10-27,2026-12-26T19:43:33.598Z,similar_long_moved,6558,ch04-full-standard,stop,true,deadline,16000,end,24736,standard-108-deadline-1,,32.82,standard-108,2025-10-27
+2025-10-27,2026-12-26T19:43:08.512Z,similar_mid,5145,ch04-full-standard,stop,true,deadline,16000,end,8729,standard-108-deadline-1,,23.76,standard-108,2025-10-27
+2025-10-27,2026-12-26T19:42:48.981Z,unrelated_long,4341,ch04-full-standard,stop,true,deadline,16000,end,24774,standard-108-deadline-1,,18.25,standard-108,2025-10-27
+2025-11-22,2026-12-26T19:44:07.797Z,short,6160,ch04-full-standard,stop,true,deadline,16000,middle,2407,standard-108-deadline-2,,28.18,standard-108,2025-11-22
+2025-11-22,2026-12-26T19:44:37.214Z,similar_long,5101,ch04-full-standard,stop,true,deadline,16000,middle,24736,standard-108-deadline-2,,24.1,standard-108,2025-11-22
+2025-11-11,2026-12-26T19:43:33.598Z,similar_long_moved,6558,ch04-full-standard,stop,false,deadline,16000,middle,24736,standard-108-deadline-2,,32.82,standard-108,2025-11-22
+2025-11-22,2026-12-26T19:43:08.512Z,similar_mid,5145,ch04-full-standard,stop,true,deadline,16000,middle,8729,standard-108-deadline-2,,23.76,standard-108,2025-11-22
+2025-11-22,2026-12-26T19:42:48.981Z,unrelated_long,4341,ch04-full-standard,stop,true,deadline,16000,middle,24774,standard-108-deadline-2,,18.25,standard-108,2025-11-22
+27,2026-12-26T19:44:07.797Z,short,6160,ch04-full-standard,stop,true,difference,16000,start,2407,standard-108-difference-1,,28.18,standard-108,27
+4,2026-12-26T19:44:37.214Z,similar_long,5101,ch04-full-standard,stop,false,difference,16000,start,24736,standard-108-difference-1,,24.1,standard-108,27
+33,2026-12-26T19:43:33.598Z,similar_long_moved,6558,ch04-full-standard,stop,false,difference,16000,start,24736,standard-108-difference-1,,32.82,standard-108,27
+27,2026-12-26T19:43:08.512Z,similar_mid,5145,ch04-full-standard,stop,true,difference,16000,start,8729,standard-108-difference-1,,23.76,standard-108,27
+4,2026-12-26T19:42:48.981Z,unrelated_long,4341,ch04-full-standard,stop,false,difference,16000,start,24774,standard-108-difference-1,,18.25,standard-108,27
+15,2026-12-26T19:44:07.797Z,short,6160,ch04-full-standard,stop,true,difference,16000,middle,2407,standard-108-difference-2,,28.18,standard-108,15
+29,2026-12-26T19:44:37.214Z,similar_long,5101,ch04-full-standard,stop,false,difference,16000,middle,24736,standard-108-difference-2,,24.1,standard-108,15
+5,2026-12-26T19:43:33.598Z,similar_long_moved,6558,ch04-full-standard,stop,false,difference,16000,middle,24736,standard-108-difference-2,,32.82,standard-108,15
+29,2026-12-26T19:43:08.512Z,similar_mid,5145,ch04-full-standard,stop,false,difference,16000,middle,8729,standard-108-difference-2,,23.76,standard-108,15
+15,2026-12-26T19:42:48.981Z,unrelated_long,4341,ch04-full-standard,stop,true,difference,16000,middle,24774,standard-108-difference-2,,18.25,standard-108,15
+28,2026-12-26T19:44:07.797Z,short,6160,ch04-full-standard,stop,false,in_force,16000,end,2407,standard-108-in_force-1,,28.18,standard-108,6
+32,2026-12-26T19:44:37.214Z,similar_long,5101,ch04-full-standard,stop,false,in_force,16000,end,24736,standard-108-in_force-1,,24.1,standard-108,6
+6,2026-12-26T19:43:33.598Z,similar_long_moved,6558,ch04-full-standard,stop,true,in_force,16000,end,24736,standard-108-in_force-1,,32.82,standard-108,6
+28,2026-12-26T19:43:08.512Z,similar_mid,5145,ch04-full-standard,stop,false,in_force,16000,end,8729,standard-108-in_force-1,,23.76,standard-108,6
+6,2026-12-26T19:42:48.981Z,unrelated_long,4341,ch04-full-standard,stop,true,in_force,16000,end,24774,standard-108-in_force-1,,18.25,standard-108,6
+15,2026-12-26T19:44:07.797Z,short,6160,ch04-full-standard,stop,true,in_force,16000,middle,2407,standard-108-in_force-2,,28.18,standard-108,15
+27,2026-12-26T19:44:37.214Z,similar_long,5101,ch04-full-standard,stop,false,in_force,16000,middle,24736,standard-108-in_force-2,,24.1,standard-108,15
+27,2026-12-26T19:43:33.598Z,similar_long_moved,6558,ch04-full-standard,stop,false,in_force,16000,middle,24736,standard-108-in_force-2,,32.82,standard-108,15
+15,2026-12-26T19:43:08.512Z,similar_mid,5145,ch04-full-standard,stop,true,in_force,16000,middle,8729,standard-108-in_force-2,,23.76,standard-108,15
+27,2026-12-26T19:42:48.981Z,unrelated_long,4341,ch04-full-standard,stop,false,in_force,16000,middle,24774,standard-108-in_force-2,,18.25,standard-108,15
+34,2026-12-26T19:44:07.797Z,short,6160,ch04-full-standard,stop,true,total,16000,end,2407,standard-108-total-1,,28.18,standard-108,34
+13,2026-12-26T19:44:37.214Z,similar_long,5101,ch04-full-standard,stop,false,total,16000,end,24736,standard-108-total-1,,24.1,standard-108,34
+46,2026-12-26T19:43:33.598Z,similar_long_moved,6558,ch04-full-standard,stop,false,total,16000,end,24736,standard-108-total-1,,32.82,standard-108,34
+34,2026-12-26T19:43:08.512Z,similar_mid,5145,ch04-full-standard,stop,true,total,16000,end,8729,standard-108-total-1,,23.76,standard-108,34
+34,2026-12-26T19:42:48.981Z,unrelated_long,4341,ch04-full-standard,stop,true,total,16000,end,24774,standard-108-total-1,,18.25,standard-108,34
+32,2026-12-26T19:44:07.797Z,short,6160,ch04-full-standard,stop,false,total,16000,middle,2407,standard-108-total-2,,28.18,standard-108,26
+31,2026-12-26T19:44:37.214Z,similar_long,5101,ch04-full-standard,stop,false,total,16000,middle,24736,standard-108-total-2,,24.1,standard-108,26
+32,2026-12-26T19:43:33.598Z,similar_long_moved,6558,ch04-full-standard,stop,false,total,16000,middle,24736,standard-108-total-2,,32.82,standard-108,26
+13,2026-12-26T19:43:08.512Z,similar_mid,5145,ch04-full-standard,stop,false,total,16000,middle,8729,standard-108-total-2,,23.76,standard-108,26
+31,2026-12-26T19:42:48.981Z,unrelated_long,4341,ch04-full-standard,stop,false,total,16000,middle,24774,standard-108-total-2,,18.25,standard-108,26
+Bluebird Trading,2026-12-26T19:45:33.780Z,short,5935,ch04-full-standard,stop,true,cheapest,16000,end,2439,standard-109-cheapest-1,,24.79,standard-109,Bluebird Trading
+Copper Basin Trading,2026-12-26T19:47:27.347Z,similar_long,9895,ch04-full-standard,stop,false,cheapest,16000,end,24722,standard-109-cheapest-1,,40.12,standard-109,Bluebird Trading
+Copper Basin Trading,2026-12-26T19:48:08.761Z,similar_long_moved,12050,ch04-full-standard,stop,false,cheapest,16000,end,24747,standard-109-cheapest-1,,48.42,standard-109,Bluebird Trading
+Copper Basin Trading,2026-12-26T19:46:59.883Z,similar_mid,6633,ch04-full-standard,stop,false,cheapest,16000,end,8765,standard-109-cheapest-1,,26.0,standard-109,Bluebird Trading
+Bluebird Trading,2026-12-26T19:45:02.561Z,unrelated_long,6754,ch04-full-standard,stop,true,cheapest,16000,end,24446,standard-109-cheapest-1,,29.88,standard-109,Bluebird Trading
+Silver Fox Sports,2026-12-26T19:45:33.780Z,short,5935,ch04-full-standard,stop,true,cheapest,16000,middle,2439,standard-109-cheapest-2,,24.79,standard-109,Silver Fox Sports
+Birch & Pine,2026-12-26T19:47:27.347Z,similar_long,9895,ch04-full-standard,stop,false,cheapest,16000,middle,24722,standard-109-cheapest-2,,40.12,standard-109,Silver Fox Sports
+Birch & Pine,2026-12-26T19:48:08.761Z,similar_long_moved,12050,ch04-full-standard,stop,false,cheapest,16000,middle,24747,standard-109-cheapest-2,,48.42,standard-109,Silver Fox Sports
+Silver Fox Sports,2026-12-26T19:46:59.883Z,similar_mid,6633,ch04-full-standard,stop,true,cheapest,16000,middle,8765,standard-109-cheapest-2,,26.0,standard-109,Silver Fox Sports
+Birch & Pine,2026-12-26T19:45:02.561Z,unrelated_long,6754,ch04-full-standard,stop,false,cheapest,16000,middle,24446,standard-109-cheapest-2,,29.88,standard-109,Silver Fox Sports
+5,2026-12-26T19:45:33.780Z,short,5935,ch04-full-standard,stop,true,count,16000,end,2439,standard-109-count-1,,24.79,standard-109,5
+3,2026-12-26T19:47:27.347Z,similar_long,9895,ch04-full-standard,stop,false,count,16000,end,24722,standard-109-count-1,,40.12,standard-109,5
+2,2026-12-26T19:48:08.761Z,similar_long_moved,12050,ch04-full-standard,stop,false,count,16000,end,24747,standard-109-count-1,,48.42,standard-109,5
+3,2026-12-26T19:46:59.883Z,similar_mid,6633,ch04-full-standard,stop,false,count,16000,end,8765,standard-109-count-1,,26.0,standard-109,5
+4,2026-12-26T19:45:02.561Z,unrelated_long,6754,ch04-full-standard,stop,false,count,16000,end,24446,standard-109-count-1,,29.88,standard-109,5
+4,2026-12-26T19:45:33.780Z,short,5935,ch04-full-standard,stop,true,count,16000,middle,2439,standard-109-count-2,,24.79,standard-109,4
+3,2026-12-26T19:47:27.347Z,similar_long,9895,ch04-full-standard,stop,false,count,16000,middle,24722,standard-109-count-2,,40.12,standard-109,4
+1,2026-12-26T19:48:08.761Z,similar_long_moved,12050,ch04-full-standard,stop,false,count,16000,middle,24747,standard-109-count-2,,48.42,standard-109,4
+2,2026-12-26T19:46:59.883Z,similar_mid,6633,ch04-full-standard,stop,false,count,16000,middle,8765,standard-109-count-2,,26.0,standard-109,4
+2,2026-12-26T19:45:02.561Z,unrelated_long,6754,ch04-full-standard,stop,false,count,16000,middle,24446,standard-109-count-2,,29.88,standard-109,4
+2025-05-01,2026-12-26T19:45:33.780Z,short,5935,ch04-full-standard,stop,true,deadline,16000,end,2439,standard-109-deadline-1,,24.79,standard-109,2025-05-01
+2025-05-01,2026-12-26T19:47:27.347Z,similar_long,9895,ch04-full-standard,stop,true,deadline,16000,end,24722,standard-109-deadline-1,,40.12,standard-109,2025-05-01
+2025-05-01,2026-12-26T19:48:08.761Z,similar_long_moved,12050,ch04-full-standard,stop,true,deadline,16000,end,24747,standard-109-deadline-1,,48.42,standard-109,2025-05-01
+2025-05-01,2026-12-26T19:46:59.883Z,similar_mid,6633,ch04-full-standard,stop,true,deadline,16000,end,8765,standard-109-deadline-1,,26.0,standard-109,2025-05-01
+2025-05-01,2026-12-26T19:45:02.561Z,unrelated_long,6754,ch04-full-standard,stop,true,deadline,16000,end,24446,standard-109-deadline-1,,29.88,standard-109,2025-05-01
+2025-08-07,2026-12-26T19:45:33.780Z,short,5935,ch04-full-standard,stop,false,deadline,16000,middle,2439,standard-109-deadline-2,,24.79,standard-109,2025-09-04
+2025-08-07,2026-12-26T19:47:27.347Z,similar_long,9895,ch04-full-standard,stop,false,deadline,16000,middle,24722,standard-109-deadline-2,,40.12,standard-109,2025-09-04
+2025-08-07,2026-12-26T19:48:08.761Z,similar_long_moved,12050,ch04-full-standard,stop,false,deadline,16000,middle,24747,standard-109-deadline-2,,48.42,standard-109,2025-09-04
+2025-09-04,2026-12-26T19:46:59.883Z,similar_mid,6633,ch04-full-standard,stop,true,deadline,16000,middle,8765,standard-109-deadline-2,,26.0,standard-109,2025-09-04
+2025-08-07,2026-12-26T19:45:02.561Z,unrelated_long,6754,ch04-full-standard,stop,false,deadline,16000,middle,24446,standard-109-deadline-2,,29.88,standard-109,2025-09-04
+18,2026-12-26T19:45:33.780Z,short,5935,ch04-full-standard,stop,true,difference,16000,start,2439,standard-109-difference-1,,24.79,standard-109,18
+0,2026-12-26T19:47:27.347Z,similar_long,9895,ch04-full-standard,stop,false,difference,16000,start,24722,standard-109-difference-1,,40.12,standard-109,18
+6,2026-12-26T19:48:08.761Z,similar_long_moved,12050,ch04-full-standard,stop,false,difference,16000,start,24747,standard-109-difference-1,,48.42,standard-109,18
+17,2026-12-26T19:46:59.883Z,similar_mid,6633,ch04-full-standard,stop,false,difference,16000,start,8765,standard-109-difference-1,,26.0,standard-109,18
+6,2026-12-26T19:45:02.561Z,unrelated_long,6754,ch04-full-standard,stop,false,difference,16000,start,24446,standard-109-difference-1,,29.88,standard-109,18
+24,2026-12-26T19:45:33.780Z,short,5935,ch04-full-standard,stop,true,difference,16000,middle,2439,standard-109-difference-2,,24.79,standard-109,24
+24,2026-12-26T19:47:27.347Z,similar_long,9895,ch04-full-standard,stop,true,difference,16000,middle,24722,standard-109-difference-2,,40.12,standard-109,24
+24,2026-12-26T19:48:08.761Z,similar_long_moved,12050,ch04-full-standard,stop,true,difference,16000,middle,24747,standard-109-difference-2,,48.42,standard-109,24
+24,2026-12-26T19:46:59.883Z,similar_mid,6633,ch04-full-standard,stop,true,difference,16000,middle,8765,standard-109-difference-2,,26.0,standard-109,24
+24,2026-12-26T19:45:02.561Z,unrelated_long,6754,ch04-full-standard,stop,true,difference,16000,middle,24446,standard-109-difference-2,,29.88,standard-109,24
+28,2026-12-26T19:45:33.780Z,short,5935,ch04-full-standard,stop,true,in_force,16000,start,2439,standard-109-in_force-1,,24.79,standard-109,28
+18,2026-12-26T19:47:27.347Z,similar_long,9895,ch04-full-standard,stop,false,in_force,16000,start,24722,standard-109-in_force-1,,40.12,standard-109,28
+7,2026-12-26T19:48:08.761Z,similar_long_moved,12050,ch04-full-standard,stop,false,in_force,16000,start,24747,standard-109-in_force-1,,48.42,standard-109,28
+7,2026-12-26T19:46:59.883Z,similar_mid,6633,ch04-full-standard,stop,false,in_force,16000,start,8765,standard-109-in_force-1,,26.0,standard-109,28
+28,2026-12-26T19:45:02.561Z,unrelated_long,6754,ch04-full-standard,stop,true,in_force,16000,start,24446,standard-109-in_force-1,,29.88,standard-109,28
+35,2026-12-26T19:45:33.780Z,short,5935,ch04-full-standard,stop,true,in_force,16000,middle,2439,standard-109-in_force-2,,24.79,standard-109,35
+56,2026-12-26T19:47:27.347Z,similar_long,9895,ch04-full-standard,stop,false,in_force,16000,middle,24722,standard-109-in_force-2,,40.12,standard-109,35
+35,2026-12-26T19:48:08.761Z,similar_long_moved,12050,ch04-full-standard,stop,true,in_force,16000,middle,24747,standard-109-in_force-2,,48.42,standard-109,35
+35,2026-12-26T19:46:59.883Z,similar_mid,6633,ch04-full-standard,stop,true,in_force,16000,middle,8765,standard-109-in_force-2,,26.0,standard-109,35
+35,2026-12-26T19:45:02.561Z,unrelated_long,6754,ch04-full-standard,stop,true,in_force,16000,middle,24446,standard-109-in_force-2,,29.88,standard-109,35
+29,2026-12-26T19:45:33.780Z,short,5935,ch04-full-standard,stop,true,total,16000,start,2439,standard-109-total-1,,24.79,standard-109,29
+29,2026-12-26T19:47:27.347Z,similar_long,9895,ch04-full-standard,stop,true,total,16000,start,24722,standard-109-total-1,,40.12,standard-109,29
+29,2026-12-26T19:48:08.761Z,similar_long_moved,12050,ch04-full-standard,stop,true,total,16000,start,24747,standard-109-total-1,,48.42,standard-109,29
+29,2026-12-26T19:46:59.883Z,similar_mid,6633,ch04-full-standard,stop,true,total,16000,start,8765,standard-109-total-1,,26.0,standard-109,29
+56,2026-12-26T19:45:02.561Z,unrelated_long,6754,ch04-full-standard,stop,false,total,16000,start,24446,standard-109-total-1,,29.88,standard-109,29
+42,2026-12-26T19:45:33.780Z,short,5935,ch04-full-standard,stop,true,total,16000,middle,2439,standard-109-total-2,,24.79,standard-109,42
+58,2026-12-26T19:47:27.347Z,similar_long,9895,ch04-full-standard,stop,false,total,16000,middle,24722,standard-109-total-2,,40.12,standard-109,42
+42,2026-12-26T19:48:08.761Z,similar_long_moved,12050,ch04-full-standard,stop,true,total,16000,middle,24747,standard-109-total-2,,48.42,standard-109,42
+42,2026-12-26T19:46:59.883Z,similar_mid,6633,ch04-full-standard,stop,true,total,16000,middle,8765,standard-109-total-2,,26.0,standard-109,42
+58,2026-12-26T19:45:02.561Z,unrelated_long,6754,ch04-full-standard,stop,false,total,16000,middle,24446,standard-109-total-2,,29.88,standard-109,42
+Eagle River Trading,2026-12-26T19:51:21.967Z,short,6518,ch04-full-standard,stop,true,cheapest,16000,end,2594,standard-110-cheapest-1,,26.76,standard-110,Eagle River Trading
+Eagle River Trading,2026-12-26T19:55:40.632Z,similar_long,8509,ch04-full-standard,stop,true,cheapest,16000,end,24775,standard-110-cheapest-1,,39.14,standard-110,Eagle River Trading
+Eagle River Trading,2026-12-26T19:53:50.245Z,similar_long_moved,5923,ch04-full-standard,stop,true,cheapest,16000,end,24775,standard-110-cheapest-1,,25.36,standard-110,Eagle River Trading
+Eagle River Trading,2026-12-26T19:54:16.817Z,similar_mid,5311,ch04-full-standard,stop,true,cheapest,16000,end,8724,standard-110-cheapest-1,,22.49,standard-110,Eagle River Trading
+Eagle River Trading,2026-12-26T19:50:59.026Z,unrelated_long,4886,ch04-full-standard,stop,true,cheapest,16000,end,24682,standard-110-cheapest-1,,20.95,standard-110,Eagle River Trading
+Blue Mesa Supply,2026-12-26T19:51:21.967Z,short,6518,ch04-full-standard,stop,true,cheapest,16000,middle,2594,standard-110-cheapest-2,,26.76,standard-110,Blue Mesa Supply
+Timber Creek Sports,2026-12-26T19:55:40.632Z,similar_long,8509,ch04-full-standard,stop,false,cheapest,16000,middle,24775,standard-110-cheapest-2,,39.14,standard-110,Blue Mesa Supply
+Blue Mesa Supply,2026-12-26T19:53:50.245Z,similar_long_moved,5923,ch04-full-standard,stop,true,cheapest,16000,middle,24775,standard-110-cheapest-2,,25.36,standard-110,Blue Mesa Supply
+Timber Creek Sports,2026-12-26T19:54:16.817Z,similar_mid,5311,ch04-full-standard,stop,false,cheapest,16000,middle,8724,standard-110-cheapest-2,,22.49,standard-110,Blue Mesa Supply
+Blue Mesa Supply,2026-12-26T19:50:59.026Z,unrelated_long,4886,ch04-full-standard,stop,true,cheapest,16000,middle,24682,standard-110-cheapest-2,,20.95,standard-110,Blue Mesa Supply
+4,2026-12-26T19:51:21.967Z,short,6518,ch04-full-standard,stop,true,count,16000,end,2594,standard-110-count-1,,26.76,standard-110,4
+2,2026-12-26T19:55:40.632Z,similar_long,8509,ch04-full-standard,stop,false,count,16000,end,24775,standard-110-count-1,,39.14,standard-110,4
+1,2026-12-26T19:53:50.245Z,similar_long_moved,5923,ch04-full-standard,stop,false,count,16000,end,24775,standard-110-count-1,,25.36,standard-110,4
+3,2026-12-26T19:54:16.817Z,similar_mid,5311,ch04-full-standard,stop,false,count,16000,end,8724,standard-110-count-1,,22.49,standard-110,4
+3,2026-12-26T19:50:59.026Z,unrelated_long,4886,ch04-full-standard,stop,false,count,16000,end,24682,standard-110-count-1,,20.95,standard-110,4
+4,2026-12-26T19:51:21.967Z,short,6518,ch04-full-standard,stop,true,count,16000,middle,2594,standard-110-count-2,,26.76,standard-110,4
+2,2026-12-26T19:55:40.632Z,similar_long,8509,ch04-full-standard,stop,false,count,16000,middle,24775,standard-110-count-2,,39.14,standard-110,4
+1,2026-12-26T19:53:50.245Z,similar_long_moved,5923,ch04-full-standard,stop,false,count,16000,middle,24775,standard-110-count-2,,25.36,standard-110,4
+4,2026-12-26T19:54:16.817Z,similar_mid,5311,ch04-full-standard,stop,true,count,16000,middle,8724,standard-110-count-2,,22.49,standard-110,4
+3,2026-12-26T19:50:59.026Z,unrelated_long,4886,ch04-full-standard,stop,false,count,16000,middle,24682,standard-110-count-2,,20.95,standard-110,4
+2024-11-05,2026-12-26T19:51:21.967Z,short,6518,ch04-full-standard,stop,true,deadline,16000,start,2594,standard-110-deadline-1,,26.76,standard-110,2024-11-05
+2024-10-29,2026-12-26T19:55:40.632Z,similar_long,8509,ch04-full-standard,stop,false,deadline,16000,start,24775,standard-110-deadline-1,,39.14,standard-110,2024-11-05
+2024-11-05,2026-12-26T19:53:50.245Z,similar_long_moved,5923,ch04-full-standard,stop,true,deadline,16000,start,24775,standard-110-deadline-1,,25.36,standard-110,2024-11-05
+2024-10-29,2026-12-26T19:54:16.817Z,similar_mid,5311,ch04-full-standard,stop,false,deadline,16000,start,8724,standard-110-deadline-1,,22.49,standard-110,2024-11-05
+2024-10-29,2026-12-26T19:50:59.026Z,unrelated_long,4886,ch04-full-standard,stop,false,deadline,16000,start,24682,standard-110-deadline-1,,20.95,standard-110,2024-11-05
+2025-09-11,2026-12-26T19:51:21.967Z,short,6518,ch04-full-standard,stop,true,deadline,16000,middle,2594,standard-110-deadline-2,,26.76,standard-110,2025-09-11
+2025-09-11,2026-12-26T19:55:40.632Z,similar_long,8509,ch04-full-standard,stop,true,deadline,16000,middle,24775,standard-110-deadline-2,,39.14,standard-110,2025-09-11
+2025-09-11,2026-12-26T19:53:50.245Z,similar_long_moved,5923,ch04-full-standard,stop,true,deadline,16000,middle,24775,standard-110-deadline-2,,25.36,standard-110,2025-09-11
+2025-09-11,2026-12-26T19:54:16.817Z,similar_mid,5311,ch04-full-standard,stop,true,deadline,16000,middle,8724,standard-110-deadline-2,,22.49,standard-110,2025-09-11
+2025-09-11,2026-12-26T19:50:59.026Z,unrelated_long,4886,ch04-full-standard,stop,true,deadline,16000,middle,24682,standard-110-deadline-2,,20.95,standard-110,2025-09-11
+10,2026-12-26T19:51:21.967Z,short,6518,ch04-full-standard,stop,true,difference,16000,start,2594,standard-110-difference-1,,26.76,standard-110,10
+10,2026-12-26T19:55:40.632Z,similar_long,8509,ch04-full-standard,stop,true,difference,16000,start,24775,standard-110-difference-1,,39.14,standard-110,10
+10,2026-12-26T19:53:50.245Z,similar_long_moved,5923,ch04-full-standard,stop,true,difference,16000,start,24775,standard-110-difference-1,,25.36,standard-110,10
+13,2026-12-26T19:54:16.817Z,similar_mid,5311,ch04-full-standard,stop,false,difference,16000,start,8724,standard-110-difference-1,,22.49,standard-110,10
+10,2026-12-26T19:50:59.026Z,unrelated_long,4886,ch04-full-standard,stop,true,difference,16000,start,24682,standard-110-difference-1,,20.95,standard-110,10
+1,2026-12-26T19:51:21.967Z,short,6518,ch04-full-standard,stop,false,difference,16000,middle,2594,standard-110-difference-2,,26.76,standard-110,19
+24,2026-12-26T19:55:40.632Z,similar_long,8509,ch04-full-standard,stop,false,difference,16000,middle,24775,standard-110-difference-2,,39.14,standard-110,19
+1,2026-12-26T19:53:50.245Z,similar_long_moved,5923,ch04-full-standard,stop,false,difference,16000,middle,24775,standard-110-difference-2,,25.36,standard-110,19
+1,2026-12-26T19:54:16.817Z,similar_mid,5311,ch04-full-standard,stop,false,difference,16000,middle,8724,standard-110-difference-2,,22.49,standard-110,19
+9,2026-12-26T19:50:59.026Z,unrelated_long,4886,ch04-full-standard,stop,false,difference,16000,middle,24682,standard-110-difference-2,,20.95,standard-110,19
+18,2026-12-26T19:51:21.967Z,short,6518,ch04-full-standard,stop,true,in_force,16000,start,2594,standard-110-in_force-1,,26.76,standard-110,18
+12,2026-12-26T19:55:40.632Z,similar_long,8509,ch04-full-standard,stop,false,in_force,16000,start,24775,standard-110-in_force-1,,39.14,standard-110,18
+6,2026-12-26T19:53:50.245Z,similar_long_moved,5923,ch04-full-standard,stop,false,in_force,16000,start,24775,standard-110-in_force-1,,25.36,standard-110,18
+18,2026-12-26T19:54:16.817Z,similar_mid,5311,ch04-full-standard,stop,true,in_force,16000,start,8724,standard-110-in_force-1,,22.49,standard-110,18
+18,2026-12-26T19:50:59.026Z,unrelated_long,4886,ch04-full-standard,stop,true,in_force,16000,start,24682,standard-110-in_force-1,,20.95,standard-110,18
+22,2026-12-26T19:51:21.967Z,short,6518,ch04-full-standard,stop,false,in_force,16000,middle,2594,standard-110-in_force-2,,26.76,standard-110,28
+28,2026-12-26T19:55:40.632Z,similar_long,8509,ch04-full-standard,stop,true,in_force,16000,middle,24775,standard-110-in_force-2,,39.14,standard-110,28
+22,2026-12-26T19:53:50.245Z,similar_long_moved,5923,ch04-full-standard,stop,false,in_force,16000,middle,24775,standard-110-in_force-2,,25.36,standard-110,28
+17,2026-12-26T19:54:16.817Z,similar_mid,5311,ch04-full-standard,stop,false,in_force,16000,middle,8724,standard-110-in_force-2,,22.49,standard-110,28
+28,2026-12-26T19:50:59.026Z,unrelated_long,4886,ch04-full-standard,stop,true,in_force,16000,middle,24682,standard-110-in_force-2,,20.95,standard-110,28
+30,2026-12-26T19:51:21.967Z,short,6518,ch04-full-standard,stop,true,total,16000,end,2594,standard-110-total-1,,26.76,standard-110,30
+30,2026-12-26T19:55:40.632Z,similar_long,8509,ch04-full-standard,stop,true,total,16000,end,24775,standard-110-total-1,,39.14,standard-110,30
+30,2026-12-26T19:53:50.245Z,similar_long_moved,5923,ch04-full-standard,stop,true,total,16000,end,24775,standard-110-total-1,,25.36,standard-110,30
+30,2026-12-26T19:54:16.817Z,similar_mid,5311,ch04-full-standard,stop,true,total,16000,end,8724,standard-110-total-1,,22.49,standard-110,30
+30,2026-12-26T19:50:59.026Z,unrelated_long,4886,ch04-full-standard,stop,true,total,16000,end,24682,standard-110-total-1,,20.95,standard-110,30
+43,2026-12-26T19:51:21.967Z,short,6518,ch04-full-standard,stop,true,total,16000,middle,2594,standard-110-total-2,,26.76,standard-110,43
+36,2026-12-26T19:55:40.632Z,similar_long,8509,ch04-full-standard,stop,false,total,16000,middle,24775,standard-110-total-2,,39.14,standard-110,43
+31,2026-12-26T19:53:50.245Z,similar_long_moved,5923,ch04-full-standard,stop,false,total,16000,middle,24775,standard-110-total-2,,25.36,standard-110,43
+31,2026-12-26T19:54:16.817Z,similar_mid,5311,ch04-full-standard,stop,false,total,16000,middle,8724,standard-110-total-2,,22.49,standard-110,43
+43,2026-12-26T19:50:59.026Z,unrelated_long,4886,ch04-full-standard,stop,true,total,16000,middle,24682,standard-110-total-2,,20.95,standard-110,43
+Northgate Outdoors,2026-12-26T20:01:54.376Z,short,4977,ch04-full-standard,stop,true,cheapest,16000,end,2592,standard-111-cheapest-1,,20.93,standard-111,Northgate Outdoors
+Willow Bend Sports,2026-12-26T19:57:33.011Z,similar_long,8479,ch04-full-standard,stop,false,cheapest,16000,end,24651,standard-111-cheapest-1,,37.84,standard-111,Northgate Outdoors
+Willow Bend Sports,2026-12-26T19:56:21.148Z,similar_long_moved,7186,ch04-full-standard,stop,false,cheapest,16000,end,24651,standard-111-cheapest-1,,31.08,standard-111,Northgate Outdoors
+Northgate Outdoors,2026-12-26T19:56:54.091Z,similar_mid,8445,ch04-full-standard,stop,true,cheapest,16000,end,8643,standard-111-cheapest-1,,37.61,standard-111,Northgate Outdoors
+Northgate Outdoors,2026-12-26T19:59:12.217Z,unrelated_long,7204,ch04-full-standard,stop,true,cheapest,16000,end,24716,standard-111-cheapest-1,,40.74,standard-111,Northgate Outdoors
+Aspen Hill Outdoors,2026-12-26T20:01:54.376Z,short,4977,ch04-full-standard,stop,true,cheapest,16000,middle,2592,standard-111-cheapest-2,,20.93,standard-111,Aspen Hill Outdoors
+Aspen Hill Outdoors,2026-12-26T19:57:33.011Z,similar_long,8479,ch04-full-standard,stop,true,cheapest,16000,middle,24651,standard-111-cheapest-2,,37.84,standard-111,Aspen Hill Outdoors
+Aspen Hill Outdoors,2026-12-26T19:56:21.148Z,similar_long_moved,7186,ch04-full-standard,stop,true,cheapest,16000,middle,24651,standard-111-cheapest-2,,31.08,standard-111,Aspen Hill Outdoors
+Aspen Hill Outdoors,2026-12-26T19:56:54.091Z,similar_mid,8445,ch04-full-standard,stop,true,cheapest,16000,middle,8643,standard-111-cheapest-2,,37.61,standard-111,Aspen Hill Outdoors
+Aspen Hill Outdoors,2026-12-26T19:59:12.217Z,unrelated_long,7204,ch04-full-standard,stop,true,cheapest,16000,middle,24716,standard-111-cheapest-2,,40.74,standard-111,Aspen Hill Outdoors
+2,2026-12-26T20:01:54.376Z,short,4977,ch04-full-standard,stop,false,count,16000,end,2592,standard-111-count-1,,20.93,standard-111,3
+2,2026-12-26T19:57:33.011Z,similar_long,8479,ch04-full-standard,stop,false,count,16000,end,24651,standard-111-count-1,,37.84,standard-111,3
+1,2026-12-26T19:56:21.148Z,similar_long_moved,7186,ch04-full-standard,stop,false,count,16000,end,24651,standard-111-count-1,,31.08,standard-111,3
+2,2026-12-26T19:56:54.091Z,similar_mid,8445,ch04-full-standard,stop,false,count,16000,end,8643,standard-111-count-1,,37.61,standard-111,3
+3,2026-12-26T19:59:12.217Z,unrelated_long,7204,ch04-full-standard,stop,true,count,16000,end,24716,standard-111-count-1,,40.74,standard-111,3
+3,2026-12-26T20:01:54.376Z,short,4977,ch04-full-standard,stop,true,count,16000,middle,2592,standard-111-count-2,,20.93,standard-111,3
+3,2026-12-26T19:57:33.011Z,similar_long,8479,ch04-full-standard,stop,true,count,16000,middle,24651,standard-111-count-2,,37.84,standard-111,3
+2,2026-12-26T19:56:21.148Z,similar_long_moved,7186,ch04-full-standard,stop,false,count,16000,middle,24651,standard-111-count-2,,31.08,standard-111,3
+3,2026-12-26T19:56:54.091Z,similar_mid,8445,ch04-full-standard,stop,true,count,16000,middle,8643,standard-111-count-2,,37.61,standard-111,3
+3,2026-12-26T19:59:12.217Z,unrelated_long,7204,ch04-full-standard,stop,true,count,16000,middle,24716,standard-111-count-2,,40.74,standard-111,3
+2026-02-19,2026-12-26T20:01:54.376Z,short,4977,ch04-full-standard,stop,true,deadline,16000,end,2592,standard-111-deadline-1,,20.93,standard-111,2026-02-19
+2026-03-23,2026-12-26T19:57:33.011Z,similar_long,8479,ch04-full-standard,stop,false,deadline,16000,end,24651,standard-111-deadline-1,,37.84,standard-111,2026-02-19
+2026-02-19,2026-12-26T19:56:21.148Z,similar_long_moved,7186,ch04-full-standard,stop,true,deadline,16000,end,24651,standard-111-deadline-1,,31.08,standard-111,2026-02-19
+2026-02-04,2026-12-26T19:56:54.091Z,similar_mid,8445,ch04-full-standard,stop,false,deadline,16000,end,8643,standard-111-deadline-1,,37.61,standard-111,2026-02-19
+2026-03-21,2026-12-26T19:59:12.217Z,unrelated_long,7204,ch04-full-standard,stop,false,deadline,16000,end,24716,standard-111-deadline-1,,40.74,standard-111,2026-02-19
+2026-05-30,2026-12-26T20:01:54.376Z,short,4977,ch04-full-standard,stop,true,deadline,16000,middle,2592,standard-111-deadline-2,,20.93,standard-111,2026-05-30
+2026-05-27,2026-12-26T19:57:33.011Z,similar_long,8479,ch04-full-standard,stop,false,deadline,16000,middle,24651,standard-111-deadline-2,,37.84,standard-111,2026-05-30
+2026-05-27,2026-12-26T19:56:21.148Z,similar_long_moved,7186,ch04-full-standard,stop,false,deadline,16000,middle,24651,standard-111-deadline-2,,31.08,standard-111,2026-05-30
+2026-05-27,2026-12-26T19:56:54.091Z,similar_mid,8445,ch04-full-standard,stop,false,deadline,16000,middle,8643,standard-111-deadline-2,,37.61,standard-111,2026-05-30
+2026-05-30,2026-12-26T19:59:12.217Z,unrelated_long,7204,ch04-full-standard,stop,true,deadline,16000,middle,24716,standard-111-deadline-2,,40.74,standard-111,2026-05-30
+21,2026-12-26T20:01:54.376Z,short,4977,ch04-full-standard,stop,true,difference,16000,start,2592,standard-111-difference-1,,20.93,standard-111,21
+21,2026-12-26T19:57:33.011Z,similar_long,8479,ch04-full-standard,stop,true,difference,16000,start,24651,standard-111-difference-1,,37.84,standard-111,21
+16,2026-12-26T19:56:21.148Z,similar_long_moved,7186,ch04-full-standard,stop,false,difference,16000,start,24651,standard-111-difference-1,,31.08,standard-111,21
+16,2026-12-26T19:56:54.091Z,similar_mid,8445,ch04-full-standard,stop,false,difference,16000,start,8643,standard-111-difference-1,,37.61,standard-111,21
+4,2026-12-26T19:59:12.217Z,unrelated_long,7204,ch04-full-standard,stop,false,difference,16000,start,24716,standard-111-difference-1,,40.74,standard-111,21
+1,2026-12-26T20:01:54.376Z,short,4977,ch04-full-standard,stop,true,difference,16000,middle,2592,standard-111-difference-2,,20.93,standard-111,1
+17,2026-12-26T19:57:33.011Z,similar_long,8479,ch04-full-standard,stop,false,difference,16000,middle,24651,standard-111-difference-2,,37.84,standard-111,1
+17,2026-12-26T19:56:21.148Z,similar_long_moved,7186,ch04-full-standard,stop,false,difference,16000,middle,24651,standard-111-difference-2,,31.08,standard-111,1
+4,2026-12-26T19:56:54.091Z,similar_mid,8445,ch04-full-standard,stop,false,difference,16000,middle,8643,standard-111-difference-2,,37.61,standard-111,1
+24,2026-12-26T19:59:12.217Z,unrelated_long,7204,ch04-full-standard,stop,false,difference,16000,middle,24716,standard-111-difference-2,,40.74,standard-111,1
+11,2026-12-26T20:01:54.376Z,short,4977,ch04-full-standard,stop,true,in_force,16000,start,2592,standard-111-in_force-1,,20.93,standard-111,11
+11,2026-12-26T19:57:33.011Z,similar_long,8479,ch04-full-standard,stop,true,in_force,16000,start,24651,standard-111-in_force-1,,37.84,standard-111,11
+11,2026-12-26T19:56:21.148Z,similar_long_moved,7186,ch04-full-standard,stop,true,in_force,16000,start,24651,standard-111-in_force-1,,31.08,standard-111,11
+11,2026-12-26T19:56:54.091Z,similar_mid,8445,ch04-full-standard,stop,true,in_force,16000,start,8643,standard-111-in_force-1,,37.61,standard-111,11
+11,2026-12-26T19:59:12.217Z,unrelated_long,7204,ch04-full-standard,stop,true,in_force,16000,start,24716,standard-111-in_force-1,,40.74,standard-111,11
+8,2026-12-26T20:01:54.376Z,short,4977,ch04-full-standard,stop,true,in_force,16000,middle,2592,standard-111-in_force-2,,20.93,standard-111,8
+8,2026-12-26T19:57:33.011Z,similar_long,8479,ch04-full-standard,stop,true,in_force,16000,middle,24651,standard-111-in_force-2,,37.84,standard-111,8
+8,2026-12-26T19:56:21.148Z,similar_long_moved,7186,ch04-full-standard,stop,true,in_force,16000,middle,24651,standard-111-in_force-2,,31.08,standard-111,8
+8,2026-12-26T19:56:54.091Z,similar_mid,8445,ch04-full-standard,stop,true,in_force,16000,middle,8643,standard-111-in_force-2,,37.61,standard-111,8
+8,2026-12-26T19:59:12.217Z,unrelated_long,7204,ch04-full-standard,stop,true,in_force,16000,middle,24716,standard-111-in_force-2,,40.74,standard-111,8
+49,2026-12-26T20:01:54.376Z,short,4977,ch04-full-standard,stop,false,total,16000,start,2592,standard-111-total-1,,20.93,standard-111,54
+54,2026-12-26T19:57:33.011Z,similar_long,8479,ch04-full-standard,stop,true,total,16000,start,24651,standard-111-total-1,,37.84,standard-111,54
+49,2026-12-26T19:56:21.148Z,similar_long_moved,7186,ch04-full-standard,stop,false,total,16000,start,24651,standard-111-total-1,,31.08,standard-111,54
+49,2026-12-26T19:56:54.091Z,similar_mid,8445,ch04-full-standard,stop,false,total,16000,start,8643,standard-111-total-1,,37.61,standard-111,54
+46,2026-12-26T19:59:12.217Z,unrelated_long,7204,ch04-full-standard,stop,false,total,16000,start,24716,standard-111-total-1,,40.74,standard-111,54
+60,2026-12-26T20:01:54.376Z,short,4977,ch04-full-standard,stop,true,total,16000,middle,2592,standard-111-total-2,,20.93,standard-111,60
+60,2026-12-26T19:57:33.011Z,similar_long,8479,ch04-full-standard,stop,true,total,16000,middle,24651,standard-111-total-2,,37.84,standard-111,60
+56,2026-12-26T19:56:21.148Z,similar_long_moved,7186,ch04-full-standard,stop,false,total,16000,middle,24651,standard-111-total-2,,31.08,standard-111,60
+60,2026-12-26T19:56:54.091Z,similar_mid,8445,ch04-full-standard,stop,true,total,16000,middle,8643,standard-111-total-2,,37.61,standard-111,60
+56,2026-12-26T19:59:12.217Z,unrelated_long,7204,ch04-full-standard,stop,false,total,16000,middle,24716,standard-111-total-2,,40.74,standard-111,60
+Cedar Ridge Gear,2026-12-26T20:05:50.583Z,short,8830,ch04-full-standard,stop,false,cheapest,16000,start,2464,standard-112-cheapest-1,,34.96,standard-112,Copper Basin Trading
+Cedar Ridge Gear,2026-12-26T20:02:56.303Z,similar_long,7498,ch04-full-standard,stop,false,cheapest,16000,start,24746,standard-112-cheapest-1,,32.4,standard-112,Copper Basin Trading
+Cedar Ridge Gear,2026-12-26T20:02:16.848Z,similar_long_moved,8496,ch04-full-standard,stop,false,cheapest,16000,start,24695,standard-112-cheapest-1,,38.18,standard-112,Copper Basin Trading
+High Lake Outfitters,2026-12-26T20:06:26.791Z,similar_mid,6487,ch04-full-standard,stop,false,cheapest,16000,start,8724,standard-112-cheapest-1,,25.62,standard-112,Copper Basin Trading
+Cedar Ridge Gear,2026-12-26T20:03:30.885Z,unrelated_long,3841,ch04-full-standard,stop,false,cheapest,16000,start,24703,standard-112-cheapest-1,,18.06,standard-112,Copper Basin Trading
+Birchwood Supply,2026-12-26T20:05:50.583Z,short,8830,ch04-full-standard,stop,true,cheapest,16000,middle,2464,standard-112-cheapest-2,,34.96,standard-112,Birchwood Supply
+Birchwood Supply,2026-12-26T20:02:56.303Z,similar_long,7498,ch04-full-standard,stop,true,cheapest,16000,middle,24746,standard-112-cheapest-2,,32.4,standard-112,Birchwood Supply
+Birchwood Supply,2026-12-26T20:02:16.848Z,similar_long_moved,8496,ch04-full-standard,stop,true,cheapest,16000,middle,24695,standard-112-cheapest-2,,38.18,standard-112,Birchwood Supply
+Birchwood Supply,2026-12-26T20:06:26.791Z,similar_mid,6487,ch04-full-standard,stop,true,cheapest,16000,middle,8724,standard-112-cheapest-2,,25.62,standard-112,Birchwood Supply
+Birchwood Supply,2026-12-26T20:03:30.885Z,unrelated_long,3841,ch04-full-standard,stop,true,cheapest,16000,middle,24703,standard-112-cheapest-2,,18.06,standard-112,Birchwood Supply
+4,2026-12-26T20:05:50.583Z,short,8830,ch04-full-standard,stop,true,count,16000,start,2464,standard-112-count-1,,34.96,standard-112,4
+2,2026-12-26T20:02:56.303Z,similar_long,7498,ch04-full-standard,stop,false,count,16000,start,24746,standard-112-count-1,,32.4,standard-112,4
+3,2026-12-26T20:02:16.848Z,similar_long_moved,8496,ch04-full-standard,stop,false,count,16000,start,24695,standard-112-count-1,,38.18,standard-112,4
+3,2026-12-26T20:06:26.791Z,similar_mid,6487,ch04-full-standard,stop,false,count,16000,start,8724,standard-112-count-1,,25.62,standard-112,4
+3,2026-12-26T20:03:30.885Z,unrelated_long,3841,ch04-full-standard,stop,false,count,16000,start,24703,standard-112-count-1,,18.06,standard-112,4
+4,2026-12-26T20:05:50.583Z,short,8830,ch04-full-standard,stop,true,count,16000,middle,2464,standard-112-count-2,,34.96,standard-112,4
+3,2026-12-26T20:02:56.303Z,similar_long,7498,ch04-full-standard,stop,false,count,16000,middle,24746,standard-112-count-2,,32.4,standard-112,4
+2,2026-12-26T20:02:16.848Z,similar_long_moved,8496,ch04-full-standard,stop,false,count,16000,middle,24695,standard-112-count-2,,38.18,standard-112,4
+4,2026-12-26T20:06:26.791Z,similar_mid,6487,ch04-full-standard,stop,true,count,16000,middle,8724,standard-112-count-2,,25.62,standard-112,4
+3,2026-12-26T20:03:30.885Z,unrelated_long,3841,ch04-full-standard,stop,false,count,16000,middle,24703,standard-112-count-2,,18.06,standard-112,4
+2025-07-08,2026-12-26T20:05:50.583Z,short,8830,ch04-full-standard,stop,true,deadline,16000,start,2464,standard-112-deadline-1,,34.96,standard-112,2025-07-08
+2025-07-08,2026-12-26T20:02:56.303Z,similar_long,7498,ch04-full-standard,stop,true,deadline,16000,start,24746,standard-112-deadline-1,,32.4,standard-112,2025-07-08
+2025-07-08,2026-12-26T20:02:16.848Z,similar_long_moved,8496,ch04-full-standard,stop,true,deadline,16000,start,24695,standard-112-deadline-1,,38.18,standard-112,2025-07-08
+2025-07-08,2026-12-26T20:06:26.791Z,similar_mid,6487,ch04-full-standard,stop,true,deadline,16000,start,8724,standard-112-deadline-1,,25.62,standard-112,2025-07-08
+2025-07-08,2026-12-26T20:03:30.885Z,unrelated_long,3841,ch04-full-standard,stop,true,deadline,16000,start,24703,standard-112-deadline-1,,18.06,standard-112,2025-07-08
+2026-03-03,2026-12-26T20:05:50.583Z,short,8830,ch04-full-standard,stop,true,deadline,16000,middle,2464,standard-112-deadline-2,,34.96,standard-112,2026-03-03
+2026-03-18,2026-12-26T20:02:56.303Z,similar_long,7498,ch04-full-standard,stop,false,deadline,16000,middle,24746,standard-112-deadline-2,,32.4,standard-112,2026-03-03
+2026-03-03,2026-12-26T20:02:16.848Z,similar_long_moved,8496,ch04-full-standard,stop,true,deadline,16000,middle,24695,standard-112-deadline-2,,38.18,standard-112,2026-03-03
+2026-03-03,2026-12-26T20:06:26.791Z,similar_mid,6487,ch04-full-standard,stop,true,deadline,16000,middle,8724,standard-112-deadline-2,,25.62,standard-112,2026-03-03
+2026-04-02,2026-12-26T20:03:30.885Z,unrelated_long,3841,ch04-full-standard,stop,false,deadline,16000,middle,24703,standard-112-deadline-2,,18.06,standard-112,2026-03-03
+5,2026-12-26T20:05:50.583Z,short,8830,ch04-full-standard,stop,true,difference,16000,end,2464,standard-112-difference-1,,34.96,standard-112,5
+38,2026-12-26T20:02:56.303Z,similar_long,7498,ch04-full-standard,stop,false,difference,16000,end,24746,standard-112-difference-1,,32.4,standard-112,5
+21,2026-12-26T20:02:16.848Z,similar_long_moved,8496,ch04-full-standard,stop,false,difference,16000,end,24695,standard-112-difference-1,,38.18,standard-112,5
+43,2026-12-26T20:06:26.791Z,similar_mid,6487,ch04-full-standard,stop,false,difference,16000,end,8724,standard-112-difference-1,,25.62,standard-112,5
+5,2026-12-26T20:03:30.885Z,unrelated_long,3841,ch04-full-standard,stop,true,difference,16000,end,24703,standard-112-difference-1,,18.06,standard-112,5
+14,2026-12-26T20:05:50.583Z,short,8830,ch04-full-standard,stop,true,difference,16000,middle,2464,standard-112-difference-2,,34.96,standard-112,14
+23,2026-12-26T20:02:56.303Z,similar_long,7498,ch04-full-standard,stop,false,difference,16000,middle,24746,standard-112-difference-2,,32.4,standard-112,14
+31,2026-12-26T20:02:16.848Z,similar_long_moved,8496,ch04-full-standard,stop,false,difference,16000,middle,24695,standard-112-difference-2,,38.18,standard-112,14
+22,2026-12-26T20:06:26.791Z,similar_mid,6487,ch04-full-standard,stop,false,difference,16000,middle,8724,standard-112-difference-2,,25.62,standard-112,14
+1,2026-12-26T20:03:30.885Z,unrelated_long,3841,ch04-full-standard,stop,false,difference,16000,middle,24703,standard-112-difference-2,,18.06,standard-112,14
+42,2026-12-26T20:05:50.583Z,short,8830,ch04-full-standard,stop,true,in_force,16000,end,2464,standard-112-in_force-1,,34.96,standard-112,42
+40,2026-12-26T20:02:56.303Z,similar_long,7498,ch04-full-standard,stop,false,in_force,16000,end,24746,standard-112-in_force-1,,32.4,standard-112,42
+46,2026-12-26T20:02:16.848Z,similar_long_moved,8496,ch04-full-standard,stop,false,in_force,16000,end,24695,standard-112-in_force-1,,38.18,standard-112,42
+42,2026-12-26T20:06:26.791Z,similar_mid,6487,ch04-full-standard,stop,true,in_force,16000,end,8724,standard-112-in_force-1,,25.62,standard-112,42
+46,2026-12-26T20:03:30.885Z,unrelated_long,3841,ch04-full-standard,stop,false,in_force,16000,end,24703,standard-112-in_force-1,,18.06,standard-112,42
+13,2026-12-26T20:05:50.583Z,short,8830,ch04-full-standard,stop,true,in_force,16000,middle,2464,standard-112-in_force-2,,34.96,standard-112,13
+39,2026-12-26T20:02:56.303Z,similar_long,7498,ch04-full-standard,stop,false,in_force,16000,middle,24746,standard-112-in_force-2,,32.4,standard-112,13
+13,2026-12-26T20:02:16.848Z,similar_long_moved,8496,ch04-full-standard,stop,true,in_force,16000,middle,24695,standard-112-in_force-2,,38.18,standard-112,13
+39,2026-12-26T20:06:26.791Z,similar_mid,6487,ch04-full-standard,stop,false,in_force,16000,middle,8724,standard-112-in_force-2,,25.62,standard-112,13
+39,2026-12-26T20:03:30.885Z,unrelated_long,3841,ch04-full-standard,stop,false,in_force,16000,middle,24703,standard-112-in_force-2,,18.06,standard-112,13
+37,2026-12-26T20:05:50.583Z,short,8830,ch04-full-standard,stop,true,total,16000,end,2464,standard-112-total-1,,34.96,standard-112,37
+32,2026-12-26T20:02:56.303Z,similar_long,7498,ch04-full-standard,stop,false,total,16000,end,24746,standard-112-total-1,,32.4,standard-112,37
+37,2026-12-26T20:02:16.848Z,similar_long_moved,8496,ch04-full-standard,stop,true,total,16000,end,24695,standard-112-total-1,,38.18,standard-112,37
+37,2026-12-26T20:06:26.791Z,similar_mid,6487,ch04-full-standard,stop,true,total,16000,end,8724,standard-112-total-1,,25.62,standard-112,37
+14,2026-12-26T20:03:30.885Z,unrelated_long,3841,ch04-full-standard,stop,false,total,16000,end,24703,standard-112-total-1,,18.06,standard-112,37
+58,2026-12-26T20:05:50.583Z,short,8830,ch04-full-standard,stop,true,total,16000,middle,2464,standard-112-total-2,,34.96,standard-112,58
+22,2026-12-26T20:02:56.303Z,similar_long,7498,ch04-full-standard,stop,false,total,16000,middle,24746,standard-112-total-2,,32.4,standard-112,58
+22,2026-12-26T20:02:16.848Z,similar_long_moved,8496,ch04-full-standard,stop,false,total,16000,middle,24695,standard-112-total-2,,38.18,standard-112,58
+70,2026-12-26T20:06:26.791Z,similar_mid,6487,ch04-full-standard,stop,false,total,16000,middle,8724,standard-112-total-2,,25.62,standard-112,58
+22,2026-12-26T20:03:30.885Z,unrelated_long,3841,ch04-full-standard,stop,false,total,16000,middle,24703,standard-112-total-2,,18.06,standard-112,58
