@@ -1,0 +1,177 @@
+{
+ "new_calls": 1440,
+ "answers": 1200,
+ "arms": [
+  {
+   "arm": "current_10",
+   "answers": 240,
+   "right_percent": 85.0,
+   "right": 204,
+   "stale": 0,
+   "declined": 19,
+   "other": 17,
+   "missing": 0,
+   "prompt_tokens": 423,
+   "completion_tokens": 129
+  },
+  {
+   "arm": "semantic_10",
+   "answers": 240,
+   "right_percent": 78.8,
+   "right": 189,
+   "stale": 14,
+   "declined": 20,
+   "other": 17,
+   "missing": 0,
+   "prompt_tokens": 418,
+   "completion_tokens": 145
+  },
+  {
+   "arm": "semantic_3",
+   "answers": 240,
+   "right_percent": 62.5,
+   "right": 150,
+   "stale": 25,
+   "declined": 52,
+   "other": 13,
+   "missing": 0,
+   "prompt_tokens": 264,
+   "completion_tokens": 129
+  },
+  {
+   "arm": "semantic_30",
+   "answers": 240,
+   "right_percent": 85.0,
+   "right": 204,
+   "stale": 20,
+   "declined": 4,
+   "other": 12,
+   "missing": 0,
+   "prompt_tokens": 861,
+   "completion_tokens": 167
+  },
+  {
+   "arm": "structured",
+   "answers": 240,
+   "right_percent": 100.0,
+   "right": 240,
+   "stale": 0,
+   "declined": 0,
+   "other": 0,
+   "missing": 0,
+   "prompt_tokens": 281,
+   "completion_tokens": 86
+  }
+ ],
+ "reach": [
+  {
+   "kind": "preference",
+   "all_1": 68,
+   "all_3": 98,
+   "all_10": 100,
+   "all_30": 100
+  },
+  {
+   "kind": "updated",
+   "all_1": 6,
+   "old_1": 69,
+   "all_3": 69,
+   "old_3": 94,
+   "all_10": 99,
+   "old_10": 100,
+   "all_30": 100,
+   "old_30": 100
+  },
+  {
+   "kind": "event",
+   "all_1": 42,
+   "all_3": 65,
+   "all_10": 95,
+   "all_30": 98
+  },
+  {
+   "kind": "two_memories",
+   "all_1": 0,
+   "all_3": 2,
+   "all_10": 38,
+   "all_30": 82
+  }
+ ],
+ "topic_tokens": 416,
+ "enough": 212,
+ "pairs": [
+  {
+   "test": "1 too little",
+   "measure": "right",
+   "A": "semantic_3",
+   "B": "semantic_10",
+   "questions": 240,
+   "clusters": 29,
+   "mean_A": 0.625,
+   "mean_B": 0.787,
+   "difference": 0.163,
+   "low": 0.043,
+   "high": 0.298,
+   "p": 0.019,
+   "changed": 0.263,
+   "sd": 0.487,
+   "design_effect": 4.523,
+   "p_holm": 0.057
+  },
+  {
+   "test": "2 too much",
+   "measure": "right",
+   "A": "semantic_10",
+   "B": "semantic_30",
+   "questions": 212,
+   "clusters": 28,
+   "mean_A": 0.892,
+   "mean_B": 0.873,
+   "difference": -0.019,
+   "low": -0.091,
+   "high": 0.052,
+   "p": 0.714,
+   "changed": 0.123,
+   "sd": 0.351,
+   "design_effect": 2.387,
+   "p_holm": 0.714
+  },
+  {
+   "test": "3 stale",
+   "measure": "stale",
+   "A": "semantic_10",
+   "B": "current_10",
+   "questions": 80,
+   "clusters": 17,
+   "mean_A": 0.175,
+   "mean_B": 0.0,
+   "difference": -0.175,
+   "low": -0.321,
+   "high": -0.055,
+   "p": 0.032,
+   "changed": 0.175,
+   "sd": 0.382,
+   "design_effect": 2.655,
+   "p_holm": 0.065
+  },
+  {
+   "test": "4 lookup",
+   "measure": "right",
+   "A": "current_10",
+   "B": "structured",
+   "questions": 240,
+   "clusters": 29,
+   "mean_A": 0.85,
+   "mean_B": 1.0,
+   "difference": 0.15,
+   "low": 0.041,
+   "high": 0.286,
+   "p": 0.001,
+   "changed": 0.15,
+   "sd": 0.358,
+   "design_effect": 7.825,
+   "p_holm": 0.005
+  }
+ ],
+ "advice": null
+}

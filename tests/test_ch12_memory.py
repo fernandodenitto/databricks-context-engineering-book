@@ -1,5 +1,6 @@
 """Experiment of Chapter 12: answers follow from the notes, arms differ only in notes, runs resume. And the store."""
 
+import csv
 import json
 import re
 import sys
@@ -167,6 +168,54 @@ def test_outcome(answer, expected):
     (cm.MONTHS, "October", [], "October 2025", "right")])
 def test_the_form_of_an_answer_does_not_decide(vocabulary, truth, stale, answer, expected):
     assert memory_arms.outcome({"vocabulary": vocabulary, "truth": truth, "stale": stale}, answer) == expected
+
+
+FOOD = {"template": "food", "vocabulary": cm.FACTS["food"][1], "truth": "gluten free", "stale": ["vegetarian"]}
+SLEPT = {"template": "trip_lodging", "vocabulary": list(cm.LODGING), "truth": "tent", "stale": [], "place": "Otter Bay"}
+
+
+@pytest.mark.parametrize("question, answer, expected", [
+    (FOOD, "vegetarian, gluten free", "right"), (FOOD, "gluten free and vegetarian", "right"),
+    (FOOD, "gluten free", "right"), (FOOD, "vegetarian", "stale"), (FOOD, "vegetarian or gluten free", "other"),
+    (FOOD, "vegan, gluten free", "other"), (FOOD, "vegetarian, vegan, gluten free", "other"),
+    ({**FOOD, "truth": "not known", "stale": []}, "gluten free", "other"),
+    ({**FOOD, "template": "color"}, "vegetarian, gluten free", "other"),             # no other topic
+    (SLEPT, "Otter Bay", "right"), (SLEPT, "at Otter Bay.", "right"), (SLEPT, "tent at Otter Bay", "right"),
+    (SLEPT, "Moab", "other"), (SLEPT, "Otter Bay or Moab", "other"), (SLEPT, "cabin at Otter Bay", "other"),
+    ({k: v for k, v in SLEPT.items() if k != "place"}, "Otter Bay", "other")])
+def test_the_two_corrections_after_the_run(question, answer, expected):
+    assert memory_arms.outcome(question, answer) == expected
+
+
+def test_only_questions_about_lodging_accept_a_place():
+    for number in memory_arms.FULL:
+        customer = cm.make_customer(number)
+        for q in customer["questions"]:
+            assert ("place" in q) == (q["template"] == "trip_lodging")
+            if "place" in q:
+                bought = next(m for m in customer["memories"] if m["memory_id"] == q["needs"][0])
+                assert q["place"] == bought["place"]
+
+
+def scored(folder, stage):
+    """The outcome of every saved reply, with the reader as it is now."""
+    with open(folder / f"ch12-{stage}-standard.csv", newline="", encoding="utf-8") as file:
+        rows = [{**r, "answer": r["answer"] or None, "prompt_tokens": int(r["prompt_tokens"]),
+                 "completion_tokens": int(r["completion_tokens"])} for r in csv.DictReader(file)]
+    return memory_arms.score(rows, [cm.make_customer(n) for n in getattr(memory_arms, stage.upper())])
+
+
+@pytest.mark.parametrize("stage", ["pilot", "full"])
+def test_the_published_tables_follow_from_the_saved_replies(stage):
+    results = json.loads((CHAPTER / "results" / f"{stage}.json").read_text(encoding="utf-8"))
+    assert memory_arms.outcomes(scored(CHAPTER / "results", stage)) == results["arms"]
+
+
+def test_the_correction_moves_six_answers():
+    first = json.loads((CHAPTER / "results" / "first-scoring" / "full.json").read_text(encoding="utf-8"))
+    now = json.loads((CHAPTER / "results" / "full.json").read_text(encoding="utf-8"))
+    moved = {a["arm"]: b["right"] - a["right"] for a, b in zip(first["arms"], now["arms"])}
+    assert moved == {"current_10": 2, "semantic_10": 3, "semantic_3": 0, "semantic_30": 1, "structured": 0}
 
 
 def test_every_value_reads_as_itself():

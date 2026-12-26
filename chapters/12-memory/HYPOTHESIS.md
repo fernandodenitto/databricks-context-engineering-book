@@ -140,3 +140,44 @@ too low for hypothesis 3, because the simulation draws fewer signs than the real
 | | 20 points | 100% (95%) | 85% (61%) | 73% (45%) |
 
 In the rehearsal 163 of 240 questions now belong to hypothesis 2, 40 of them without an answer.
+
+## Correction after the full run, 26 December 2026
+
+**The fault.** Two questions had more than one defensible answer, and the reader accepted only one. We found it by reading all
+213 wrong answers of the full run next to the notes in their prompts. Six answers are concerned, not spread evenly over the arms:
+
+- **Camp food, updated.** The old note says "Buys vegetarian camp meals", the new one "Needs gluten free food on trips from now
+  on". Both can be true, so the rule "if two notes disagree, the newer one counts" does not decide. "Vegetarian, gluten free"
+  was counted as wrong: three times in `semantic_10`, once in `semantic_30`.
+- **"Where did this customer sleep on the trip ...?"** The reader wanted "tent". Two answers in `current_10` name the place of
+  the right trip, which also answers "where".
+
+**The repair.** The new camp food together with the old one is right. So is the place of the right trip. The old food alone stays
+stale, and the place of another trip stays wrong. Nothing else changed: questions, notes, prompts, arms and tests are the ones
+written above. No model was called again. `results/first-scoring/` holds the old tables. The pilot has no such answer, and its
+rule still asks for the full run at this level.
+
+**This correction was made after the answers were known.** It must not turn a planned test into a success. Both sets of numbers:
+
+| Right answers of 240 | First scoring | Corrected |
+|---|---|---|
+| `semantic_3` | 150 (62.5%) | 150 (62.5%) |
+| `semantic_10` | 189 (78.8%) | 192 (80.0%) |
+| `semantic_30` | 204 (85.0%) | 205 (85.4%) |
+| `current_10` | 204 (85.0%) | 206 (85.8%) |
+| `structured` | 240 (100%) | 240 (100%) |
+
+| Test, in points | First scoring | Corrected p | Corrected scoring | Corrected p | Verdict |
+|---|---|---|---|---|---|
+| 1 too little | +16.3 (4.3 to 29.8) | 0.057 | +17.5 (6.3 to 30.5) | 0.019 | not shown |
+| 2 too much | -1.9 (-9.1 to 5.2) | 0.714 | -2.8 (-9.5 to 3.3) | 0.518 | not shown |
+| 3 stale | -17.5 (-32.1 to -5.5) | 0.065 | -17.5 (-32.1 to -5.5) | 0.065 | not shown |
+| 4 lookup | +15.0 (4.1 to 28.6) | 0.005 | +14.2 (3.6 to 27.9) | 0.005 | shown |
+
+"Corrected p" is corrected for four tests with Holm's method. Hypothesis 1 points the same way in every variant, but its p-value
+depends on a few questions. If all 27 questions about updated camp food, lodging and stove fuel are left out, the
+difference is +12.2 points with a corrected p of 0.091.
+
+**Left as it was.** "Gas" can mean gasoline in US English, and both words are possible values of the stove fuel. Four answers
+"gasoline" where the truth is "gas" stay wrong (two in `semantic_3`, one each in `semantic_30` and `current_10`), because a note
+with the word gasoline is also in the file of each of these customers. We cannot tell which note the model followed.

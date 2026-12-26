@@ -137,7 +137,10 @@ def outcome(question, answer):
     """right, stale (a value that used to be true), declined, other (a wrong value) or missing.
 
     A remark after the value does not count: `44 (before: 43)` is 44, `not known (a friend wears 38)` is declined.
-    Only arms that show old notes and notes about relatives tempt a model to such remarks."""
+    Only arms that show old notes and notes about relatives tempt a model to such remarks.
+
+    Two answers count since the correction in HYPOTHESIS.md: the new camp food together with the old one, because a
+    person can need both, and the place of the right trip when the question is where the customer slept."""
     if not answer:
         return "missing"
     text = re.sub(r"\d{4}-\d{2}-\d{2}", " ", answer.translate(text_experiment.PLAIN))     # the date of a note
@@ -151,7 +154,10 @@ def outcome(question, answer):
     if re.match(rf"\W*(?:{DECLINED})", text) or not named and re.search(rf"\b(?:{DECLINED})", text):
         found = "declined"
     elif not named:
-        found = "other"
+        place = plain(question.get("place", ""))
+        found = question["truth"] if place and re.fullmatch(rf"\W*(?:(?:at|in) )?{place}\W*", text) else "other"
+    elif question.get("template") == "food" and named == {question["truth"], *question["stale"]} and " or " not in text:
+        found = question["truth"]
     else:
         found = named.pop() if len(named) == 1 else "other"
     if found == question["truth"] or (found == "declined" and question["truth"] == "not known"):

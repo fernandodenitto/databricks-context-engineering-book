@@ -269,6 +269,8 @@ def _questions(rng, customer_id, memories, gaps, updated):
     add("two_memories", f"trip_{detail}", TRIP[detail][2].format(p=bought["p"]),
         second["value"].split(" 20")[0], [bought, second],
         {"month": MONTHS, "companion": COMPANIONS, "lodging": LODGING}[detail])
+    if detail == "lodging":                               # "where did they sleep" also asks for the place
+        found[-1]["place"] = bought["place"]
     return found
 
 

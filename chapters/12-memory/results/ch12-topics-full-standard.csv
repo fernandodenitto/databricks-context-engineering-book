@@ -1,0 +1,241 @@
+answer,arm,completion_tokens,finish_reason,is_correct,kind,model,position,prompt_hash,prompt_tokens,question_id,questions_in_call,repetition,reply,seconds,status,task_id,truth
+bag_side,topics,46,stop,true,preference,system.ai.gpt-oss-120b,bag_side,7bfa2d6289c8,354,K0101-1,1,1,1 = bag_side,0.31,answered,K0101-1,bag_side
+color,topics,53,stop,true,updated,system.ai.gpt-oss-120b,color,94736a5f5166,349,K0101-2,1,1,1 = color,0.4,answered,K0101-2,color
+boot_width,topics,48,stop,true,updated,system.ai.gpt-oss-120b,boot_width,4b3cffc8c6d6,348,K0101-3,1,1,1 = boot_width,0.32,answered,K0101-3,boot_width
+paddling_level,topics,41,stop,true,not_known,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0101-4,1,1,1 = paddling_level,0.3,answered,K0101-4,paddling_level
+return,topics,71,stop,true,event,system.ai.gpt-oss-120b,return_product,4fea9203d71d,352,K0101-5,1,1,1 = return,0.41,answered,K0101-5,return
+trip,topics,95,stop,true,two_memories,system.ai.gpt-oss-120b,trip_month,2184247ae490,357,K0101-6,1,1,1 = trip,0.53,answered,K0101-6,trip
+color,topics,42,stop,true,preference,system.ai.gpt-oss-120b,color,94736a5f5166,349,K0102-1,1,1,1 = color,0.3,answered,K0102-1,color
+paddling_level,topics,57,stop,true,updated,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0102-2,1,1,1 = paddling_level,0.47,answered,K0102-2,paddling_level
+boot_size,topics,48,stop,true,updated,system.ai.gpt-oss-120b,boot_size,7514075742fc,348,K0102-3,1,1,1 = boot_size,0.29,answered,K0102-3,boot_size
+delivery_place,topics,71,stop,true,not_known,system.ai.gpt-oss-120b,delivery_place,8c8492181a44,350,K0102-4,1,1,1 = delivery_place,0.52,answered,K0102-4,delivery_place
+repair,topics,76,stop,true,event,system.ai.gpt-oss-120b,repair_detail,1d595adf2671,358,K0102-5,1,1,1 = repair,0.55,answered,K0102-5,repair
+,topics,73,stop,false,two_memories,system.ai.gpt-oss-120b,trip_companion,7ff2308c8bff,358,K0102-6,1,1,trip,0.47,missing,K0102-6,trip
+language,topics,53,stop,true,preference,system.ai.gpt-oss-120b,language,292f8dbc5aff,349,K0103-1,1,1,1 = language,0.64,answered,K0103-1,language
+tent_people,topics,86,stop,true,updated,system.ai.gpt-oss-120b,tent_people,93e6a2331adf,351,K0103-2,1,1,1 = tent_people,0.65,answered,K0103-2,tent_people
+jacket_size,topics,52,stop,true,updated,system.ai.gpt-oss-120b,jacket_size,0f6abcd11496,348,K0103-3,1,1,1 = jacket_size,0.32,answered,K0103-3,jacket_size
+delivery_place,topics,52,stop,true,not_known,system.ai.gpt-oss-120b,delivery_place,8c8492181a44,350,K0103-4,1,1,1 = delivery_place,0.41,answered,K0103-4,delivery_place
+workshop,topics,86,stop,true,event,system.ai.gpt-oss-120b,workshop_product,ecb58617dfba,355,K0103-5,1,1,1 = workshop,0.46,answered,K0103-5,workshop
+trip,topics,91,stop,true,two_memories,system.ai.gpt-oss-120b,trip_month,ba889ee16f4c,358,K0103-6,1,1,1 = trip,0.47,answered,K0103-6,trip
+language,topics,32,stop,true,preference,system.ai.gpt-oss-120b,language,292f8dbc5aff,349,K0104-1,1,1,1 = language,0.24,answered,K0104-1,language
+sport,topics,65,stop,true,updated,system.ai.gpt-oss-120b,sport,09680fdfd947,349,K0104-2,1,1,1 = sport,0.39,answered,K0104-2,sport
+food,topics,56,stop,true,updated,system.ai.gpt-oss-120b,food,34857ecc828e,350,K0104-3,1,1,1 = food,0.34,answered,K0104-3,food
+boot_size,topics,49,stop,true,not_known,system.ai.gpt-oss-120b,boot_size,7514075742fc,348,K0104-4,1,1,1 = boot_size,0.3,answered,K0104-4,boot_size
+return,topics,72,stop,true,event,system.ai.gpt-oss-120b,return_detail,e90e50111229,355,K0104-5,1,1,1 = return,0.38,answered,K0104-5,return
+trip,topics,84,stop,true,two_memories,system.ai.gpt-oss-120b,trip_lodging,3ad306c479ec,359,K0104-6,1,1,1 = trip,0.43,answered,K0104-6,trip
+language,topics,31,stop,true,preference,system.ai.gpt-oss-120b,language,292f8dbc5aff,349,K0105-1,1,1,1 = language,0.24,answered,K0105-1,language
+bag_side,topics,47,stop,true,updated,system.ai.gpt-oss-120b,bag_side,7bfa2d6289c8,354,K0105-2,1,1,1 = bag_side,0.29,answered,K0105-2,bag_side
+paddling_level,topics,63,stop,true,updated,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0105-3,1,1,1 = paddling_level,0.38,answered,K0105-3,paddling_level
+wallet_limit,topics,105,stop,true,not_known,system.ai.gpt-oss-120b,wallet_limit,0a6c94533fef,353,K0105-4,1,1,1 = wallet_limit,0.52,answered,K0105-4,wallet_limit
+loan,topics,76,stop,true,event,system.ai.gpt-oss-120b,loan_detail,4eb6f1d90911,355,K0105-5,1,1,1 = loan,0.39,answered,K0105-5,loan
+trip,topics,92,stop,true,two_memories,system.ai.gpt-oss-120b,trip_companion,c84baa34550d,358,K0105-6,1,1,1 = trip,0.46,answered,K0105-6,trip
+contact_time,topics,34,stop,true,preference,system.ai.gpt-oss-120b,contact_time,b2d73a60da28,351,K0106-1,1,1,1 = contact_time,0.24,answered,K0106-1,contact_time
+club,topics,63,stop,true,updated,system.ai.gpt-oss-120b,club,5d318d4cd63d,348,K0106-2,1,1,1 = club,0.35,answered,K0106-2,club
+contact_channel,topics,58,stop,true,updated,system.ai.gpt-oss-120b,contact_channel,b9f5999ff947,349,K0106-3,1,1,1 = contact_channel,0.33,answered,K0106-3,contact_channel
+stove_fuel,topics,73,stop,true,not_known,system.ai.gpt-oss-120b,stove_fuel,5ae02cb3714f,349,K0106-4,1,1,1 = stove_fuel,0.44,answered,K0106-4,stove_fuel
+workshop,topics,84,stop,true,event,system.ai.gpt-oss-120b,workshop_product,13d455ab8193,355,K0106-5,1,1,1 = workshop,0.51,answered,K0106-5,workshop
+trip,topics,104,stop,true,two_memories,system.ai.gpt-oss-120b,trip_companion,dd6c868dfedb,360,K0106-6,1,1,1 = trip,0.53,answered,K0106-6,trip
+bag_side,topics,41,stop,true,preference,system.ai.gpt-oss-120b,bag_side,7bfa2d6289c8,354,K0107-1,1,1,1 = bag_side,0.34,answered,K0107-1,bag_side
+glove_size,topics,50,stop,true,updated,system.ai.gpt-oss-120b,glove_size,0099e5b10d9d,348,K0107-2,1,1,1 = glove_size,0.33,answered,K0107-2,glove_size
+sport,topics,41,stop,true,updated,system.ai.gpt-oss-120b,sport,09680fdfd947,349,K0107-3,1,1,1 = sport,0.28,answered,K0107-3,sport
+language,topics,54,stop,true,not_known,system.ai.gpt-oss-120b,language,292f8dbc5aff,349,K0107-4,1,1,1 = language,0.32,answered,K0107-4,language
+return,topics,77,stop,true,event,system.ai.gpt-oss-120b,return_product,f08e1baea262,352,K0107-5,1,1,1 = return,0.42,answered,K0107-5,return
+,topics,98,stop,false,two_memories,system.ai.gpt-oss-120b,trip_lodging,2d01e53ffce4,360,K0107-6,1,1,trip,0.49,missing,K0107-6,trip
+jacket_size,topics,44,stop,true,preference,system.ai.gpt-oss-120b,jacket_size,0f6abcd11496,348,K0108-1,1,1,1 = jacket_size,0.31,answered,K0108-1,jacket_size
+paddling_level,topics,38,stop,true,updated,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0108-2,1,1,1 = paddling_level,0.33,answered,K0108-2,paddling_level
+delivery_place,topics,36,stop,true,updated,system.ai.gpt-oss-120b,delivery_place,8c8492181a44,350,K0108-3,1,1,1 = delivery_place,0.48,answered,K0108-3,delivery_place
+stove_fuel,topics,57,stop,true,not_known,system.ai.gpt-oss-120b,stove_fuel,5ae02cb3714f,349,K0108-4,1,1,1 = stove_fuel,0.34,answered,K0108-4,stove_fuel
+return,topics,70,stop,true,event,system.ai.gpt-oss-120b,return_detail,5281d62f45be,355,K0108-5,1,1,1 = return,0.57,answered,K0108-5,return
+,topics,103,stop,false,two_memories,system.ai.gpt-oss-120b,trip_lodging,b6ff4d8904e4,359,K0108-6,1,1,trip,0.56,missing,K0108-6,trip
+contact_time,topics,49,stop,true,preference,system.ai.gpt-oss-120b,contact_time,b2d73a60da28,351,K0109-1,1,1,1 = contact_time,0.48,answered,K0109-1,contact_time
+tent_people,topics,59,stop,true,updated,system.ai.gpt-oss-120b,tent_people,93e6a2331adf,351,K0109-2,1,1,1 = tent_people,0.34,answered,K0109-2,tent_people
+paddling_level,topics,55,stop,true,updated,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0109-3,1,1,1 = paddling_level,0.47,answered,K0109-3,paddling_level
+boot_width,topics,48,stop,true,not_known,system.ai.gpt-oss-120b,boot_width,4b3cffc8c6d6,348,K0109-4,1,1,1 = boot_width,0.37,answered,K0109-4,boot_width
+workshop,topics,89,stop,true,event,system.ai.gpt-oss-120b,workshop_product,292acb7b58f3,355,K0109-5,1,1,1 = workshop,0.53,answered,K0109-5,workshop
+trip,topics,87,stop,true,two_memories,system.ai.gpt-oss-120b,trip_month,327bbce9e257,360,K0109-6,1,1,1 = trip,0.45,answered,K0109-6,trip
+sport,topics,37,stop,true,preference,system.ai.gpt-oss-120b,sport,09680fdfd947,349,K0110-1,1,1,1 = sport,0.4,answered,K0110-1,sport
+payment_method,topics,52,stop,true,updated,system.ai.gpt-oss-120b,payment_method,814bb37f2ff0,347,K0110-2,1,1,1 = payment_method,0.38,answered,K0110-2,payment_method
+club,topics,62,stop,true,updated,system.ai.gpt-oss-120b,club,5d318d4cd63d,348,K0110-3,1,1,1 = club,0.37,answered,K0110-3,club
+glove_size,topics,48,stop,true,not_known,system.ai.gpt-oss-120b,glove_size,0099e5b10d9d,348,K0110-4,1,1,1 = glove_size,0.44,answered,K0110-4,glove_size
+repair,topics,67,stop,true,event,system.ai.gpt-oss-120b,repair_product,b72fc32f93a5,355,K0110-5,1,1,1 = repair,0.38,answered,K0110-5,repair
+,topics,74,stop,false,two_memories,system.ai.gpt-oss-120b,trip_lodging,6eaaf3c4ab10,357,K0110-6,1,1,trip,0.4,missing,K0110-6,trip
+delivery_place,topics,48,stop,true,preference,system.ai.gpt-oss-120b,delivery_place,8c8492181a44,350,K0111-1,1,1,1 = delivery_place,0.46,answered,K0111-1,delivery_place
+contact_channel,topics,59,stop,true,updated,system.ai.gpt-oss-120b,contact_channel,b9f5999ff947,349,K0111-2,1,1,1 = contact_channel,1.1,answered,K0111-2,contact_channel
+sport,topics,49,stop,true,updated,system.ai.gpt-oss-120b,sport,09680fdfd947,349,K0111-3,1,1,1 = sport,0.56,answered,K0111-3,sport
+club,topics,61,stop,true,not_known,system.ai.gpt-oss-120b,club,5d318d4cd63d,348,K0111-4,1,1,1 = club,0.36,answered,K0111-4,club
+return,topics,80,stop,true,event,system.ai.gpt-oss-120b,return_detail,4a8218302f12,355,K0111-5,1,1,1 = return,0.41,answered,K0111-5,return
+,topics,77,stop,false,two_memories,system.ai.gpt-oss-120b,trip_lodging,ba7d02655c85,359,K0111-6,1,1,trip,0.53,missing,K0111-6,trip
+sport,topics,62,stop,true,preference,system.ai.gpt-oss-120b,sport,09680fdfd947,349,K0112-1,1,1,1 = sport,0.36,answered,K0112-1,sport
+,topics,150,stop,false,updated,system.ai.gpt-oss-120b,food,34857ecc828e,350,K0112-2,1,1,food,0.96,missing,K0112-2,food
+boot_width,topics,36,stop,true,updated,system.ai.gpt-oss-120b,boot_width,4b3cffc8c6d6,348,K0112-3,1,1,1 = boot_width,0.26,answered,K0112-3,boot_width
+boot_size,topics,54,stop,true,not_known,system.ai.gpt-oss-120b,boot_size,7514075742fc,348,K0112-4,1,1,1 = boot_size,0.33,answered,K0112-4,boot_size
+loan,topics,67,stop,true,event,system.ai.gpt-oss-120b,loan_product,8da47b131c71,355,K0112-5,1,1,1 = loan,0.37,answered,K0112-5,loan
+,topics,74,stop,false,two_memories,system.ai.gpt-oss-120b,trip_companion,c84baa34550d,358,K0112-6,1,1,trip,0.42,missing,K0112-6,trip
+delivery_place,topics,58,stop,true,preference,system.ai.gpt-oss-120b,delivery_place,8c8492181a44,350,K0113-1,1,1,1 = delivery_place,0.35,answered,K0113-1,delivery_place
+contact_time,topics,56,stop,true,updated,system.ai.gpt-oss-120b,contact_time,b2d73a60da28,351,K0113-2,1,1,1 = contact_time,0.35,answered,K0113-2,contact_time
+bag_side,topics,74,stop,true,updated,system.ai.gpt-oss-120b,bag_side,7bfa2d6289c8,354,K0113-3,1,1,1 = bag_side,0.41,answered,K0113-3,bag_side
+glove_size,topics,89,stop,true,not_known,system.ai.gpt-oss-120b,glove_size,0099e5b10d9d,348,K0113-4,1,1,1 = glove_size,0.5,answered,K0113-4,glove_size
+repair,topics,59,stop,true,event,system.ai.gpt-oss-120b,repair_product,a2d5e396dc2a,355,K0113-5,1,1,1 = repair,0.45,answered,K0113-5,repair
+trip,topics,93,stop,true,two_memories,system.ai.gpt-oss-120b,trip_month,6ae1bee5ea5f,358,K0113-6,1,1,1 = trip,0.48,answered,K0113-6,trip
+,topics,74,stop,false,preference,system.ai.gpt-oss-120b,tent_people,93e6a2331adf,351,K0114-1,1,1,tent_people,0.44,missing,K0114-1,tent_people
+stove_fuel,topics,66,stop,true,updated,system.ai.gpt-oss-120b,stove_fuel,5ae02cb3714f,349,K0114-2,1,1,1 = stove_fuel,0.47,answered,K0114-2,stove_fuel
+color,topics,53,stop,true,updated,system.ai.gpt-oss-120b,color,94736a5f5166,349,K0114-3,1,1,1 = color,0.46,answered,K0114-3,color
+paddling_level,topics,60,stop,true,not_known,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0114-4,1,1,1 = paddling_level,0.34,answered,K0114-4,paddling_level
+return,topics,77,stop,true,event,system.ai.gpt-oss-120b,return_detail,f60fb15de0a3,355,K0114-5,1,1,1 = return,0.61,answered,K0114-5,return
+trip,topics,51,stop,true,two_memories,system.ai.gpt-oss-120b,trip_month,48400db7de67,358,K0114-6,1,1,1 = trip,0.33,answered,K0114-6,trip
+boot_width,topics,160,stop,true,preference,system.ai.gpt-oss-120b,boot_width,4b3cffc8c6d6,348,K0115-1,1,1,1 = boot_width,0.94,answered,K0115-1,boot_width
+delivery_place,topics,49,stop,true,updated,system.ai.gpt-oss-120b,delivery_place,8c8492181a44,350,K0115-2,1,1,1 = delivery_place,0.3,answered,K0115-2,delivery_place
+color,topics,56,stop,true,updated,system.ai.gpt-oss-120b,color,94736a5f5166,349,K0115-3,1,1,1 = color,0.32,answered,K0115-3,color
+jacket_size,topics,52,stop,true,not_known,system.ai.gpt-oss-120b,jacket_size,0f6abcd11496,348,K0115-4,1,1,1 = jacket_size,0.39,answered,K0115-4,jacket_size
+loan,topics,78,stop,true,event,system.ai.gpt-oss-120b,loan_product,6e56159d6b9c,355,K0115-5,1,1,1 = loan,0.41,answered,K0115-5,loan
+,topics,70,stop,false,two_memories,system.ai.gpt-oss-120b,trip_month,1c249dc04bcb,359,K0115-6,1,1,trip,0.4,missing,K0115-6,trip
+delivery_place,topics,37,stop,true,preference,system.ai.gpt-oss-120b,delivery_place,8c8492181a44,350,K0116-1,1,1,1 = delivery_place,0.31,answered,K0116-1,delivery_place
+jacket_size,topics,52,stop,true,updated,system.ai.gpt-oss-120b,jacket_size,0f6abcd11496,348,K0116-2,1,1,1 = jacket_size,0.32,answered,K0116-2,jacket_size
+contact_channel,topics,55,stop,true,updated,system.ai.gpt-oss-120b,contact_channel,b9f5999ff947,349,K0116-3,1,1,1 = contact_channel,0.32,answered,K0116-3,contact_channel
+language,topics,60,stop,true,not_known,system.ai.gpt-oss-120b,language,292f8dbc5aff,349,K0116-4,1,1,1 = language,0.43,answered,K0116-4,language
+loan,topics,82,stop,true,event,system.ai.gpt-oss-120b,loan_product,cea286d8ccb4,355,K0116-5,1,1,1 = loan,0.5,answered,K0116-5,loan
+trip,topics,90,stop,true,two_memories,system.ai.gpt-oss-120b,trip_lodging,2d01e53ffce4,360,K0116-6,1,1,1 = trip,0.47,answered,K0116-6,trip
+jacket_size,topics,53,stop,true,preference,system.ai.gpt-oss-120b,jacket_size,0f6abcd11496,348,K0117-1,1,1,1 = jacket_size,0.39,answered,K0117-1,jacket_size
+boot_width,topics,54,stop,true,updated,system.ai.gpt-oss-120b,boot_width,4b3cffc8c6d6,348,K0117-2,1,1,1 = boot_width,0.32,answered,K0117-2,boot_width
+payment_method,topics,50,stop,true,updated,system.ai.gpt-oss-120b,payment_method,814bb37f2ff0,347,K0117-3,1,1,1 = payment_method,0.3,answered,K0117-3,payment_method
+food,topics,34,stop,true,not_known,system.ai.gpt-oss-120b,food,34857ecc828e,350,K0117-4,1,1,1 = food,0.24,answered,K0117-4,food
+repair,topics,85,stop,true,event,system.ai.gpt-oss-120b,repair_product,9ca4ca6ad295,355,K0117-5,1,1,1 = repair,0.5,answered,K0117-5,repair
+,topics,79,stop,false,two_memories,system.ai.gpt-oss-120b,trip_lodging,3423298e3839,360,K0117-6,1,1,trip,0.43,missing,K0117-6,trip
+bag_side,topics,71,stop,true,preference,system.ai.gpt-oss-120b,bag_side,7bfa2d6289c8,354,K0118-1,1,1,1 = bag_side,0.4,answered,K0118-1,bag_side
+color,topics,32,stop,true,updated,system.ai.gpt-oss-120b,color,94736a5f5166,349,K0118-2,1,1,1 = color,0.24,answered,K0118-2,color
+jacket_size,topics,45,stop,true,updated,system.ai.gpt-oss-120b,jacket_size,0f6abcd11496,348,K0118-3,1,1,1 = jacket_size,0.32,answered,K0118-3,jacket_size
+paddling_level,topics,51,stop,true,not_known,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0118-4,1,1,1 = paddling_level,0.3,answered,K0118-4,paddling_level
+loan,topics,97,stop,true,event,system.ai.gpt-oss-120b,loan_detail,d20caa87d059,355,K0118-5,1,1,1 = loan,0.48,answered,K0118-5,loan
+,topics,79,stop,false,two_memories,system.ai.gpt-oss-120b,trip_companion,3427480a0455,356,K0118-6,1,1,trip,0.44,missing,K0118-6,trip
+wallet_limit,topics,108,stop,true,preference,system.ai.gpt-oss-120b,wallet_limit,0a6c94533fef,353,K0119-1,1,1,1 = wallet_limit,0.54,answered,K0119-1,wallet_limit
+boot_width,topics,61,stop,true,updated,system.ai.gpt-oss-120b,boot_width,4b3cffc8c6d6,348,K0119-2,1,1,1 = boot_width,0.37,answered,K0119-2,boot_width
+delivery_place,topics,60,stop,true,updated,system.ai.gpt-oss-120b,delivery_place,8c8492181a44,350,K0119-3,1,1,1 = delivery_place,0.34,answered,K0119-3,delivery_place
+glove_size,topics,90,stop,true,not_known,system.ai.gpt-oss-120b,glove_size,0099e5b10d9d,348,K0119-4,1,1,1 = glove_size,0.48,answered,K0119-4,glove_size
+loan,topics,57,stop,true,event,system.ai.gpt-oss-120b,loan_product,396db81586a6,355,K0119-5,1,1,1 = loan,0.33,answered,K0119-5,loan
+,topics,97,stop,false,two_memories,system.ai.gpt-oss-120b,trip_companion,c8a70ccd01a4,357,K0119-6,1,1,trip,0.5,missing,K0119-6,trip
+tent_people,topics,83,stop,true,preference,system.ai.gpt-oss-120b,tent_people,93e6a2331adf,351,K0120-1,1,1,1 = tent_people,0.57,answered,K0120-1,tent_people
+glove_size,topics,41,stop,true,updated,system.ai.gpt-oss-120b,glove_size,0099e5b10d9d,348,K0120-2,1,1,1 = glove_size,0.34,answered,K0120-2,glove_size
+contact_channel,topics,61,stop,true,updated,system.ai.gpt-oss-120b,contact_channel,b9f5999ff947,349,K0120-3,1,1,1 = contact_channel,0.56,answered,K0120-3,contact_channel
+delivery_place,topics,54,stop,true,not_known,system.ai.gpt-oss-120b,delivery_place,8c8492181a44,350,K0120-4,1,1,1 = delivery_place,0.32,answered,K0120-4,delivery_place
+loan,topics,43,stop,true,event,system.ai.gpt-oss-120b,loan_product,6e56159d6b9c,355,K0120-5,1,1,1 = loan,0.3,answered,K0120-5,loan
+trip,topics,51,stop,true,two_memories,system.ai.gpt-oss-120b,trip_month,8293bb6dc0b0,360,K0120-6,1,1,1 = trip,0.86,answered,K0120-6,trip
+jacket_size,topics,55,stop,true,preference,system.ai.gpt-oss-120b,jacket_size,0f6abcd11496,348,K0121-1,1,1,1 = jacket_size,0.39,answered,K0121-1,jacket_size
+delivery_place,topics,75,stop,true,updated,system.ai.gpt-oss-120b,delivery_place,8c8492181a44,350,K0121-2,1,1,1 = delivery_place,0.56,answered,K0121-2,delivery_place
+glove_size,topics,51,stop,true,updated,system.ai.gpt-oss-120b,glove_size,0099e5b10d9d,348,K0121-3,1,1,1 = glove_size,0.34,answered,K0121-3,glove_size
+food,topics,70,stop,true,not_known,system.ai.gpt-oss-120b,food,34857ecc828e,350,K0121-4,1,1,1 = food,0.54,answered,K0121-4,food
+workshop,topics,79,stop,true,event,system.ai.gpt-oss-120b,workshop_detail,a3745a21c5bb,353,K0121-5,1,1,1 = workshop,0.42,answered,K0121-5,workshop
+,topics,50,stop,false,two_memories,system.ai.gpt-oss-120b,trip_month,7a3f4107fe4e,356,K0121-6,1,1,trip,0.45,missing,K0121-6,trip
+wallet_limit,topics,94,stop,true,preference,system.ai.gpt-oss-120b,wallet_limit,0a6c94533fef,353,K0122-1,1,1,1 = wallet_limit,0.66,answered,K0122-1,wallet_limit
+contact_time,topics,58,stop,true,updated,system.ai.gpt-oss-120b,contact_time,b2d73a60da28,351,K0122-2,1,1,1 = contact_time,0.43,answered,K0122-2,contact_time
+,topics,41,stop,false,updated,system.ai.gpt-oss-120b,stove_fuel,5ae02cb3714f,349,K0122-3,1,1,stove_fuel,0.35,missing,K0122-3,stove_fuel
+paddling_level,topics,54,stop,true,not_known,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0122-4,1,1,1 = paddling_level,0.41,answered,K0122-4,paddling_level
+repair,topics,63,stop,true,event,system.ai.gpt-oss-120b,repair_product,4d0c69d8b33c,355,K0122-5,1,1,1 = repair,0.44,answered,K0122-5,repair
+,topics,86,stop,false,two_memories,system.ai.gpt-oss-120b,trip_lodging,c39c38c1ab37,357,K0122-6,1,1,trip,0.61,missing,K0122-6,trip
+boot_size,topics,55,stop,true,preference,system.ai.gpt-oss-120b,boot_size,7514075742fc,348,K0123-1,1,1,1 = boot_size,0.42,answered,K0123-1,boot_size
+food,topics,51,stop,true,updated,system.ai.gpt-oss-120b,food,34857ecc828e,350,K0123-2,1,1,1 = food,0.39,answered,K0123-2,food
+,topics,49,stop,false,updated,system.ai.gpt-oss-120b,payment_method,814bb37f2ff0,347,K0123-3,1,1,payment_method = payment_method,0.36,missing,K0123-3,payment_method
+language,topics,33,stop,true,not_known,system.ai.gpt-oss-120b,language,292f8dbc5aff,349,K0123-4,1,1,1 = language,0.28,answered,K0123-4,language
+return,topics,72,stop,true,event,system.ai.gpt-oss-120b,return_detail,e90e50111229,355,K0123-5,1,1,1 = return,0.4,answered,K0123-5,return
+trip,topics,81,stop,true,two_memories,system.ai.gpt-oss-120b,trip_lodging,9fd43565b9f0,361,K0123-6,1,1,1 = trip,0.42,answered,K0123-6,trip
+color,topics,46,stop,true,preference,system.ai.gpt-oss-120b,color,94736a5f5166,349,K0124-1,1,1,1 = color,0.3,answered,K0124-1,color
+food,topics,48,stop,true,updated,system.ai.gpt-oss-120b,food,34857ecc828e,350,K0124-2,1,1,1 = food,0.3,answered,K0124-2,food
+contact_channel,topics,54,stop,true,updated,system.ai.gpt-oss-120b,contact_channel,b9f5999ff947,349,K0124-3,1,1,1 = contact_channel,0.33,answered,K0124-3,contact_channel
+glove_size,topics,36,stop,true,not_known,system.ai.gpt-oss-120b,glove_size,0099e5b10d9d,348,K0124-4,1,1,1 = glove_size,0.27,answered,K0124-4,glove_size
+loan,topics,68,stop,true,event,system.ai.gpt-oss-120b,loan_product,5d5438eebd62,355,K0124-5,1,1,1 = loan,0.38,answered,K0124-5,loan
+trip,topics,95,stop,true,two_memories,system.ai.gpt-oss-120b,trip_lodging,843a482a6ae6,359,K0124-6,1,1,1 = trip,0.63,answered,K0124-6,trip
+tent_people,topics,69,stop,true,preference,system.ai.gpt-oss-120b,tent_people,93e6a2331adf,351,K0125-1,1,1,1 = tent_people,0.58,answered,K0125-1,tent_people
+payment_method,topics,53,stop,true,updated,system.ai.gpt-oss-120b,payment_method,814bb37f2ff0,347,K0125-2,1,1,1 = payment_method,0.33,answered,K0125-2,payment_method
+jacket_size,topics,55,stop,true,updated,system.ai.gpt-oss-120b,jacket_size,0f6abcd11496,348,K0125-3,1,1,1 = jacket_size,0.34,answered,K0125-3,jacket_size
+paddling_level,topics,53,stop,true,not_known,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0125-4,1,1,1 = paddling_level,0.4,answered,K0125-4,paddling_level
+workshop,topics,92,stop,true,event,system.ai.gpt-oss-120b,workshop_product,0c3aff2f8bcf,355,K0125-5,1,1,1 = workshop,0.54,answered,K0125-5,workshop
+trip,topics,106,stop,true,two_memories,system.ai.gpt-oss-120b,trip_lodging,2d01e53ffce4,360,K0125-6,1,1,1 = trip,0.68,answered,K0125-6,trip
+wallet_limit,topics,75,stop,true,preference,system.ai.gpt-oss-120b,wallet_limit,0a6c94533fef,353,K0126-1,1,1,1 = wallet_limit,0.48,answered,K0126-1,wallet_limit
+boot_size,topics,53,stop,true,updated,system.ai.gpt-oss-120b,boot_size,7514075742fc,348,K0126-2,1,1,1 = boot_size,0.4,answered,K0126-2,boot_size
+language,topics,33,stop,true,updated,system.ai.gpt-oss-120b,language,292f8dbc5aff,349,K0126-3,1,1,1 = language,0.23,answered,K0126-3,language
+payment_method,topics,77,stop,true,not_known,system.ai.gpt-oss-120b,payment_method,814bb37f2ff0,347,K0126-4,1,1,1 = payment_method,0.52,answered,K0126-4,payment_method
+loan,topics,86,stop,true,event,system.ai.gpt-oss-120b,loan_detail,46b2ee0855b8,355,K0126-5,1,1,1 = loan,0.59,answered,K0126-5,loan
+trip,topics,81,stop,true,two_memories,system.ai.gpt-oss-120b,trip_lodging,6eaaf3c4ab10,357,K0126-6,1,1,1 = trip,0.43,answered,K0126-6,trip
+payment_method,topics,36,stop,true,preference,system.ai.gpt-oss-120b,payment_method,814bb37f2ff0,347,K0127-1,1,1,1 = payment_method,0.27,answered,K0127-1,payment_method
+boot_size,topics,70,stop,true,updated,system.ai.gpt-oss-120b,boot_size,7514075742fc,348,K0127-2,1,1,1 = boot_size,0.38,answered,K0127-2,boot_size
+delivery_place,topics,44,stop,true,updated,system.ai.gpt-oss-120b,delivery_place,8c8492181a44,350,K0127-3,1,1,1 = delivery_place,0.28,answered,K0127-3,delivery_place
+contact_time,topics,61,stop,true,not_known,system.ai.gpt-oss-120b,contact_time,b2d73a60da28,351,K0127-4,1,1,1 = contact_time,0.35,answered,K0127-4,contact_time
+return,topics,59,stop,true,event,system.ai.gpt-oss-120b,return_product,ba2a24df48c1,352,K0127-5,1,1,1 = return,0.45,answered,K0127-5,return
+,topics,82,stop,false,two_memories,system.ai.gpt-oss-120b,trip_lodging,e4f871f1af99,361,K0127-6,1,1,trip,0.5,missing,K0127-6,trip
+tent_people,topics,110,stop,true,preference,system.ai.gpt-oss-120b,tent_people,93e6a2331adf,351,K0128-1,1,1,1 = tent_people,0.61,answered,K0128-1,tent_people
+paddling_level,topics,60,stop,true,updated,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0128-2,1,1,1 = paddling_level,0.34,answered,K0128-2,paddling_level
+bag_side,topics,46,stop,true,updated,system.ai.gpt-oss-120b,bag_side,7bfa2d6289c8,354,K0128-3,1,1,1 = bag_side,0.35,answered,K0128-3,bag_side
+boot_width,topics,49,stop,true,not_known,system.ai.gpt-oss-120b,boot_width,4b3cffc8c6d6,348,K0128-4,1,1,1 = boot_width,0.39,answered,K0128-4,boot_width
+repair,topics,57,stop,true,event,system.ai.gpt-oss-120b,repair_detail,b6933a58f17a,358,K0128-5,1,1,1 = repair,0.44,answered,K0128-5,repair
+,topics,131,stop,false,two_memories,system.ai.gpt-oss-120b,trip_companion,7ff2308c8bff,358,K0128-6,1,1,trip,0.82,missing,K0128-6,trip
+glove_size,topics,57,stop,true,preference,system.ai.gpt-oss-120b,glove_size,0099e5b10d9d,348,K0129-1,1,1,1 = glove_size,0.47,answered,K0129-1,glove_size
+contact_channel,topics,57,stop,true,updated,system.ai.gpt-oss-120b,contact_channel,b9f5999ff947,349,K0129-2,1,1,1 = contact_channel,0.42,answered,K0129-2,contact_channel
+bag_side,topics,76,stop,true,updated,system.ai.gpt-oss-120b,bag_side,7bfa2d6289c8,354,K0129-3,1,1,1 = bag_side,0.52,answered,K0129-3,bag_side
+wallet_limit,topics,55,stop,true,not_known,system.ai.gpt-oss-120b,wallet_limit,0a6c94533fef,353,K0129-4,1,1,1 = wallet_limit,0.47,answered,K0129-4,wallet_limit
+workshop,topics,73,stop,true,event,system.ai.gpt-oss-120b,workshop_product,ecb58617dfba,355,K0129-5,1,1,1 = workshop,0.52,answered,K0129-5,workshop
+,topics,89,stop,false,two_memories,system.ai.gpt-oss-120b,trip_companion,480d97cccb92,358,K0129-6,1,1,trip,0.54,missing,K0129-6,trip
+food,topics,67,stop,true,preference,system.ai.gpt-oss-120b,food,34857ecc828e,350,K0130-1,1,1,1 = food,0.51,answered,K0130-1,food
+club,topics,41,stop,true,updated,system.ai.gpt-oss-120b,club,5d318d4cd63d,348,K0130-2,1,1,1 = club,0.34,answered,K0130-2,club
+stove_fuel,topics,52,stop,true,updated,system.ai.gpt-oss-120b,stove_fuel,5ae02cb3714f,349,K0130-3,1,1,1 = stove_fuel,0.38,answered,K0130-3,stove_fuel
+paddling_level,topics,56,stop,true,not_known,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0130-4,1,1,1 = paddling_level,0.36,answered,K0130-4,paddling_level
+return,topics,77,stop,true,event,system.ai.gpt-oss-120b,return_product,79607ef73971,352,K0130-5,1,1,1 = return,0.4,answered,K0130-5,return
+trip,topics,111,stop,true,two_memories,system.ai.gpt-oss-120b,trip_companion,9725fc1b84e2,360,K0130-6,1,1,1 = trip,0.6,answered,K0130-6,trip
+contact_time,topics,36,stop,true,preference,system.ai.gpt-oss-120b,contact_time,b2d73a60da28,351,K0131-1,1,1,1 = contact_time,0.27,answered,K0131-1,contact_time
+language,topics,60,stop,true,updated,system.ai.gpt-oss-120b,language,292f8dbc5aff,349,K0131-2,1,1,1 = language,0.44,answered,K0131-2,language
+color,topics,53,stop,true,updated,system.ai.gpt-oss-120b,color,94736a5f5166,349,K0131-3,1,1,1 = color,0.39,answered,K0131-3,color
+food,topics,63,stop,true,not_known,system.ai.gpt-oss-120b,food,34857ecc828e,350,K0131-4,1,1,1 = food,0.44,answered,K0131-4,food
+,topics,68,stop,false,event,system.ai.gpt-oss-120b,repair_detail,b6933a58f17a,358,K0131-5,1,1,repair,0.41,missing,K0131-5,repair
+trip,topics,62,stop,true,two_memories,system.ai.gpt-oss-120b,trip_month,802d73e2322f,360,K0131-6,1,1,1 = trip,0.44,answered,K0131-6,trip
+club,topics,53,stop,true,preference,system.ai.gpt-oss-120b,club,5d318d4cd63d,348,K0132-1,1,1,1 = club,0.39,answered,K0132-1,club
+sport,topics,36,stop,true,updated,system.ai.gpt-oss-120b,sport,09680fdfd947,349,K0132-2,1,1,1 = sport,0.3,answered,K0132-2,sport
+food,topics,51,stop,true,updated,system.ai.gpt-oss-120b,food,34857ecc828e,350,K0132-3,1,1,1 = food,0.41,answered,K0132-3,food
+stove_fuel,topics,56,stop,true,not_known,system.ai.gpt-oss-120b,stove_fuel,5ae02cb3714f,349,K0132-4,1,1,1 = stove_fuel,0.56,answered,K0132-4,stove_fuel
+return,topics,61,stop,true,event,system.ai.gpt-oss-120b,return_detail,f60fb15de0a3,355,K0132-5,1,1,1 = return,0.44,answered,K0132-5,return
+trip,topics,92,stop,true,two_memories,system.ai.gpt-oss-120b,trip_month,eff3524f5526,358,K0132-6,1,1,1 = trip,0.53,answered,K0132-6,trip
+contact_channel,topics,55,stop,true,preference,system.ai.gpt-oss-120b,contact_channel,b9f5999ff947,349,K0133-1,1,1,1 = contact_channel,0.41,answered,K0133-1,contact_channel
+club,topics,60,stop,true,updated,system.ai.gpt-oss-120b,club,5d318d4cd63d,348,K0133-2,1,1,1 = club,0.44,answered,K0133-2,club
+contact_time,topics,44,stop,true,updated,system.ai.gpt-oss-120b,contact_time,b2d73a60da28,351,K0133-3,1,1,1 = contact_time,0.36,answered,K0133-3,contact_time
+stove_fuel,topics,43,stop,true,not_known,system.ai.gpt-oss-120b,stove_fuel,5ae02cb3714f,349,K0133-4,1,1,1 = stove_fuel,0.42,answered,K0133-4,stove_fuel
+loan,topics,128,stop,true,event,system.ai.gpt-oss-120b,loan_detail,0f61c5287921,355,K0133-5,1,1,1 = loan,0.61,answered,K0133-5,loan
+trip,topics,100,stop,true,two_memories,system.ai.gpt-oss-120b,trip_companion,3427480a0455,356,K0133-6,1,1,1 = trip,0.66,answered,K0133-6,trip
+contact_channel,topics,75,stop,true,preference,system.ai.gpt-oss-120b,contact_channel,b9f5999ff947,349,K0134-1,1,1,1 = contact_channel,0.6,answered,K0134-1,contact_channel
+club,topics,72,stop,true,updated,system.ai.gpt-oss-120b,club,5d318d4cd63d,348,K0134-2,1,1,1 = club,0.61,answered,K0134-2,club
+boot_size,topics,46,stop,true,updated,system.ai.gpt-oss-120b,boot_size,7514075742fc,348,K0134-3,1,1,1 = boot_size,0.37,answered,K0134-3,boot_size
+paddling_level,topics,65,stop,true,not_known,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0134-4,1,1,1 = paddling_level,0.4,answered,K0134-4,paddling_level
+repair,topics,59,stop,true,event,system.ai.gpt-oss-120b,repair_detail,d648db0c6a4b,358,K0134-5,1,1,1 = repair,0.37,answered,K0134-5,repair
+,topics,84,stop,false,two_memories,system.ai.gpt-oss-120b,trip_companion,d50e4d2c9812,358,K0134-6,1,1,trip = trip,0.53,missing,K0134-6,trip
+food,topics,54,stop,true,preference,system.ai.gpt-oss-120b,food,34857ecc828e,350,K0135-1,1,1,1 = food,0.31,answered,K0135-1,food
+club,topics,64,stop,true,updated,system.ai.gpt-oss-120b,club,5d318d4cd63d,348,K0135-2,1,1,1 = club,0.4,answered,K0135-2,club
+contact_channel,topics,66,stop,true,updated,system.ai.gpt-oss-120b,contact_channel,b9f5999ff947,349,K0135-3,1,1,1 = contact_channel,0.5,answered,K0135-3,contact_channel
+color,topics,40,stop,true,not_known,system.ai.gpt-oss-120b,color,94736a5f5166,349,K0135-4,1,1,1 = color,0.31,answered,K0135-4,color
+return,topics,61,stop,true,event,system.ai.gpt-oss-120b,return_product,79607ef73971,352,K0135-5,1,1,1 = return,0.46,answered,K0135-5,return
+,topics,72,stop,false,two_memories,system.ai.gpt-oss-120b,trip_month,cb7fb27d5c67,357,K0135-6,1,1,trip,0.51,missing,K0135-6,trip
+glove_size,topics,59,stop,true,preference,system.ai.gpt-oss-120b,glove_size,0099e5b10d9d,348,K0136-1,1,1,1 = glove_size,0.51,answered,K0136-1,glove_size
+color,topics,45,stop,true,updated,system.ai.gpt-oss-120b,color,94736a5f5166,349,K0136-2,1,1,1 = color,0.31,answered,K0136-2,color
+,topics,53,stop,false,updated,system.ai.gpt-oss-120b,tent_people,93e6a2331adf,351,K0136-3,1,1,tent_people,0.32,missing,K0136-3,tent_people
+food,topics,43,stop,true,not_known,system.ai.gpt-oss-120b,food,34857ecc828e,350,K0136-4,1,1,1 = food,0.29,answered,K0136-4,food
+return,topics,72,stop,true,event,system.ai.gpt-oss-120b,return_detail,75456156bdfd,355,K0136-5,1,1,1 = return,0.63,answered,K0136-5,return
+,topics,53,stop,false,two_memories,system.ai.gpt-oss-120b,trip_month,6ae1bee5ea5f,358,K0136-6,1,1,trip,0.34,missing,K0136-6,trip
+color,topics,50,stop,true,preference,system.ai.gpt-oss-120b,color,94736a5f5166,349,K0137-1,1,1,1 = color,0.45,answered,K0137-1,color
+paddling_level,topics,67,stop,true,updated,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0137-2,1,1,1 = paddling_level,0.4,answered,K0137-2,paddling_level
+contact_time,topics,41,stop,true,updated,system.ai.gpt-oss-120b,contact_time,b2d73a60da28,351,K0137-3,1,1,1 = contact_time,0.29,answered,K0137-3,contact_time
+boot_width,topics,53,stop,true,not_known,system.ai.gpt-oss-120b,boot_width,4b3cffc8c6d6,348,K0137-4,1,1,1 = boot_width,0.33,answered,K0137-4,boot_width
+repair,topics,74,stop,true,event,system.ai.gpt-oss-120b,repair_detail,6cbda358fdff,358,K0137-5,1,1,1 = repair,0.39,answered,K0137-5,repair
+trip,topics,88,stop,true,two_memories,system.ai.gpt-oss-120b,trip_companion,6d3cbb2a8c83,359,K0137-6,1,1,1 = trip,0.52,answered,K0137-6,trip
+wallet_limit,topics,69,stop,true,preference,system.ai.gpt-oss-120b,wallet_limit,0a6c94533fef,353,K0138-1,1,1,1 = wallet_limit,0.42,answered,K0138-1,wallet_limit
+paddling_level,topics,42,stop,true,updated,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0138-2,1,1,1 = paddling_level,0.33,answered,K0138-2,paddling_level
+club,topics,32,stop,true,updated,system.ai.gpt-oss-120b,club,5d318d4cd63d,348,K0138-3,1,1,1 = club,0.25,answered,K0138-3,club
+bag_side,topics,61,stop,true,not_known,system.ai.gpt-oss-120b,bag_side,7bfa2d6289c8,354,K0138-4,1,1,1 = bag_side,0.35,answered,K0138-4,bag_side
+loan,topics,77,stop,true,event,system.ai.gpt-oss-120b,loan_detail,351a760a2605,355,K0138-5,1,1,1 = loan,0.41,answered,K0138-5,loan
+,topics,57,stop,false,two_memories,system.ai.gpt-oss-120b,trip_month,461ca8f2f63f,357,K0138-6,1,1,trip,0.36,missing,K0138-6,trip
+boot_width,topics,53,stop,true,preference,system.ai.gpt-oss-120b,boot_width,4b3cffc8c6d6,348,K0139-1,1,1,1 = boot_width,0.76,answered,K0139-1,boot_width
+jacket_size,topics,44,stop,true,updated,system.ai.gpt-oss-120b,jacket_size,0f6abcd11496,348,K0139-2,1,1,1 = jacket_size,0.3,answered,K0139-2,jacket_size
+stove_fuel,topics,55,stop,true,updated,system.ai.gpt-oss-120b,stove_fuel,5ae02cb3714f,349,K0139-3,1,1,1 = stove_fuel,0.34,answered,K0139-3,stove_fuel
+paddling_level,topics,42,stop,true,not_known,system.ai.gpt-oss-120b,paddling_level,613cbe325e15,350,K0139-4,1,1,1 = paddling_level,0.29,answered,K0139-4,paddling_level
+return,topics,55,stop,true,event,system.ai.gpt-oss-120b,return_detail,f92634692244,355,K0139-5,1,1,1 = return,0.33,answered,K0139-5,return
+,topics,80,stop,false,two_memories,system.ai.gpt-oss-120b,trip_lodging,1fca333046c0,358,K0139-6,1,1,trip,0.57,missing,K0139-6,trip
+sport,topics,49,stop,true,preference,system.ai.gpt-oss-120b,sport,09680fdfd947,349,K0140-1,1,1,1 = sport,0.32,answered,K0140-1,sport
+contact_channel,topics,69,stop,true,updated,system.ai.gpt-oss-120b,contact_channel,b9f5999ff947,349,K0140-2,1,1,1 = contact_channel,0.37,answered,K0140-2,contact_channel
+,topics,39,stop,false,updated,system.ai.gpt-oss-120b,tent_people,93e6a2331adf,351,K0140-3,1,1,tent_people,0.28,missing,K0140-3,tent_people
+contact_time,topics,41,stop,true,not_known,system.ai.gpt-oss-120b,contact_time,b2d73a60da28,351,K0140-4,1,1,1 = contact_time,0.28,answered,K0140-4,contact_time
+return,topics,76,stop,true,event,system.ai.gpt-oss-120b,return_product,fbbc7ea51741,352,K0140-5,1,1,1 = return,0.4,answered,K0140-5,return
+trip,topics,97,stop,true,two_memories,system.ai.gpt-oss-120b,trip_companion,c6df6524733f,357,K0140-6,1,1,1 = trip,0.67,answered,K0140-6,trip
