@@ -93,7 +93,7 @@ def _gains_and_losses(rng, questions, flip):
     return draws.count("gain"), draws.count("loss")
 
 
-def false_alarms_from_repetitions(rng, questions=30, repetitions=10, flip=0.15, runs=2000):
+def false_alarms_from_repetitions(rng, questions=30, repetitions=10, flip=0.15, runs=20_000):
     """Two arms equal on average: 15% of questions gain, 15% lose, and every repetition agrees.
 
     Returns how often p < 0.05 when the test counts questions, and when it counts answers."""
@@ -105,7 +105,7 @@ def false_alarms_from_repetitions(rng, questions=30, repetitions=10, flip=0.15, 
     return alarms[0] / runs, alarms[1] / runs
 
 
-def false_alarms_from_peeking(rng, looks=10, step=20, flip=0.15, runs=2000):
+def false_alarms_from_peeking(rng, looks=10, step=20, flip=0.15, runs=20_000):
     """Two arms equal on average. Returns how often p < 0.05 at the end, and at any of the looks."""
     at_the_end = at_any_look = 0
     for _ in range(runs):
@@ -119,7 +119,7 @@ def false_alarms_from_peeking(rng, looks=10, step=20, flip=0.15, runs=2000):
     return at_the_end / runs, at_any_look / runs
 
 
-def false_alarms_from_templates(rng, templates=30, size=5, together=0.8, flip=0.15, runs=400, draws=400):
+def false_alarms_from_templates(rng, templates=30, size=5, together=0.8, flip=0.15, runs=2000, draws=400):
     """Two arms equal on average, but the questions of one template often change together.
 
     Returns how often each method finds a difference: McNemar on the questions, and an interval that

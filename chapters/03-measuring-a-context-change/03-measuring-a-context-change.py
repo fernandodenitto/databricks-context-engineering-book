@@ -55,7 +55,8 @@ for same_questions in (True, False):
 # MAGIC ## 2. The pilot, question by question
 # MAGIC
 # MAGIC The file is a copy of the pilot answers of Chapter 6, without the text of the answers. The
-# MAGIC numbers practice the arithmetic. A pilot does not test a hypothesis.
+# MAGIC numbers practice the arithmetic. A pilot does not test a hypothesis, so do not quote its p-values
+# MAGIC or its intervals as results.
 
 # COMMAND ----------
 
@@ -77,6 +78,7 @@ def two_columns(model, a, b):
             [template[q] for q in questions])
 
 
+print("Pilot, 30 dev questions: practice, not a result")
 p_values = []
 for a, b in PAIRS:
     x, y, _ = two_columns(GPT, a, b)
@@ -245,8 +247,9 @@ print("195 of 300 passed, so good answers are",
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC Now a real judge: 40 answers, two ways to write the rule. The same answers for both, so the two
-# MAGIC rules can be compared in pairs too.
+# MAGIC Now a real judge: 40 answers, two ways to give it the rule. The same answers for both, so the two
+# MAGIC ways can be compared in pairs too. The second way differs in two things: code decides which rule
+# MAGIC applies, and for a covered question the rule quotes the passage.
 
 # COMMAND ----------
 
