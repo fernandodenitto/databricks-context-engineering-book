@@ -10,7 +10,8 @@ The agent is in `shared/ctxlab/agent.py`, its tools in `tools.py`, the search in
 ## Run it
 
 1. Run `setup/00-setup`. It also embeds the 54 chunks, which is its only call to a model.
-2. Run `02-the-workbench`. With the default settings it calls no model.
+2. Run `02-the-workbench`. With the default settings it calls no model. Its rehearsals leave traces in the MLflow
+   experiment `context-engineering` in your home folder.
 3. Set the widget `call_models` to `yes` and run it again.
 
 ## What it costs

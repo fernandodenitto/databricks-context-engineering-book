@@ -7,7 +7,8 @@ FORBIDDEN = re.compile(
     r"\b(insert|update|delete|merge|drop|create|alter|grant|revoke|call|copy|truncate|refresh|optimize"
     r"|vacuum|execute|declare|use|set)\b"
     r"|\b(ai_\w+|http_request|remote_query|read_files|vector_search|java_method|reflect|try_reflect"
-    r"|secret|try_secret)\s*\("
+    r"|secret|try_secret|identifier)\s*\("
+    r"|\$\w*\$"
     r"|\b(information_schema|system)\s*\.", re.IGNORECASE)
 
 
@@ -25,8 +26,9 @@ def extract_sql(answer):
 
 def _code_only(sql):
     """The statement without comments and without the text inside quotes."""
-    pattern = r"--[^\n]*|/\*.*?\*/|'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"|`[^`]*`"
-    return re.sub(pattern, " x ", sql, flags=re.DOTALL)
+    raw = r"\br'[^']*'|\br\"[^\"]*\"|"                    # in r'...' a backslash is just a backslash
+    pattern = raw + r"--[^\r\n]*|/\*.*?\*/|'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"|`[^`]*`"
+    return re.sub(pattern, " x ", sql, flags=re.DOTALL | re.IGNORECASE)
 
 
 def check_read_only(sql):

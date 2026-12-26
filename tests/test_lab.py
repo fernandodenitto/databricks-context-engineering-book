@@ -136,3 +136,24 @@ def test_refusals():
     assert not experiment.score(None, base, "CANNOT_ANSWER", "a.b", "d")["is_correct"]
     assert experiment.score(None, {**base, "truth": None}, "CANNOT_ANSWER", "a.b", "d")["is_correct"]
     assert experiment.score(None, base, "DROP TABLE t", "a.b", "d")["status"] == "blocked"
+
+
+@pytest.mark.parametrize("statement", [
+    r"SELECT r'\', ai_query('m', 'x'), ' '",              # a raw string must not hide what follows
+    r'SELECT R"\", ai_query("m", "x"), " "',
+    "SELECT 1 -- note\r, ai_query('m', 'x')",             # a carriage return ends a comment too
+    "SELECT $$ ' $$, ai_query(1), $$ ' $$",
+    "SELECT * FROM IDENTIFIER('lab.answers')",
+])
+def test_nothing_hides_from_the_check(statement):
+    with pytest.raises(sql.NotAllowed):
+        sql.check_read_only(statement)
+
+
+@pytest.mark.parametrize("statement", [
+    r"SELECT count(*) FROM rvw WHERE txt RLIKE r'\bdrop\b'",
+    "SELECT 'over', 'Peter''s update; drop' AS note FROM cst",
+    r"SELECT 'it\'s a drop' FROM cst",
+])
+def test_words_inside_text_are_fine(statement):
+    assert sql.check_read_only(statement) == statement

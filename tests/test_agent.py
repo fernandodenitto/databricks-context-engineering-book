@@ -9,7 +9,7 @@ import pytest
 import raw_tables
 import sqlglot
 import texts
-from ctxlab import agent as agents, config, models, search, tools
+from ctxlab import agent as agents, anatomy, config, models, search, tools
 from ctxlab.agent import Agent, ScriptedModel, Tool
 
 BARE = "lakeshore_context.bare"
@@ -24,6 +24,11 @@ class Row(tuple):
         row = super().__new__(cls, values)
         row.__dict__.update(zip(names, values))
         return row
+
+
+def type_name(kind):
+    """The name that DESCRIBE ... AS JSON gives a type: no precision, and TIMESTAMP is timestamp_ltz."""
+    return "timestamp_ltz" if kind == "TIMESTAMP" else kind.split("(")[0].lower()
 
 
 class Frame:
@@ -60,7 +65,7 @@ class FakeSpark:
         if described:
             columns = [c.split(" ", 1) for c in raw_tables.SCHEMAS[described[1]].split(", ")]
             return Frame([(json.dumps({"table_name": described[1], "columns": [
-                {"name": n, "type": {"name": t.lower()}} for n, t in columns]}),)])
+                {"name": n, "type": {"name": type_name(t)}} for n, t in columns]}),)])
         if "SELECT chunk_id, chunk_text" in text:
             return Frame([Row(("chunk_id", "chunk_text"), (c["chunk_id"], c["chunk_text"])) for c in self.chunks])
         if "chunk_embeddings" in text:
@@ -257,8 +262,19 @@ def test_run_sql(shop_tools):
     run = shop_tools["run_sql"].function
     assert run(query="SELECT COUNT(*) FROM ord_hdr") == {"rows": [[3000]], "note": "All rows."}
     assert run(query="SELECT ord_id FROM ord_hdr")["note"] == "Only the first 100 rows."
-    with pytest.raises(Exception, match="not a SELECT"):
-        run(query="DROP TABLE ord_hdr")
+    assert run(query="SELECT ord_id FROM ord_hdr LIMIT 100")["note"] == "All rows."
+    assert run(query="SELECT COUNT(*) FROM ord_hdr;\n")["rows"] == [[3000]]
+    for bad in ("DROP TABLE ord_hdr", "SELECT 1; DROP TABLE ord_hdr"):
+        with pytest.raises(agents.ToolError, match="Send one SELECT"):
+            run(query=bad)
+
+
+@pytest.mark.parametrize("table", ["shop.orders", "lakeshore_context.`lab`.questions",
+                                   "workspace.lakeshore_context_shop.orders"])
+def test_run_sql_does_not_reach_the_solutions(shop_tools, table):
+    with pytest.raises(agents.ToolError, match="only the tables in your instructions"):
+        shop_tools["run_sql"].function(query=f"SELECT * FROM {table}")
+    assert shop_tools["run_sql"].function(query="SELECT 'shop.x'")["rows"] == [["shop.x"]]
 
 
 def test_the_search_tool_keeps_the_score_to_itself(shop_tools):
@@ -271,6 +287,22 @@ def test_the_baseline_reads_tables_without_comments(spark):
     agent = tools.baseline_agent(spark, places, ScriptedModel("Hello."), search=lambda query: [])
     assert agent.instructions.count("TABLE ") == 8 and "--" not in agent.instructions
     assert agent.run("Hi").answer == "Hello."
+
+
+def test_the_estimates_printed_in_chapter_2(spark):
+    """Text and Figure 2.6 print these numbers: change them there when this fails."""
+    places = types.SimpleNamespace(name=lambda schema: f"lakeshore_context.{schema}")
+    script = ScriptedModel(("order_status", '{"order_id": "O002232"}'),
+                           ("search_documents", '{"query": "warranty on tents"}'),
+                           "Three Ridgeline 2P and three Ridgeline 4P tents. The warranty is 2 years.")
+    by_words = search.word_search(FakeSpark(chunks=texts.chunk_rows()), "k")
+    agent = tools.baseline_agent(spark, places, script, by_words)
+    result = agent.run("What is in order O002232, and how long is its warranty?")
+    specs = [tool.spec() for tool in agent.tools.values()]
+    sizes = [anatomy.estimate(r, specs) for r in anatomy.requests_of_run(result.messages)]
+    assert [sum(s.values()) for s in sizes] == [652, 717, 954]
+    assert (sizes[0]["tool definitions"], sizes[0]["data description"], sizes[0]["instructions"],
+            sizes[0]["question"]) == (343, 219, 76, 14)
 
 
 # ---------------------------------------------------------------------------------- the search

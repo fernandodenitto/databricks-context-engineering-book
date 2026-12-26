@@ -30,6 +30,21 @@ bare, knowledge = places.name("bare"), places.name("knowledge")
 # COMMAND ----------
 
 # MAGIC %md
+# MAGIC ## Where the traces go
+# MAGIC
+# MAGIC Every run from here on, rehearsals included, leaves a trace in an MLflow experiment in your home folder.
+# MAGIC Its path contains your user name.
+
+# COMMAND ----------
+
+import mlflow
+
+user = spark.sql("SELECT current_user()").collect()[0][0]
+mlflow.set_experiment(f"/Users/{user}/context-engineering")
+
+# COMMAND ----------
+
+# MAGIC %md
 # MAGIC ## The tools, by hand
 # MAGIC
 # MAGIC No agent yet: you call the four functions yourself. `word_search` stands in for the real search.
@@ -140,14 +155,9 @@ for query in ("return window for an unused item", "I changed my mind about the b
 # MAGIC %md
 # MAGIC ## The agent, with a trace
 # MAGIC
-# MAGIC The traces go to an MLflow experiment in your home folder. Its path contains your user name.
+# MAGIC The same question as in the rehearsal. Now the model decides.
 
 # COMMAND ----------
-
-import mlflow
-
-user = spark.sql("SELECT current_user()").collect()[0][0]
-mlflow.set_experiment(f"/Users/{user}/context-engineering")
 
 agent = tools.baseline_agent(spark, places, model, by_meaning)
 result = agent.run(QUESTION)

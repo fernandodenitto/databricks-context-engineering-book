@@ -11,9 +11,10 @@ import re
 from . import config, notebook, search as searching
 from .agent import Agent, Tool, ToolError
 from .models import Model
-from .sql import run_read_only
+from .sql import NotAllowed, _code_only, run_read_only
 
 TABLES = ("cst", "prd", "ord_hdr", "ord_ln", "rfd", "tkt", "rvw", "sales_export")
+HIDDEN = re.compile(r"(?:\b|_)(?:shop|lab)\s*\.", re.IGNORECASE)     # the solutions and the saved answers
 
 INSTRUCTIONS = """You assist the staff of Lakeshore Outfitters, a gear shop in Denver.
 You answer questions about orders, customers, sales and shop policies.
@@ -80,9 +81,15 @@ def make_tools(spark, schema, search):
                 for f in search(query)]
 
     def run_sql(query):
-        found = [list(row) for row in run_read_only(spark, query, schema)]
-        return {"rows": found,
-                "note": "Only the first 100 rows." if len(found) == 100 else "All rows."}
+        query = query.strip().rstrip("; \n")           # models like to end with a semicolon
+        if HIDDEN.search(_code_only(query.replace("`", ""))):
+            raise ToolError("Use only the tables in your instructions, without a schema name.")
+        try:
+            found = run_read_only(spark, query, schema, max_rows=101)      # one more, to know if there are more
+        except NotAllowed as error:
+            raise ToolError(f"Refused: {error}. Send one SELECT statement that only reads.")
+        return {"rows": [list(row) for row in found[:100]],
+                "note": "Only the first 100 rows." if len(found) > 100 else "All rows."}
 
     def order_status(order_id):
         order_id = check_id(order_id, "O", 6, "O000382")
