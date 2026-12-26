@@ -2,12 +2,12 @@
 # MAGIC %md
 # MAGIC # Optional: the AI Search index
 # MAGIC
-# MAGIC > **Draft.** Not yet run on Free Edition in this form.
+# MAGIC > **Run on 26 December 2026** on Databricks Free Edition.
 # MAGIC
 # MAGIC Only the retrieval chapters need it. Run `00-setup` first.
 # MAGIC
 # MAGIC **It is slow the first time.** The endpoint says it is online at once, but its compute starts with the
-# MAGIC first index: in our test that took about 17 minutes. A second index on the same endpoint took 4.
+# MAGIC first index: in our tests that took 17 and 20 minutes. A second index on the same endpoint took 4.
 # MAGIC
 # MAGIC Free Edition gives you one endpoint, and it uses quota while it exists. The last cell deletes it.
 

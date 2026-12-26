@@ -2,8 +2,8 @@
 # MAGIC %md
 # MAGIC # Optional: the same questions on AI Search
 # MAGIC
-# MAGIC > **Not yet run.** Free Edition gives you one endpoint. The first index took about 17 minutes in our test
-# MAGIC > of `setup/01-search-index`.
+# MAGIC > **Run on 26 December 2026.** Free Edition gives you one endpoint. The first index took about 20 minutes
+# MAGIC > (`setup/01-search-index`). Results: `results/ai-search.json`.
 # MAGIC
 # MAGIC 1. Run `setup/00-setup` and `setup/01-search-index`. The second makes the endpoint.
 # MAGIC 2. Run this notebook with `action` = `create`. It makes a table with two date columns and an index on it.
