@@ -4,7 +4,7 @@
 # MAGIC
 # MAGIC A model, instructions, four tools and a loop. Every later chapter changes one part of it.
 # MAGIC
-# MAGIC Run `setup/00-setup` first. The first half calls no model. The second half makes about 25 calls and runs
+# MAGIC Run `setup/00-setup` first. The first half calls no model. The second half makes about 20 calls and runs
 # MAGIC only if you set `call_models` to `yes`.
 
 # COMMAND ----------

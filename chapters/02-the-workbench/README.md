@@ -20,9 +20,9 @@ The agent is in `shared/ctxlab/agent.py`, its tools in `tools.py`, the search in
 |---|---|---|
 | The last step of `00-setup` | 7, embedding model | about 4,000 |
 | The notebook with `call_models = no` | 0 | 0 |
-| The notebook with `call_models = yes` | about 25, plus a few embeddings of one line | 25,000 to 40,000 |
+| The notebook with `call_models = yes` | 20, plus six embeddings of one line | about 19,000 |
 
-These are estimates from characters divided by four, with a margin for what the model writes. The notebook ran on
+The embeddings of the setup are an estimate. The last line is what one run took. The notebook ran on
 26 December 2026 on Databricks Free Edition. The output of the half with a model is in `results/model-half.txt`, and three
 small checks of the agent and the model are in `results/small-checks.json`.
 
