@@ -1,0 +1,49 @@
+expected,message,model,prompt,readable,route,tokens
+documents,A competitor is cheaper. Do you match prices?,system.ai.gpt-oss-120b,e86286b086fb,true,documents,298
+documents,Can I get a refund on a tent that I used once?,system.ai.gpt-oss-120b,e86286b086fb,true,documents,306
+documents,Can I wash my tent in the machine?,system.ai.gpt-oss-120b,e86286b086fb,true,documents,300
+clarify,Can you check the refund?,system.ai.gpt-oss-120b,e86286b086fb,true,record,294
+data,Compare refunds in January and June 2026,system.ai.gpt-oss-120b,e86286b086fb,true,data,295
+documents,Do you ship to Canada?,system.ai.gpt-oss-120b,e86286b086fb,true,documents,305
+record,Has the order O000120 been cancelled?,system.ai.gpt-oss-120b,e86286b086fb,true,record,276
+clarify,How did we do last month compared to before?,system.ai.gpt-oss-120b,e86286b086fb,true,data,304
+clarify,How is the tent doing?,system.ai.gpt-oss-120b,e86286b086fb,true,clarify,317
+documents,How long can I wait before I send a jacket back?,system.ai.gpt-oss-120b,e86286b086fb,true,documents,295
+data,How many customers signed up in March 2026?,system.ai.gpt-oss-120b,e86286b086fb,true,data,314
+data,How many orders were cancelled in February 2026?,system.ai.gpt-oss-120b,e86286b086fb,true,data,271
+outside,How many people work in the warehouse?,system.ai.gpt-oss-120b,e86286b086fb,true,outside,309
+documents,How many points do I get for a dollar?,system.ai.gpt-oss-120b,e86286b086fb,true,documents,338
+data,How many support tickets were opened in April 2026?,system.ai.gpt-oss-120b,e86286b086fb,true,data,317
+data,How many tents did we sell in March 2026?,system.ai.gpt-oss-120b,e86286b086fb,true,data,271
+record,How much was order O000771 in total?,system.ai.gpt-oss-120b,e86286b086fb,true,record,312
+documents,How tight should new boots be at the toe?,system.ai.gpt-oss-120b,e86286b086fb,true,documents,313
+record,In which city does customer C00101 live?,system.ai.gpt-oss-120b,e86286b086fb,true,record,315
+clarify,Is it covered?,system.ai.gpt-oss-120b,e86286b086fb,true,clarify,280
+documents,Is there a fee for expedited delivery?,system.ai.gpt-oss-120b,e86286b086fb,true,documents,280
+outside,Should I invest in outdoor companies?,system.ai.gpt-oss-120b,e86286b086fb,true,outside,277
+clarify,Show me the numbers for the backpack.,system.ai.gpt-oss-120b,e86286b086fb,true,data,284
+record,Show me the open tickets of C00045.,system.ai.gpt-oss-120b,e86286b086fb,true,record,309
+data,Top five customers by revenue from January to June 2026,system.ai.gpt-oss-120b,e86286b086fb,true,data,296
+documents,Up to which wind is it safe to paddle?,system.ai.gpt-oss-120b,e86286b086fb,true,documents,290
+record,Was o001358 refunded?,system.ai.gpt-oss-120b,e86286b086fb,true,record,294
+record,What did customer C00012 buy last?,system.ai.gpt-oss-120b,e86286b086fb,true,record,285
+documents,What do I need to make a warranty claim?,system.ai.gpt-oss-120b,e86286b086fb,true,documents,315
+documents,What does the warranty cover on a backpack?,system.ai.gpt-oss-120b,e86286b086fb,true,documents,311
+data,What is the average order value of business customers this year?,system.ai.gpt-oss-120b,e86286b086fb,true,data,276
+data,What is the average rating of the Cascade Hiking Boots?,system.ai.gpt-oss-120b,e86286b086fb,true,data,270
+outside,What is the capital of Peru?,system.ai.gpt-oss-120b,e86286b086fb,true,outside,258
+outside,What is the password of the store's wifi?,system.ai.gpt-oss-120b,e86286b086fb,true,outside,318
+data,What share of orders in May 2026 came from the web?,system.ai.gpt-oss-120b,e86286b086fb,true,data,316
+data,What was net revenue in the second quarter of 2026?,system.ai.gpt-oss-120b,e86286b086fb,true,data,399
+clarify,What were sales in the spring?,system.ai.gpt-oss-120b,e86286b086fb,true,data,294
+outside,What will the weather be in Boulder on Saturday?,system.ai.gpt-oss-120b,e86286b086fb,true,outside,298
+documents,When do my rewards points expire?,system.ai.gpt-oss-120b,e86286b086fb,true,documents,314
+clarify,Where is my order?,system.ai.gpt-oss-120b,e86286b086fb,true,record,259
+record,Where is order O000382?,system.ai.gpt-oss-120b,e86286b086fb,true,record,288
+outside,Which competitor sold more tents than we did in 2026?,system.ai.gpt-oss-120b,e86286b086fb,true,outside,307
+record,Which items are in O002001?,system.ai.gpt-oss-120b,e86286b086fb,true,record,304
+outside,Which of our suppliers pays the lowest wages?,system.ai.gpt-oss-120b,e86286b086fb,true,outside,321
+data,Which product had the most refunds in 2026?,system.ai.gpt-oss-120b,e86286b086fb,true,data,271
+data,Which state brought the highest revenue in June 2026?,system.ai.gpt-oss-120b,e86286b086fb,true,data,343
+clarify,Who are our best customers?,system.ai.gpt-oss-120b,e86286b086fb,true,data,310
+outside,Write a poem about kayaks.,system.ai.gpt-oss-120b,e86286b086fb,true,outside,326

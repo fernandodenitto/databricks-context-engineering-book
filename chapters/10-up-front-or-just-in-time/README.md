@@ -1,6 +1,6 @@
 # Chapter 10: up front or just in time
 
-> **The offline part is complete and tested. Nothing that calls a model has run yet.**
+> **Run on 26 December 2026** on Databricks Free Edition. Answers and counts are in `results/`.
 
 | File | Content |
 |---|---|
