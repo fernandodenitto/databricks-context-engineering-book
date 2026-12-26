@@ -34,7 +34,10 @@ From `python chapters/08-chunks/chunk_arms.py`, with 1.25 tokens per word:
 
 A text that appears in two arms is embedded once. With the 352 questions that makes 1,754 texts, 220 calls of at most 8 and
 about 451,000 tokens, pilot and full run together. No chat model is called. The ratio is an estimate: another public
-tokenizer (`o200k_base`) counts 1.16 per word on these documents, and the embedding model has its own.
+tokenizer (`o200k_base`) counts 1.16 per word on these documents.
+
+After the run: one chunk of 400 words measured 464 tokens on `gte-large-en`, also 1.16 per word. That makes about 418,000
+tokens for the whole run. The notebook does not count them.
 
 ## Results of the full run
 
