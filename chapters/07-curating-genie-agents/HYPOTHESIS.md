@@ -129,3 +129,13 @@ called good and we called wrong: all 22 end with a semicolon. The scorers of the
 The notebook now removes it too, and judges the saved answers again (`judge_again`). Genie was asked nothing new. A
 verdict "right" is never taken back, and a query that cannot run keeps its verdict. The questions, truths, comparisons
 and tests are the ones written above. `results/first-scoring/` holds the verdicts before the correction.
+
+## Two faults found on 27 December 2026, after the results were known
+
+**Genie's own rows were never read.** The section Outcome says that we score those rows if a query does not run again. The
+API sends them as `data_typed_array`, a field that the SDK 0.180.0 drops, so the notebook always got nothing. It now reads the
+raw reply. No verdict changes: Genie's benchmark, which compared those same rows, rated all 111 answers bad that we call wrong.
+
+**The joins from the keys were there in one run only.** The platform added eight at `metadata`. Every later step replaced the
+whole configuration, and the platform did not add them again. From `expressions` on the agent held only our own join, and at
+`metric views` none. The keys stayed in Unity Catalog.

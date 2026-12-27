@@ -212,8 +212,13 @@ class FakeGenie:
                 {"id": f"{n:032x}"} for n in range(900, 900 + self.key_joins))
         return types.SimpleNamespace(serialized_space=json.dumps(space))
 
-    def do(self, method, path, body):
-        """The one call that goes past the SDK, because the SDK has no argument for the mode."""
+    def do(self, method, path, body=None):
+        """The calls that go past the SDK: it has no argument for the mode, and it drops Genie's rows."""
+        if method == "GET":
+            run_id, result_id = re.fullmatch(r"/api/2.0/genie/spaces/agent-1/eval-runs/(.+)/results/(.+)", path).groups()
+            return {"actual_response": [{"response_type": "TEXT", "response": "A sentence."}, {
+                "response_type": "SQL", "response": "...", "sql_execution_result": {"result": {"data_typed_array": [
+                    {"values": [{"str": v} for v in row]} for row in self.rows(run_id, result_id)]}}}]}
         assert (method, path) == ("POST", "/api/2.0/genie/spaces/agent-1/eval-runs")
         assert body["execution_mode"] == "GENIE_EVAL_EXECUTION_MODE_CHAT"
         run_id = f"run-{len(self.runs) + 1}"
@@ -229,12 +234,18 @@ class FakeGenie:
         return types.SimpleNamespace(next_page_token="2" if page_token is None else None, eval_results=[
             types.SimpleNamespace(result_id=i, benchmark_question_id=i, status=enum("DONE")) for i in part])
 
-    def genie_get_eval_result_details(self, space_id, run_id, result_id):
+    def query(self, run_id, result_id):
+        """(is it a right one, the query that this Genie wrote)"""
         ids, right = self.runs[run_id]
         good = ids.index(result_id) < right
-        sql = self.truths[result_id] if good else "SELECT -1"
-        rows = [[str(v) for v in row] for row in SPARK.con.execute(sql).fetchall()]
-        ran = types.SimpleNamespace(result=types.SimpleNamespace(data_array=rows))
+        return good, self.truths[result_id] if good else "SELECT -1"
+
+    def rows(self, run_id, result_id):
+        return [[str(v) for v in row] for row in SPARK.con.execute(self.query(run_id, result_id)[1]).fetchall()]
+
+    def genie_get_eval_result_details(self, space_id, run_id, result_id):
+        good, sql = self.query(run_id, result_id)
+        ran = types.SimpleNamespace(result=types.SimpleNamespace(data_array=None))       # as the SDK returns it
         return types.SimpleNamespace(
             assessment=enum("GOOD" if good else "BAD"),
             assessment_reasons=None if good else [enum("SINGLE_CELL_DIFFERENCE")],
@@ -303,7 +314,7 @@ def test_the_notebook_runs_two_steps_and_continues(workspace):
 
 def test_a_semicolon_at_the_end_is_no_mistake(workspace, monkeypatch):
     """The first run scored all 67 queries that ended with a semicolon as wrong."""
-    monkeypatch.setattr(genie_client, "rows_of", lambda answer: None)            # so only the query can save them
+    monkeypatch.setattr(genie_client, "rows_of", lambda details: None)            # so only the query can save them
     workspace.genie.wrap, spark = lambda sql: sql + ";\n", GenieSpark()
     out = json.loads(run_notebook(spark, path=NOTEBOOK, max_runs=1)["exit"])
     assert all(r["sql"].endswith(";\n") for r in spark.saved)

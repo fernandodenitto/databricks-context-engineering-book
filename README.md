@@ -1,6 +1,6 @@
-# Databricks Context Engineering
+# Context Engineering on Databricks
 
-Code for the book *Databricks Context Engineering* by Fernando De Nitto. Volume 5 of a series on Databricks.
+Code for the book *Context Engineering on Databricks* by Fernando De Nitto.
 
 > **In preparation.** The notebooks are added chapter by chapter, after each one has run on Databricks Free Edition.
 

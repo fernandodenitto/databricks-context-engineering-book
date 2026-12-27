@@ -1,5 +1,5 @@
 -- Chapter 16: two questions to the system tables of Unity Gateway. They cost no tokens, only a few seconds of SQL.
--- Not yet run on Free Edition: `usage` answered another query of ours there, `cost` is untested.
+-- Both ran on Free Edition on 27 December 2026. The cost table shows list prices there, although nothing is paid.
 
 -- 1. How many tokens did each model read, take from its cache, and write, per day?
 SELECT CAST(event_time AS DATE) AS day,
