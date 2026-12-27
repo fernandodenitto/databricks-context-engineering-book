@@ -9,9 +9,9 @@
   {
     "name": "work_rules", "chapter": 5, "rests_on": "experiment of Chapter 5",
     "options": ["none", "rules"],
-    "value": "rules", "status": "open", "deciding": true,
+    "value": "rules", "status": "decided", "deciding": true,
     "rule": "rules, if one_rule counts as better than hand on borderline tickets. Otherwise none.",
-    "evidence": null
+    "evidence": "120 borderline tickets, gpt-oss-120b: one_rule 100%, hand 65.0% (+35.0, 20.8 to 49.2, corrected p 0.005: counts as better). The sentence tested there is not one of the rules used here."
   },
   {
     "name": "ranking", "chapter": 9, "rests_on": "Chapter 9, stage vectors",

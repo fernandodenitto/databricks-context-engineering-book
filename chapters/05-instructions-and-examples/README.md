@@ -1,6 +1,35 @@
 # Chapter 5: instructions and examples
 
-> **Not yet run.** The code passes its tests with a fake model. No result exists yet.
+> **Run on 26 and 27 December 2026** on Databricks Free Edition: the pilot (42 tickets) and the stage `parts` on the 26th, the
+> optimizer and the full run (180 tickets) on the 27th. Answers and tables are in `results/`, the prompt that the optimizer
+> wrote in `results/optimized-prompt.txt`.
+
+| Arm, full run | Right, 120 borderline tickets | Right, 60 clear tickets | Prompt tokens per call | Answer tokens, borderline tickets |
+|---|---|---|---|---|
+| `hand` | 65.0% | 100% | 252 | 203 |
+| `one_rule` | 100% | 100% | 286 | 96 |
+| `three_typical` | 65.8% | 100% | 356 | 191 |
+| `three_chosen` | 77.5% | 100% | 410 | 594 |
+| `twelve` | 85.0% | 100% | 809 | 902 |
+| `optimized` | 100% | 100% | 824 | 102 |
+
+Of the four planned tests, two show a difference: `one_rule` and `optimized` each gain 35 points over `hand` (95% interval 20.8 to
+49.2, corrected p 0.005). Not shown: that `three_chosen` beats `hand` (12.5 points, -4.2 to 29.2, corrected p 0.416) or
+`three_typical` (11.7, -4.2 to 26.7, 0.416). No arm lost a clear ticket; with 60 tickets a loss of up to 6% still fits. `twelve` stays
+15 points behind `one_rule` (-21.7 to -9.2).
+
+We left the rule out of `hand` on purpose, and `one_rule` contains the list that computes the labels. Its 100% shows that the model
+follows a sentence, not that rules beat examples in general. The optimizer did not know the list. It tried four orders in five
+rewrites, and the 21 tickets of `check` picked the right one. This took 181 labels and 148,911 tokens.
+
+In the stage `parts` (42 tickets, no test) the whole prompt had all 30 borderline tickets right. Without the rule it had 23. Without
+any one of the other four parts it still had 30.
+
+The scoring was checked after the run. All 1,080 replies were read again by a second program, and the labels were computed again
+from the text: no difference. All 128 wrong replies were read. In 127 the model named the other topic of the ticket. The last one, in
+`twelve`, reached the limit of 2,000 tokens without an answer. It counts as wrong and has the status `cut`. The
+p-values come from 20,000 random draws. Over all 32,768 patterns of signs, the corrected p of the two gains is 0.008 in place of
+0.005. No verdict changes.
 
 | File | Content |
 |---|---|
@@ -46,6 +75,9 @@ From `python chapters/05-instructions-and-examples/ch05_design.py`, with 200 tok
 
 Together 897,966 tokens. The stage `parts` adds 252 calls and about 145,000. The notebook stops before 1,100,000.
 
+Measured: 1,076,776 tokens for the three stages, 801,777 of them in the full run, and 148,911 for the optimizer. The answers
+of `three_chosen` and `twelve` were much longer than assumed.
+
 The optimizer has its own limit. It labels 180 to 206 tickets, at 450 to 1,200 tokens each: 80,000 to 250,000. It
 rewrites the prompt at most 27 times. A request for a rewrite has 750 to 1,700 tokens, and the reply at most 6,000. With
 3,000 per reply that is at most 130,000. Both are counted. No new round starts after 300,000 tokens, and no call is sent that
@@ -53,11 +85,15 @@ could pass 390,000. In all: about 1.3 million, and never more than 1.49 million 
 
 The prompt sizes come from characters, 4.4 per token, measured on these prompts with the public tokenizer
 `o200k_base`; the model may count a little differently. The 80 tokens for the message format, the 200 for the answer
-and the length of the optimized prompt are assumptions. The pilot measures the first two.
+and the length of the optimized prompt are assumptions. The prompt of the optimizer has 2,939 characters, not 4,000.
 
 ## Limits
 
-- One model, invented tickets, one house rule. The tickets are made from a limited set of sentences.
+- One model, invented tickets, one house rule, one answer per ticket. The tickets are made from a limited set of sentences.
+- Every arm has 100% on clear tickets. They can show a loss and no gain.
+- With the prompts `hand`, `three_typical` and `three_chosen`, all 110 wrong labels are defensible: the prompt does not contain what decides
+  them. "Right" means right by the house rule.
 - We made the gap that the additions close. How large such gaps are in a real shop is another question.
 - The order of the examples is fixed by a seed. Another order may give another result, and nothing here tests it.
-- One run of GEPA with a small budget. A second run would give another prompt.
+- One run of GEPA with a small budget. A second run would give another prompt. The house rule puts urgent things first, and
+  every order that GEPA tried put sizes and questions last. A rule without such a sense could be harder to find.

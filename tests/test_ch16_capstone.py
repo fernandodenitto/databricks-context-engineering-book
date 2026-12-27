@@ -372,12 +372,13 @@ def notebook(monkeypatch, spark=None, **widgets):
 
 
 def test_offline_calls_no_model(monkeypatch):
-    assert notebook(monkeypatch)["open"] == ["work_rules"]
+    assert notebook(monkeypatch)["open"] == []
     assert FakeModel.calls == 0
 
 
 @pytest.mark.parametrize("stage", ["final", "ablations", "one_day"])
 def test_open_entries_block_every_run_on_final_questions(monkeypatch, stage):
+    monkeypatch.setattr(capstone, "still_open", lambda choices: ["work_rules"])
     assert notebook(monkeypatch, stage=stage)["refused"] == "deciding entries are open"
     assert FakeModel.calls == 0
 
