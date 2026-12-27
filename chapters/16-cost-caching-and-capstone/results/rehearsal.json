@@ -1,0 +1,129 @@
+{
+ "stage": "rehearsal",
+ "open": [],
+ "new": 8,
+ "answers": 8,
+ "planned": 8,
+ "arms": [
+  {
+   "arm": "baseline",
+   "kind": "all",
+   "answers": 4,
+   "right": 4,
+   "gave up": 1,
+   "tokens in": 1657,
+   "tokens out": 140,
+   "cached": 1792,
+   "median seconds": 1.8,
+   "cents per right answer": 0.033
+  },
+  {
+   "arm": "improved",
+   "kind": "all",
+   "answers": 4,
+   "right": 4,
+   "gave up": 1,
+   "tokens in": 2591,
+   "tokens out": 174,
+   "cached": 2752,
+   "median seconds": 2.1,
+   "cents per right answer": 0.049
+  },
+  {
+   "arm": "baseline",
+   "kind": "data",
+   "answers": 1,
+   "right": 1,
+   "gave up": 0,
+   "tokens in": 1518,
+   "tokens out": 124,
+   "cached": 0,
+   "median seconds": 1.6,
+   "cents per right answer": 0.03
+  },
+  {
+   "arm": "improved",
+   "kind": "data",
+   "answers": 1,
+   "right": 1,
+   "gave up": 0,
+   "tokens in": 2844,
+   "tokens out": 110,
+   "cached": 0,
+   "median seconds": 2.2,
+   "cents per right answer": 0.049
+  },
+  {
+   "arm": "baseline",
+   "kind": "policy",
+   "answers": 1,
+   "right": 1,
+   "gave up": 0,
+   "tokens in": 1699,
+   "tokens out": 149,
+   "cached": 896,
+   "median seconds": 2.1,
+   "cents per right answer": 0.034
+  },
+  {
+   "arm": "improved",
+   "kind": "policy",
+   "answers": 1,
+   "right": 1,
+   "gave up": 0,
+   "tokens in": 3026,
+   "tokens out": 163,
+   "cached": 0,
+   "median seconds": 2.0,
+   "cents per right answer": 0.055
+  },
+  {
+   "arm": "baseline",
+   "kind": "both",
+   "answers": 1,
+   "right": 1,
+   "gave up": 0,
+   "tokens in": 1724,
+   "tokens out": 168,
+   "cached": 192,
+   "median seconds": 1.9,
+   "cents per right answer": 0.036
+  },
+  {
+   "arm": "improved",
+   "kind": "both",
+   "answers": 1,
+   "right": 1,
+   "gave up": 0,
+   "tokens in": 3104,
+   "tokens out": 301,
+   "cached": 1376,
+   "median seconds": 2.3,
+   "cents per right answer": 0.065
+  },
+  {
+   "arm": "baseline",
+   "kind": "none",
+   "answers": 1,
+   "right": 1,
+   "gave up": 1,
+   "tokens in": 1688,
+   "tokens out": 117,
+   "cached": 704,
+   "median seconds": 1.8,
+   "cents per right answer": 0.032
+  },
+  {
+   "arm": "improved",
+   "kind": "none",
+   "answers": 1,
+   "right": 1,
+   "gave up": 1,
+   "tokens in": 1391,
+   "tokens out": 124,
+   "cached": 1376,
+   "median seconds": 0.6,
+   "cents per right answer": 0.028
+  }
+ ]
+}
