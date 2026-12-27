@@ -1,7 +1,36 @@
 # Chapter 16: cost, caching and the capstone
 
-> **Not yet run.** The code passes its tests with a scripted model. All deciding entries of `choices.json` are closed since
-> 27 December 2026, so the notebook accepts the final run. No result exists.
+> **Run on 27 December 2026** on Databricks Free Edition: `rehearsal`, `final` and `ablations`. Answers and tables are in `results/`.
+> `one_day` has not run. `results/answers.csv` holds the truths of the final questions: do not open it before your own final run.
+
+| Right answers | Questions | `baseline` | `improved` |
+|---|---|---|---|
+| Data | 24 | 7 | 20 |
+| Policy | 16 | 13 | 14 |
+| Both | 12 | 4 | 9 |
+| Without an answer | 12 | 10 | 10 |
+| **All** | **64** | **34** | **53** |
+| Tokens per question, in and out | | 2,976 and 407 | 4,196 and 397 |
+| Cents per right answer | | 0.130 | 0.105 |
+
+The one planned test counts: `improved` gains 29.7 points (95% interval 14.1 to 45.2, p 0.0001). Only `improved` was right on 21
+questions, only `baseline` on 2. On policy questions and on questions without an answer the baseline was already good.
+
+Everything below is described, not tested:
+
+- **A saving is not shown.** Cents per right answer of `improved` divided by those of `baseline`: 0.81 (0.54 to 1.16).
+- Without the four questions that the outdated policy answers wrongly: +28.3 points (12.1 to 44.4).
+- `without_facts` had 10 of 36 right. `improved` is 52.8 points higher on the same questions (30.6 to 75.0), 19 questions against 0.
+- `without_rules` had 19 of 24 right, as many as `improved` (0.0, -17.4 to 16.7), 2 questions against 2. No effect was shown on these
+  24 questions. That does not prove that the rules are useless.
+- `improved` gave up on 3 questions that have an answer, `baseline` on 1.
+
+The scoring was checked after the run. All 188 answers were scored again with separate code, all 36 truths from SQL were computed again
+from the generator, and all 72 wrong answers were read. No correction. The prompt hashes of all 188 answers match the prompts in this folder.
+
+16 replies were empty, with neither text nor a request for a tool: 5 in `baseline`, 7 in `without_facts`, 4 in `without_rules`, none in
+`improved`. We do not know the cause. By the rules they are wrong. If all five of `baseline` had been right, the difference would
+be 21.9 points (4.4 to 39.4), and the test would still count.
 
 | File | Content |
 |---|---|
@@ -43,10 +72,16 @@ four. Assumed: one to three tool calls per question, 250 tokens per request and 
 | **both stages** | | **188** | **738,888** | **163,800** | |
 | `one_day` | both | 64 | 238,890 | 53,400 | 4,567 |
 
-Together about 903,000 tokens. `final` and `ablations` share a limit of 1,200,000. A model that repairs its queries more often
+Measured: 510,488 tokens for `final`, 274,865 for `ablations`, 18,250 for `rehearsal`, all on one day.
+
+The estimate is about 903,000 tokens for both stages. `final` and `ablations` share a limit of 1,200,000. A model that repairs its queries more often
 costs more; then the ablations stop early, never the main comparison. On our Free Edition workspace the daily limit came once
 after 508,136 tokens, so plan two days for `final` and `ablations`, or more. `one_day` stops at 450,000.
 
 ## Limits
 
-See the last section of `HYPOTHESIS.md`. Prices in `bill.py` are from 26 December 2026.
+- Each question was asked once, of one model, about an invented shop with a schema made cryptic on purpose.
+- The questions, the facts and the rules have the same author.
+- The ablations cover 36 and 24 questions, too few for a test.
+
+See also the last section of `HYPOTHESIS.md`. Prices in `bill.py` are from 26 December 2026.
